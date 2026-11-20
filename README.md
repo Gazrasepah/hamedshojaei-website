@@ -26,6 +26,6 @@ Then open http://localhost:4321.
 
 ## Go live
 
-Upload everything in `site/` except `src/` and this README to the root of hamedshojaei.com.
+The site is hosted on Vercel (project `hamedshojaei`) and connected to the GitHub repo `Gazrasepah/hamedshojaei-website`. After `node src/build.mjs`, commit and push to `main`; Vercel publishes it to hamedshojaei.com in about a minute. `src/` and this README are kept off the live site by `.vercelignore`.
 
 Font: Bodoni Moda (SIL Open Font License, `assets/fonts/OFL.txt`), self-hosted.
