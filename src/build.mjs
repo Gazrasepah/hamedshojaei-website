@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, projects as allProjects, approach, capabilities } from './projects.mjs';
+import { site, projects as allProjects, capabilities } from './projects.mjs';
 // featured projects first, so numbering matches everywhere
 const projects = [...allProjects.filter((p) => p.featured), ...allProjects.filter((p) => !p.featured)];
 
@@ -162,17 +162,6 @@ ${header({ b, current: 'home' })}
   </div>
 </section>
 
-<section class="approach" aria-labelledby="ap-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="ap-h" class="h2"><span class="ln">How a brand</span> <span class="ln">gets its <em>reason.</em></span></h2>
-      <a class="text-link" href="about.html">More about me</a>
-    </div>
-    <ol class="ap-grid">
-      ${approach.map((s) => `<li><span class="ap-n">${s.n}</span><h3 class="h3">${s.h}</h3><p>${s.p}</p></li>`).join('\n      ')}
-    </ol>
-  </div>
-</section>
 </main>
 ${contactBand({ b })}
 ${footer({ b })}`;

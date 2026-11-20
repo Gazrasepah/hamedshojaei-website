@@ -180,13 +180,6 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 }
 .row:focus-visible .row-thumb { clip-path: inset(0); }
 
-/* ---------- approach ---------- */
-.approach { padding-block: clamp(96px, 12vw, 180px); background: var(--surface); }
-.ap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); border-top: 1px solid var(--line); padding-top: clamp(24px, 3vw, 40px); }
-.ap-grid li { display: grid; gap: 14px; align-content: start; }
-.ap-n { font-size: clamp(3rem, 5.6vw, 5.2rem); line-height: .9; font-style: italic; color: var(--soft); }
-.ap-grid p { color: var(--muted); max-width: 36ch; }
-
 /* ---------- contact band ---------- */
 .cta { background: var(--green); color: var(--ink); }
 .cta-in { padding-block: clamp(96px, 12vw, 180px); }
@@ -320,7 +313,7 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 }
 @media (max-width: 860px) {
   .hero-top { grid-template-columns: 1fr; grid-template-areas: "label" "h1" "p"; }
-  .ap-grid, .work-intro { grid-template-columns: 1fr; }
+  .work-intro { grid-template-columns: 1fr; }
   .p-story, .g-text, .about, .about-lists, .contact-grid { grid-template-columns: 1fr; }
   .wcard.is-wide, .wcard.is-narrow { grid-column: 1 / -1; }
   .wcard .media { height: auto; aspect-ratio: 4 / 5; }
