@@ -71,6 +71,10 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 .h2 { font-size: var(--fs-h2); font-weight: 400; line-height: .98; letter-spacing: -.02em; }
 .h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.12; letter-spacing: -.01em; }
 .h2 em, .page-h em, .cta-h em, .hero-h em { color: var(--soft); }
+/* Two-part headlines break where the thought turns; the italic word is the idea. */
+@media (min-width: 761px) { .ln { display: block; } }
+.cta-h:has(.ln), .page-h:has(.ln) { max-width: none; }
+.h3 em { font-weight: 400; }
 .lead { font-size: var(--fs-lead); line-height: 1.38; letter-spacing: -.005em; color: var(--soft); }
 
 /* drawn underline links */

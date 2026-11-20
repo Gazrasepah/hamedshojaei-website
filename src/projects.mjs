@@ -37,8 +37,8 @@ export const projects = [
     intro:
       'Crypto traders will switch exchanges overnight for a lower fee, but what they really want to know is whether their money is safe. Ramzinex’s founders studied at Sharif University, so the brand was built on academic trust.',
     story: [
-      { label: 'The research', h: 'Ask the market first.', p: 'A brand perception survey came before any sketch. Traders were the biggest group and used the platform every day; miners barely appeared. So traders became the core audience, and the brand was written for them.' },
-      { label: 'The idea', h: 'One angle, everywhere.', p: 'The logo’s corner comes from the angle of the Sharif University gate. A gate stands for knowledge, and it also marks a guarded entrance, the point where someone decides who gets in. For a platform selling safety, both readings mattered. A 5-degree tilt taken from that angle sets every frame, from the app to the office walls.' },
+      { label: 'The research', h: 'Ask the <em>market</em> first.', p: 'A brand perception survey came before any sketch. Traders were the biggest group and used the platform every day; miners barely appeared. So traders became the core audience, and the brand was written for them.' },
+      { label: 'The idea', h: 'One <em>angle</em>, everywhere.', p: 'The logo’s corner comes from the angle of the Sharif University gate. A gate stands for knowledge, and it also marks a guarded entrance, the point where someone decides who gets in. For a platform selling safety, both readings mattered. A 5-degree tilt taken from that angle sets every frame, from the app to the office walls.' },
     ],
     gallery: [
       { t: 'full', img: 'png-asset-8-4x' },
@@ -69,8 +69,8 @@ export const projects = [
     intro:
       'The chairman of the board started with one request: BODAYGA should not look sober. It was entering a new market against other B2B platforms for cannabis dispensaries, and a sober brand would have looked like one more of them.',
     story: [
-      { label: 'The idea', h: 'A busy corner shop.', p: 'BODAYGA is designed like a bodega, the small local shop that sells a bit of everything. It feels friendly and familiar, and you can find anything there. The main audience lives in the southern US states, and they made the link between “bodega” and “BODAYGA” straight away.' },
-      { label: 'The system', h: 'A world, not a logo.', p: 'Competitors were polite and fairly formal, so BODAYGA dropped the politeness. Instead of a single mark, it got a world of colour and products, which lets the team produce every digital and print piece quickly.' },
+      { label: 'The idea', h: 'A busy <em>corner shop</em>.', p: 'BODAYGA is designed like a bodega, the small local shop that sells a bit of everything. It feels friendly and familiar, and you can find anything there. The main audience lives in the southern US states, and they made the link between “bodega” and “BODAYGA” straight away.' },
+      { label: 'The system', h: 'A <em>world</em>, not a logo.', p: 'Competitors were polite and fairly formal, so BODAYGA dropped the politeness. Instead of a single mark, it got a world of colour and products, which lets the team produce every digital and print piece quickly.' },
     ],
     gallery: [
       { t: 'pair', imgs: ['holding-hand-phone', 'asset-22'], ratio: '1/1' },
@@ -100,7 +100,7 @@ export const projects = [
     intro:
       'Rada Coin sells Parsian gold coins. The packaging is a laminated certificate card that holds the coin in place, with its weight, purity and licence set clearly in Persian, so the pack works as proof as much as presentation.',
     story: [
-      { label: 'The design', h: 'Quiet lines, one bright object.', p: 'A fine radiating line pattern sits behind the coin and draws the eye to it. The card comes in a range of deep grounds, burgundy, black, navy and green, so the gold is always the brightest thing in the hand.' },
+      { label: 'The design', h: 'Quiet lines, one bright <em>object</em>.', p: 'A fine radiating line pattern sits behind the coin and draws the eye to it. The card comes in a range of deep grounds, burgundy, black, navy and green, so the gold is always the brightest thing in the hand.' },
     ],
     gallery: [
       { t: 'pair', imgs: ['result-burgundy-rada-coin-collectible-package', 'result-luxury-rada-coin-card-packaging'], ratio: '4/5' },
@@ -127,7 +127,7 @@ export const projects = [
     intro:
       'Every culture has its masks, and every trip lets you try one on. KAJ Mehr is a travel brand built on that idea: the mark is a simple mask, and the campaign asks travellers to unmask the unknown and come home as the storyteller.',
     story: [
-      { label: 'The campaign', h: 'Be the storyteller.', p: 'Each destination is introduced through its own mask, from Thailand and Japan to Venice and Sierra Leone. The lines stay short and the faces stay large, so the posters read across a street and the films hold on a phone.' },
+      { label: 'The campaign', h: 'Be the <em>storyteller</em>.', p: 'Each destination is introduced through its own mask, from Thailand and Japan to Venice and Sierra Leone. The lines stay short and the faces stay large, so the posters read across a street and the films hold on a phone.' },
     ],
     gallery: [
       { t: 'video', src: 'kaj-logo', ratio: '4/3', narrow: true },
@@ -153,7 +153,7 @@ export const projects = [
     intro:
       'ESPARLOUS is an architecture and engineering practice. Its identity is precise and calm: one deep green, a monospaced voice and a bracketed E that frames the name the way a drawing frames a building.',
     story: [
-      { label: 'The system', h: 'Drawn like a plan.', p: 'Grids, hairlines and measured spacing carry over from the studio’s own drawings into letterheads, ID cards, binders and glass signage, so the office reads as one system from the front door to the final report.' },
+      { label: 'The system', h: 'Drawn like a <em>plan</em>.', p: 'Grids, hairlines and measured spacing carry over from the studio’s own drawings into letterheads, ID cards, binders and glass signage, so the office reads as one system from the front door to the final report.' },
     ],
     gallery: [
       { t: 'video', src: 'loop-esparlous', ratio: '16/10' },
@@ -192,9 +192,9 @@ export const projects = [
 ];
 
 export const approach = [
-  { n: '01', h: 'Ask before drawing.', p: 'Ramzinex started with a perception survey, not a sketch. The answers showed that traders were the audience that mattered, so the brand speaks to them.' },
-  { n: '02', h: 'One idea, everywhere.', p: 'The Sharif University gate gave Ramzinex a single angle. A 5-degree tilt then set every frame, from the app to the office walls.' },
-  { n: '03', h: 'Built to roll out.', p: 'BODAYGA got a world of colour and products instead of a lone logo, so the team can make new digital and print pieces quickly.' },
+  { n: '01', h: '<em>Ask</em> before drawing.', p: 'Ramzinex started with a perception survey, not a sketch. The answers showed that traders were the audience that mattered, so the brand speaks to them.' },
+  { n: '02', h: 'One <em>idea</em>, everywhere.', p: 'The Sharif University gate gave Ramzinex a single angle. A 5-degree tilt then set every frame, from the app to the office walls.' },
+  { n: '03', h: 'Built to <em>roll out</em>.', p: 'BODAYGA got a world of colour and products instead of a lone logo, so the team can make new digital and print pieces quickly.' },
 ];
 
 export const capabilities = [

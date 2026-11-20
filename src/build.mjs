@@ -53,7 +53,7 @@ function head({ a, title, desc, path, ogImg }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${site.domain}/${path}">
 <meta property="og:image" content="${site.domain}/assets/${ogImg}">
-${ogImg === 'share.jpg' ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Hamed Shojaei, brand designer">\n' : ''}<meta property="og:site_name" content="Hamed Shojaei">
+${ogImg.startsWith('share') ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(title)}">\n` : ''}<meta property="og:site_name" content="Hamed Shojaei">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${site.domain}/assets/${ogImg}">
 <meta name="theme-color" content="#0e0f0d">
@@ -86,7 +86,7 @@ function contactBand({ b }) {
   return `<section class="cta" aria-labelledby="cta-h">
   <div class="wrap cta-in">
     <p class="label">New project</p>
-    <h2 id="cta-h" class="cta-h">Have a brand that <em>needs a reason?</em></h2>
+    <h2 id="cta-h" class="cta-h"><span class="ln">Have a brand that</span> <span class="ln">needs a <em>reason?</em></span></h2>
     <div class="cta-row">
       <a class="mail-link" href="mailto:${site.email}">${site.email}</a>
       <a class="btn" href="${b}contact.html">Start a project ${arrow}</a>
@@ -165,7 +165,7 @@ ${header({ b, current: 'home' })}
 <section class="approach" aria-labelledby="ap-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="ap-h" class="h2">How a brand <em>gets its reason</em></h2>
+      <h2 id="ap-h" class="h2"><span class="ln">How a brand</span> <span class="ln">gets its <em>reason.</em></span></h2>
       <a class="text-link" href="about.html">More about me</a>
     </div>
     <ol class="ap-grid">
@@ -251,7 +251,7 @@ function projectPage(p, i) {
   const next = projects[(i + 1) % projects.length];
   const lead = !p.storyInGallery && p.story[0] ? p.story[0] : null;
 
-  return `${head({ a, title: `${p.name}: ${p.kind} by ${site.name}`, desc: p.intro, path: `projects/${p.slug}.html`, ogImg: `video/loop-${p.slug}.jpg` })}
+  return `${head({ a, title: `${p.name}: ${p.kind} by ${site.name}`, desc: p.intro, path: `projects/${p.slug}.html`, ogImg: `share/${p.slug}.jpg` })}
 ${header({ b, current: 'work' })}
 <main id="main" class="project">
 <section class="p-hero" aria-labelledby="p-h">
@@ -297,7 +297,7 @@ ${header({ b, current: 'about' })}
 <main id="main">
 <section class="page-hero wrap" aria-labelledby="ab-h" data-enter>
   <p class="label">About</p>
-  <h1 id="ab-h" class="page-h">I give brands a reason <em>to look the way they do.</em></h1>
+  <h1 id="ab-h" class="page-h"><span class="ln">I give brands a <em>reason</em></span> <span class="ln">to look the way they do.</span></h1>
 </section>
 
 <section class="about wrap" aria-label="Biography">
@@ -335,7 +335,7 @@ ${header({ b, current: 'contact' })}
 <main id="main">
 <section class="contact wrap" aria-labelledby="ct-h" data-enter>
   <p class="label">Contact</p>
-  <h1 id="ct-h" class="page-h">Let&rsquo;s talk about <em>your brand.</em></h1>
+  <h1 id="ct-h" class="page-h"><span class="ln">Let&rsquo;s talk</span> <span class="ln">about your <em>brand.</em></span></h1>
   <div class="contact-grid">
     <div>
       <p class="lead">A few lines are enough: who you are, what you want to change, and when you need it.</p>

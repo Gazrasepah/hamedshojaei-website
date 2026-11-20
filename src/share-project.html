@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Source for assets/share/<project>.jpg (project link previews). Rendered at 1200x630.
+     Query: ?name=&kind=&img=<project/image>&pos=<object-position> -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Bodoni Moda"; src: url(../assets/fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "Bodoni Moda"; font-style: italic; src: url(../assets/fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2"); font-weight: 400 900; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; background: #0e0f0d; color: #ece9e2; font-family: "Bodoni Moda", serif;
+  display: grid; grid-template-columns: 560px 1fr; overflow: hidden; }
+.side { padding: 56px 0 56px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+.lab { font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: #9a978e; }
+.dot { color: #d0692f; }
+h1 { margin: 0; font-weight: 400; font-size: 112px; line-height: .9; letter-spacing: -.02em; font-variation-settings: "opsz" 96; }
+h1 em { display: block; font-style: italic; padding-left: .9em; }
+h1 .heavy { font-variation-settings: "wght" 800, "opsz" 12; }
+.proj { border-top: 1px solid #2a2c27; padding-top: 20px; margin-right: 48px; }
+.proj b { display: block; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -.01em; margin: 0 0 8px; }
+.proj i { font-size: 21px; color: #cfcbc2; }
+figure { margin: 0; height: 630px; overflow: hidden; }
+figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style></head>
+<body>
+  <div class="side">
+    <div class="lab">Brand designer</div>
+    <h1>Hamed<em>Sho<span class="heavy">j</span>aei</em></h1>
+    <div class="proj"><b id="n"></b><i id="k"></i><div class="lab" style="margin-top:22px">hamedshojaei.com<span class="dot">.</span></div></div>
+  </div>
+  <figure><img id="img" alt=""></figure>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById('n').textContent = q.get('name');
+document.getElementById('k').textContent = q.get('kind');
+const im = document.getElementById('img');
+im.src = '../assets/img/' + q.get('img') + '.webp';
+im.style.objectPosition = q.get('pos') || '50% 50%';
+</script>
+</body></html>
