@@ -1,0 +1,944 @@
+{
+ "ramzinex": {
+  "app-icon-copy": [
+   6000,
+   4000,
+   "App Icon copy.jpg"
+  ],
+  "artboard-3": [
+   7681,
+   4321,
+   "Artboard 3.jpg"
+  ],
+  "artboard-4": [
+   7681,
+   4321,
+   "Artboard 4.jpg"
+  ],
+  "artboard-5": [
+   7681,
+   4321,
+   "Artboard 5.jpg"
+  ],
+  "asset-10": [
+   1780,
+   670,
+   "Asset 10.png"
+  ],
+  "asset-11": [
+   1780,
+   1041,
+   "Asset 11.png"
+  ],
+  "asset-12": [
+   7345,
+   2205,
+   "Asset 12.png"
+  ],
+  "asset-13": [
+   2400,
+   1041,
+   "Asset 13.png"
+  ],
+  "asset-27": [
+   4475,
+   1506,
+   "Asset 27.jpg"
+  ],
+  "asset-28": [
+   2393,
+   1272,
+   "Asset 28.jpg"
+  ],
+  "asset-7-4x-100": [
+   5601,
+   3634,
+   "Asset 7@4x-100.jpg"
+  ],
+  "asset-8": [
+   2401,
+   1600,
+   "Asset 8.png"
+  ],
+  "asset-9": [
+   1160,
+   1041,
+   "Asset 9.png"
+  ],
+  "badge-ramzinex-copy": [
+   988,
+   989,
+   "Badge ramzinex copy.jpg"
+  ],
+  "free-new-delhi-metro-poster-mockup-copy": [
+   3000,
+   2250,
+   "Free New Delhi Metro Poster Mockup copy.jpg"
+  ],
+  "gemini-generated-image-edd93jedd93jedd9": [
+   1264,
+   844,
+   "Gemini_Generated_Image_edd93jedd93jedd9.jpeg"
+  ],
+  "gemini-generated-image-ftntqiftntqiftnt": [
+   1383,
+   768,
+   "Gemini_Generated_Image_ftntqiftntqiftnt.jpeg"
+  ],
+  "gemini-generated-image-kzoh1vkzoh1vkzoh": [
+   1323,
+   800,
+   "Gemini_Generated_Image_kzoh1vkzoh1vkzoh.jpeg"
+  ],
+  "gemini-generated-image-sqnkrvsqnkrvsqnk": [
+   1360,
+   784,
+   "Gemini_Generated_Image_sqnkrvsqnkrvsqnk.jpeg"
+  ],
+  "glass": [
+   1518,
+   1036,
+   "Glass.png"
+  ],
+  "outdoor-wayfinding-sign-mockup-copy": [
+   3840,
+   2560,
+   "Outdoor Wayfinding Sign Mockup copy.jpg"
+  ],
+  "ramzinex-business-card-05-02-copy": [
+   5500,
+   3667,
+   "Ramzinex-Business card 05.02 copy.jpg"
+  ],
+  "torn-sticke-on-macbook": [
+   2525,
+   2525,
+   "Torn Sticke on macbook.jpg"
+  ],
+  "use-the-provided-reference-image-as-the": [
+   2048,
+   1360,
+   "Use-the-provided-reference-image-as-the.png"
+  ],
+  "ipad-pro-mockup-null-series-01-copy": [
+   5500,
+   3667,
+   "iPad-Pro-mockup-null-series-01 copy.jpg"
+  ],
+  "iphone-pro-mockup-void-series-02-copy": [
+   5000,
+   3733,
+   "iPhone-Pro-Mockup-Void-Series-02 copy.jpg"
+  ],
+  "png-a": [
+   7184,
+   2673,
+   "PNG/A.png"
+  ],
+  "png-artboard-1": [
+   1500,
+   500,
+   "PNG/Artboard 1.png"
+  ],
+  "png-artboard-2": [
+   500,
+   500,
+   "PNG/Artboard 2.png"
+  ],
+  "png-asset-10-4x": [
+   6203,
+   3002,
+   "PNG/Asset 10@4x.png"
+  ],
+  "png-asset-13-4x": [
+   5601,
+   4975,
+   "PNG/Asset 13@4x.png"
+  ],
+  "png-asset-14-4x": [
+   5601,
+   2981,
+   "PNG/Asset 14@4x.png"
+  ],
+  "png-asset-15-4x": [
+   5601,
+   2981,
+   "PNG/Asset 15@4x.png"
+  ],
+  "png-asset-16-4x": [
+   9032,
+   4650,
+   "PNG/Asset 16@4x.png"
+  ],
+  "png-asset-17-4x": [
+   9032,
+   4650,
+   "PNG/Asset 17@4x.png"
+  ],
+  "png-asset-19-4x": [
+   5601,
+   2981,
+   "PNG/Asset 19@4x.png"
+  ],
+  "png-asset-20-4x": [
+   5601,
+   2981,
+   "PNG/Asset 20@4x.png"
+  ],
+  "png-asset-22-4x": [
+   6097,
+   1341,
+   "PNG/Asset 22@4x.png"
+  ],
+  "png-asset-23-4x": [
+   6097,
+   1519,
+   "PNG/Asset 23@4x.png"
+  ],
+  "png-asset-24-4x": [
+   4475,
+   1506,
+   "PNG/Asset 24@4x.png"
+  ],
+  "png-asset-25-4x": [
+   3392,
+   3249,
+   "PNG/Asset 25@4x.png"
+  ],
+  "png-asset-26-4x": [
+   5601,
+   5361,
+   "PNG/Asset 26@4x.png"
+  ],
+  "png-asset-2-4x": [
+   3705,
+   743,
+   "PNG/Asset 2@4x.png"
+  ],
+  "png-asset-39": [
+   3682,
+   1361,
+   "PNG/Asset 39.png"
+  ],
+  "png-asset-40": [
+   3682,
+   1361,
+   "PNG/Asset 40.png"
+  ],
+  "png-asset-41": [
+   3673,
+   797,
+   "PNG/Asset 41.png"
+  ],
+  "png-asset-42": [
+   968,
+   1044,
+   "PNG/Asset 42.png"
+  ],
+  "png-asset-43": [
+   1079,
+   933,
+   "PNG/Asset 43.png"
+  ],
+  "png-asset-44": [
+   2746,
+   517,
+   "PNG/Asset 44.png"
+  ],
+  "png-asset-45": [
+   3681,
+   1361,
+   "PNG/Asset 45.png"
+  ],
+  "png-asset-46": [
+   888,
+   518,
+   "PNG/Asset 46.png"
+  ],
+  "png-asset-47": [
+   1714,
+   841,
+   "PNG/Asset 47.png"
+  ],
+  "png-asset-48": [
+   1714,
+   841,
+   "PNG/Asset 48.png"
+  ],
+  "png-asset-49": [
+   1460,
+   841,
+   "PNG/Asset 49.png"
+  ],
+  "png-asset-4-4x": [
+   3705,
+   743,
+   "PNG/Asset 4@4x.png"
+  ],
+  "png-asset-5-4x": [
+   3650,
+   543,
+   "PNG/Asset 5@4x.png"
+  ],
+  "png-asset-6-4x": [
+   8241,
+   3473,
+   "PNG/Asset 6@4x.png"
+  ],
+  "png-asset-8-4x": [
+   2112,
+   1757,
+   "PNG/Asset 8@4x.png"
+  ],
+  "png-b": [
+   7184,
+   3344,
+   "PNG/B.png"
+  ],
+  "png-the-gate-as-crypto-exchange-identity": [
+   5601,
+   2981,
+   "PNG/The Gate as Crypto exchange Identity.png"
+  ]
+ },
+ "bodayga": {
+  "asset-14": [
+   4261,
+   2029,
+   "Asset 14.png"
+  ],
+  "asset-15": [
+   3021,
+   1601,
+   "Asset 15.png"
+  ],
+  "asset-16": [
+   4261,
+   1041,
+   "Asset 16.png"
+  ],
+  "asset-17": [
+   3017,
+   1041,
+   "Asset 17.png"
+  ],
+  "asset-18-1": [
+   4261,
+   1601,
+   "Asset 18(1).png"
+  ],
+  "asset-18": [
+   3021,
+   1041,
+   "Asset 18.png"
+  ],
+  "asset-19": [
+   4261,
+   1041,
+   "Asset 19.png"
+  ],
+  "asset-20-1": [
+   3021,
+   3281,
+   "Asset 20(1).png"
+  ],
+  "asset-20": [
+   3021,
+   3281,
+   "Asset 20.png"
+  ],
+  "asset-21": [
+   640,
+   767,
+   "Asset 21.png"
+  ],
+  "asset-22": [
+   1161,
+   1041,
+   "Asset 22.png"
+  ],
+  "asset-24": [
+   3021,
+   1041,
+   "Asset 24.png"
+  ],
+  "glowing-glass-icon-arrangement": [
+   1254,
+   1254,
+   "Glowing Glass Icon Arrangement.png"
+  ],
+  "lighter-bofayga-postpro-copy": [
+   4500,
+   3000,
+   "Lighter Bofayga Postpro copy.jpg"
+  ],
+  "neon-glass-shapes-on-black": [
+   1254,
+   1254,
+   "Neon Glass Shapes on Black.png"
+  ],
+  "night-flash-t-shirt-mockup-copy": [
+   4500,
+   3000,
+   "Night-Flash-T-Shirt-Mockup copy.jpg"
+  ],
+  "terpene-infused-products-a-new-sensory-experience": [
+   1800,
+   1200,
+   "Terpene_Infused_Products_A_New_Sensory_Experience.webp"
+  ],
+  "tote-bag-bofaga-copy": [
+   4836,
+   4836,
+   "Tote Bag Bofaga copy.jpg"
+  ],
+  "wristbands-bodayga-copy": [
+   4500,
+   3000,
+   "Wristbands Bodayga copy.png"
+  ],
+  "holding-hand-phone": [
+   1448,
+   1086,
+   "holding Hand phone.png"
+  ],
+  "ios-app-icon-iphone-17-pro-mockup-copy": [
+   3000,
+   3000,
+   "iOS App Icon iPhone 17 Pro Mockup copy.jpg"
+  ],
+  "app-store-2868-1320-b-app-store-01": [
+   1320,
+   2868,
+   "App Store/2868-1320/B App Store 01.jpg"
+  ],
+  "app-store-2868-1320-b-app-store-02": [
+   1320,
+   2868,
+   "App Store/2868-1320/B App Store 02.jpg"
+  ],
+  "app-store-2868-1320-b-app-store-03": [
+   1320,
+   2868,
+   "App Store/2868-1320/B App Store 03.jpg"
+  ],
+  "app-store-2868-1320-b-app-store-04": [
+   1320,
+   2868,
+   "App Store/2868-1320/B App Store 04.jpg"
+  ],
+  "app-store-2868-1320-b-app-store-05": [
+   1320,
+   2868,
+   "App Store/2868-1320/B App Store 05.jpg"
+  ],
+  "app-store-2868-1320-b-app-store-06": [
+   1320,
+   2868,
+   "App Store/2868-1320/B App Store 06.jpg"
+  ],
+  "app-store-2868-1320-b-app-store-07": [
+   1320,
+   2868,
+   "App Store/2868-1320/B App Store 07.jpg"
+  ],
+  "app-store-playstore-app-2160-3840-artboard-1-100": [
+   2160,
+   3840,
+   "App Store/PlayStore APP/2160-3840/Artboard 1-100.jpg"
+  ],
+  "app-store-playstore-app-2160-3840-artboard-2-100": [
+   2160,
+   3840,
+   "App Store/PlayStore APP/2160-3840/Artboard 2-100.jpg"
+  ],
+  "app-store-playstore-app-2160-3840-artboard-3-100": [
+   2160,
+   3840,
+   "App Store/PlayStore APP/2160-3840/Artboard 3-100.jpg"
+  ],
+  "app-store-playstore-app-2160-3840-artboard-4-100": [
+   2160,
+   3840,
+   "App Store/PlayStore APP/2160-3840/Artboard 4-100.jpg"
+  ],
+  "app-store-playstore-app-2160-3840-artboard-5-100": [
+   2160,
+   3840,
+   "App Store/PlayStore APP/2160-3840/Artboard 5-100.jpg"
+  ],
+  "app-store-playstore-app-2160-3840-artboard-6-100": [
+   2160,
+   3840,
+   "App Store/PlayStore APP/2160-3840/Artboard 6-100.jpg"
+  ],
+  "app-store-playstore-app-2160-3840-artboard-7-100": [
+   2160,
+   3840,
+   "App Store/PlayStore APP/2160-3840/Artboard 7-100.jpg"
+  ],
+  "jpg-asset-10": [
+   4321,
+   5401,
+   "JPG/Asset 10.jpg"
+  ],
+  "jpg-asset-11": [
+   4321,
+   5401,
+   "JPG/Asset 11.jpg"
+  ],
+  "jpg-asset-12": [
+   2824,
+   1920,
+   "JPG/Asset 12.jpg"
+  ],
+  "jpg-asset-3": [
+   24431,
+   6400,
+   "JPG/Asset 3.jpg"
+  ],
+  "jpg-asset-4": [
+   4359,
+   3340,
+   "JPG/Asset 4.jpg"
+  ],
+  "jpg-asset-5": [
+   24431,
+   6400,
+   "JPG/Asset 5.jpg"
+  ],
+  "jpg-asset-6": [
+   6420,
+   3964,
+   "JPG/Asset 6.jpg"
+  ],
+  "jpg-asset-7": [
+   6420,
+   3964,
+   "JPG/Asset 7.jpg"
+  ],
+  "jpg-asset-8": [
+   4175,
+   4175,
+   "JPG/Asset 8.jpg"
+  ],
+  "jpg-asset-9": [
+   4321,
+   5401,
+   "JPG/Asset 9.jpg"
+  ],
+  "jpg-bodayga-screen": [
+   7680,
+   4320,
+   "JPG/Bodayga Screen.jpg"
+  ],
+  "black-bg-artboard-1-100": [
+   1080,
+   1080,
+   "Black BG/Artboard 1-100.jpg"
+  ],
+  "black-bg-artboard-1": [
+   350,
+   350,
+   "Black BG/Artboard 1.png"
+  ],
+  "assets-01": [
+   2211,
+   819,
+   "Assets/01.png"
+  ],
+  "assets-03": [
+   2211,
+   819,
+   "Assets/03.png"
+  ],
+  "assets-04": [
+   2211,
+   819,
+   "Assets/04.png"
+  ],
+  "assets-10": [
+   2211,
+   819,
+   "Assets/10.png"
+  ],
+  "assets-5": [
+   2211,
+   819,
+   "Assets/5.png"
+  ],
+  "assets-6": [
+   2211,
+   819,
+   "Assets/6.png"
+  ],
+  "assets-7": [
+   2211,
+   819,
+   "Assets/7.png"
+  ],
+  "assets-8": [
+   2211,
+   819,
+   "Assets/8.png"
+  ]
+ },
+ "esparlous": {
+  "a4-letterhead-01-copy": [
+   5000,
+   3750,
+   " A4 Letterhead 01 copy.jpg"
+  ],
+  "01-office-glass-mockup-recovered-copy": [
+   4000,
+   3000,
+   "01. Office Glass Mockup-Recovered copy.jpg"
+  ],
+  "artboard-1-1": [
+   7680,
+   4320,
+   "Artboard 1 (1).png"
+  ],
+  "artboard-1": [
+   4800,
+   3600,
+   "Artboard 1.png"
+  ],
+  "artboard-2": [
+   7680,
+   4320,
+   "Artboard 2.png"
+  ],
+  "artboard-3": [
+   7680,
+   4320,
+   "Artboard 3.png"
+  ],
+  "artboard-4": [
+   7680,
+   4320,
+   "Artboard 4.png"
+  ],
+  "asset-17": [
+   2755,
+   1560,
+   "Asset 17.png"
+  ],
+  "asset-1-4x-100": [
+   7680,
+   4320,
+   "Asset 1@4x-100.jpg"
+  ],
+  "asset-2": [
+   7680,
+   4321,
+   "Asset 2.jpg"
+  ],
+  "asset-3": [
+   7680,
+   4320,
+   "Asset 3.jpg"
+  ],
+  "engineered-green-canvas-tote-bag": [
+   1377,
+   1142,
+   "Engineered Green Canvas Tote Bag.png"
+  ],
+  "esparlous-binder-v2": [
+   3000,
+   2250,
+   "Esparlous-Binder V2.jpg"
+  ],
+  "esparlous-binder-v3": [
+   3000,
+   2250,
+   "Esparlous-Binder V3.jpg"
+  ],
+  "esparlous-signage-v1": [
+   5000,
+   3335,
+   "Esparlous-SIGNAGE-V1.jpg"
+  ],
+  "fav-icon": [
+   4000,
+   3000,
+   "FAV icon.jpg"
+  ],
+  "fabric-in-box-mockup": [
+   5000,
+   3750,
+   "Fabric in Box Mockup .jpg"
+  ],
+  "id-card-v1": [
+   5000,
+   3750,
+   "ID Card V1.jpg"
+  ],
+  "id-card-v2": [
+   5000,
+   3750,
+   "ID Card V2.jpg"
+  ],
+  "psfiles-glass-vinyl-sticker-mockup-psd-copy": [
+   2000,
+   1550,
+   "PsFiles Glass Vinyl Sticker Mockup PSD copy.jpg"
+  ],
+  "safety-helmet-mockup-1-copy": [
+   3000,
+   2000,
+   "Safety Helmet Mockup 1 copy.jpg"
+  ],
+  "signage-v1-copy": [
+   4000,
+   3000,
+   "Signage V1 copy.jpg"
+  ],
+  "signage-on-glass": [
+   4500,
+   3000,
+   "Signage on glass.jpg"
+  ],
+  "time-line-v-5-copy": [
+   2579,
+   1486,
+   "Time-line-V-5-copy.jpg"
+  ]
+ },
+ "kaj-mehr": {
+  "artboard-1-1": [
+   5834,
+   12500,
+   "Artboard 1 (1).jpg"
+  ],
+  "digital-screen-mockup-copy": [
+   3500,
+   2393,
+   "Digital Screen Mockup copy.jpg"
+  ],
+  "flag-v1-copy": [
+   4000,
+   3000,
+   "Flag V1 copy.png"
+  ],
+  "free-suitcase-mockup-copy": [
+   8292,
+   5528,
+   "Free Suitcase Mockup copy.jpg"
+  ],
+  "premade-v-1-copy": [
+   6000,
+   4000,
+   "Premade V 1 copy.jpg"
+  ],
+  "rome-mask": [
+   3024,
+   4032,
+   "Rome Mask.webp"
+  ],
+  "stickers-mockup-copy": [
+   3000,
+   3665,
+   "Stickers Mockup copy.jpg"
+  ],
+  "cover-unmask": [
+   2400,
+   1596,
+   "crop of Artboard 1 (1).jpg"
+  ]
+ },
+ "letro": {
+  "artboard-1": [
+   7680,
+   4320,
+   "Artboard 1.jpg"
+  ],
+  "i-mac-copy": [
+   5000,
+   3750,
+   "I-Mac copy.png"
+  ],
+  "ios-app-icon-mockup-iphone-16-pro-mockups-copy": [
+   4000,
+   2668,
+   "iOS App Icon Mockup iPhone 16 Pro Mockups copy.png"
+  ]
+ },
+ "rada-coin": {
+  "asset-2": [
+   8001,
+   4500,
+   "Asset 2.jpg"
+  ],
+  "rad-screen-shot-about-product": [
+   1524,
+   872,
+   "Rad screen shot about product.png"
+  ],
+  "rada-1-black-zoom": [
+   1810,
+   1018,
+   "Rada 1 Black Zoom.jpg"
+  ],
+  "screenshot-2026-11-01-at-7-01-33-pm": [
+   1838,
+   404,
+   "Screenshot 2026-11-01 at 7.01.33\u202fPM.png"
+  ],
+  "screenshot-2026-11-01-at-7-01-57-pm": [
+   1850,
+   330,
+   "Screenshot 2026-11-01 at 7.01.57\u202fPM.png"
+  ],
+  "screenshot-2026-11-01-at-7-02-13-pm": [
+   1860,
+   356,
+   "Screenshot 2026-11-01 at 7.02.13\u202fPM.png"
+  ],
+  "screenshot-2026-11-01-at-7-02-28-pm": [
+   1852,
+   344,
+   "Screenshot 2026-11-01 at 7.02.28\u202fPM.png"
+  ],
+  "screenshot-2026-11-01-at-7-02-56-pm": [
+   1854,
+   306,
+   "Screenshot 2026-11-01 at 7.02.56\u202fPM.png"
+  ],
+  "imac-mockup-2-copy": [
+   4000,
+   3000,
+   "iMac_Mockup_2 copy.jpg"
+  ],
+  "result-01-front-v2-clean": [
+   1329,
+   1860,
+   "Result/01_front_v2_clean.png"
+  ],
+  "result-0b4302f4-fe21-448f-8181-e105d347b54c": [
+   800,
+   1024,
+   "Result/0b4302f4-fe21-448f-8181-e105d347b54c.jpeg"
+  ],
+  "result-8b8a9d83-7d44-4eff-86bd-12ca90a92d91": [
+   800,
+   1024,
+   "Result/8b8a9d83-7d44-4eff-86bd-12ca90a92d91.jpeg"
+  ],
+  "result-burgundy-rada-coin-collectible-package": [
+   1109,
+   1419,
+   "Result/Burgundy Rada Coin Collectible Package.png"
+  ],
+  "result-burgundy-rada-coin-packaging-card": [
+   1060,
+   1484,
+   "Result/Burgundy Rada Coin Packaging Card.png"
+  ],
+  "result-gemini-generated-image-5idtys5idtys5idt": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_5idtys5idtys5idt.jpeg"
+  ],
+  "result-gemini-generated-image-6vccgk6vccgk6vcc": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_6vccgk6vccgk6vcc.jpeg"
+  ],
+  "result-gemini-generated-image-6xlbbz6xlbbz6xlb": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_6xlbbz6xlbbz6xlb.jpeg"
+  ],
+  "result-gemini-generated-image-6y6ys46y6ys46y6y-1": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_6y6ys46y6ys46y6y (1).jpeg"
+  ],
+  "result-gemini-generated-image-6y6ys46y6ys46y6y": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_6y6ys46y6ys46y6y.jpeg"
+  ],
+  "result-gemini-generated-image-bx7oxmbx7oxmbx7o": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_bx7oxmbx7oxmbx7o.jpeg"
+  ],
+  "result-gemini-generated-image-cr36acr36acr36ac": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_cr36acr36acr36ac.jpeg"
+  ],
+  "result-gemini-generated-image-eps2teeps2teeps2": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_eps2teeps2teeps2.jpeg"
+  ],
+  "result-gemini-generated-image-qzhpi6qzhpi6qzhp": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_qzhpi6qzhpi6qzhp.jpeg"
+  ],
+  "result-gemini-generated-image-razu2arazu2arazu": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_razu2arazu2arazu.jpeg"
+  ],
+  "result-gemini-generated-image-rp598vrp598vrp59-1": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_rp598vrp598vrp59 (1).jpeg"
+  ],
+  "result-gemini-generated-image-rp598vrp598vrp59": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_rp598vrp598vrp59.jpeg"
+  ],
+  "result-gemini-generated-image-uw24wmuw24wmuw24": [
+   912,
+   1167,
+   "Result/Gemini_Generated_Image_uw24wmuw24wmuw24.jpeg"
+  ],
+  "result-green-frot-view": [
+   912,
+   1167,
+   "Result/Green Frot view.jpeg"
+  ],
+  "result-keep-the-exact-framing-of-the-input-imag": [
+   2048,
+   2048,
+   "Result/Keep-the-exact-framing-of-the-input-imag.png"
+  ],
+  "result-laminated-rada-coin-certificate-close-up-1": [
+   1448,
+   1086,
+   "Result/Laminated Rada Coin Certificate Close-Up (1).png"
+  ],
+  "result-laminated-rada-coin-certificate-close-up": [
+   1448,
+   1086,
+   "Result/Laminated Rada Coin Certificate Close-Up.png"
+  ],
+  "result-luxury-rada-coin-card-packaging": [
+   1060,
+   1484,
+   "Result/Luxury Rada Coin Card Packaging.png"
+  ],
+  "result-persian-gold-coin-certificate-package": [
+   1060,
+   1484,
+   "Result/Persian Gold Coin Certificate Package.png"
+  ],
+  "result-d23f2fad-6974-49c7-81b8-a6bc76bec014": [
+   800,
+   1024,
+   "Result/d23f2fad-6974-49c7-81b8-a6bc76bec014.jpeg"
+  ],
+  "result-text-overlay": [
+   1329,
+   1860,
+   "Result/text_overlay.png"
+  ]
+ }
+}
