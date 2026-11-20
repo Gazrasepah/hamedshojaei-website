@@ -53,7 +53,9 @@ function head({ a, title, desc, path, ogImg }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${site.domain}/${path}">
 <meta property="og:image" content="${site.domain}/assets/${ogImg}">
+${ogImg === 'share.jpg' ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Hamed Shojaei, brand designer">\n' : ''}<meta property="og:site_name" content="Hamed Shojaei">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${site.domain}/assets/${ogImg}">
 <meta name="theme-color" content="#0e0f0d">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="${a}icon.svg" type="image/svg+xml">
@@ -134,7 +136,7 @@ function home() {
       </a></li>`)
     .join('\n      ');
 
-  return `${head({ a, title: `${site.name}, brand designer`, desc: 'Hamed Shojaei designs brand identities, packaging and campaigns built on research and one clear idea. Selected work: Ramzinex, BODAYGA, Rada Coin, KAJ Mehr, ESPARLOUS and Letro.', path: '', ogImg: 'video/loop-ramzinex.jpg' })}
+  return `${head({ a, title: `${site.name}, brand designer`, desc: 'Hamed Shojaei designs brand identities, packaging and campaigns built on research and one clear idea. Selected work: Ramzinex, BODAYGA, Rada Coin, KAJ Mehr, ESPARLOUS and Letro.', path: '', ogImg: 'share.jpg' })}
 ${header({ b, current: 'home' })}
 <main id="main">
 <section class="hero" aria-labelledby="hero-h">
@@ -196,7 +198,7 @@ function work() {
     })
     .join('\n    ');
 
-  return `${head({ a, title: `Work by ${site.name}`, desc: 'Six brand identity projects by Hamed Shojaei across fintech, commerce, gold, travel, architecture and digital products.', path: 'work.html', ogImg: 'video/loop-bodayga.jpg' })}
+  return `${head({ a, title: `Work by ${site.name}`, desc: 'Six brand identity projects by Hamed Shojaei across fintech, commerce, gold, travel, architecture and digital products.', path: 'work.html', ogImg: 'share.jpg' })}
 ${header({ b, current: 'work' })}
 <main id="main">
 <section class="work-hero wrap" aria-labelledby="w-h" data-enter>
@@ -290,7 +292,7 @@ ${footer({ b })}`;
 // ---------- about & contact ----------
 function about() {
   const b = '', a = 'assets/';
-  return `${head({ a, title: `About ${site.name}, brand designer`, desc: 'Hamed Shojaei is a brand designer working across strategy, identity, packaging, signage and campaigns.', path: 'about.html', ogImg: 'video/loop-ramzinex.jpg' })}
+  return `${head({ a, title: `About ${site.name}, brand designer`, desc: 'Hamed Shojaei is a brand designer working across strategy, identity, packaging, signage and campaigns.', path: 'about.html', ogImg: 'share.jpg' })}
 ${header({ b, current: 'about' })}
 <main id="main">
 <section class="page-hero wrap" aria-labelledby="ab-h" data-enter>
@@ -328,7 +330,7 @@ ${footer({ b })}`;
 
 function contact() {
   const b = '', a = 'assets/';
-  return `${head({ a, title: `Contact ${site.name}`, desc: 'Start a brand identity, packaging or campaign project with Hamed Shojaei.', path: 'contact.html', ogImg: 'video/loop-ramzinex.jpg' })}
+  return `${head({ a, title: `Contact ${site.name}`, desc: 'Start a brand identity, packaging or campaign project with Hamed Shojaei.', path: 'contact.html', ogImg: 'share.jpg' })}
 ${header({ b, current: 'contact' })}
 <main id="main">
 <section class="contact wrap" aria-labelledby="ct-h" data-enter>
