@@ -1,0 +1,11 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - generic [ref=f2e3]: Brand designer
+    - heading [level=1] [ref=f2e4]:
+      - text: Hamed
+      - emphasis [ref=f2e5]: Shojaei
+    - generic [ref=f2e6]:
+      - generic [ref=f2e7]: BODAYGA
+      - text: Cannabis B2B marketplace identity
+      - generic [ref=f2e8]: hamedshojaei.com.
+  - figure [ref=f2e9]
