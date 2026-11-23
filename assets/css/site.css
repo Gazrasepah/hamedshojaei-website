@@ -1,14 +1,14 @@
 /* Hamed Shojaei — portfolio. Dark ground, paper type, deep green surfaces, a little burnt orange. */
 
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2-variations");
-  font-weight: 400 900; font-style: normal; font-display: swap;
+  font-family: "Mozilla Headline";
+  src: url("../fonts/mozilla-headline-var.woff2") format("woff2-variations");
+  font-weight: 200 700; font-stretch: 75% 125%; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("../fonts/bodoni-moda-latin-opsz-italic.woff2") format("woff2-variations");
-  font-weight: 400 900; font-style: italic; font-display: swap;
+  font-family: "Mozilla Text";
+  src: url("../fonts/mozilla-text-var.woff2") format("woff2-variations");
+  font-weight: 200 700; font-style: normal; font-display: swap;
 }
 
 /* ---------- tokens ---------- */
@@ -24,13 +24,16 @@
   --green-deep: #102c21;
   --orange: #d0692f;          /* used sparingly: the dot, the active page, focus */
 
-  --serif: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --head: "Mozilla Headline", "Helvetica Neue", Arial, sans-serif;
+  --text: "Mozilla Text", "Helvetica Neue", Arial, sans-serif;
+  --w-light: 260;   /* headline weight */
+  --w-key: 640;     /* the one word that carries the idea */
   --gutter: clamp(16px, 3.4vw, 48px);
   --gap: clamp(10px, 1.3vw, 20px);
   --head-h: 68px;
 
   --fs-mega: clamp(3.6rem, 11.5vw, 12rem);
-  --fs-h1: clamp(3.2rem, 9vw, 9rem);
+  --fs-h1: clamp(2.8rem, 7.6vw, 7.8rem);
   --fs-h2: clamp(2.3rem, 5.2vw, 5rem);
   --fs-h3: clamp(1.45rem, 2.2vw, 2.05rem);
   --fs-lead: clamp(1.2rem, 1.8vw, 1.6rem);
@@ -47,8 +50,8 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 12px); background: var(--bg); }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--serif); font-size: var(--fs-body); line-height: 1.55;
-  font-optical-sizing: auto; font-kerning: normal; text-rendering: optimizeLegibility;
+  font-family: var(--text); font-size: var(--fs-body); line-height: 1.6; font-weight: 400;
+  font-kerning: normal; text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 ::selection { background: var(--ink); color: var(--bg); }
@@ -56,7 +59,12 @@ img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-em { font-style: italic; }
+em { font-style: normal; }
+/* Display type: Mozilla Headline, light. The key word (em) turns heavy instead of italic. */
+.h2, .h3, .hero-h, .cta-h, .page-h, .p-h, .row-name, .cap-name, .wcap-name, .pnav-name, .foot-word, .mark, .quote p, .cap-list li, .lead, .p-line {
+  font-family: var(--head); font-weight: var(--w-light);
+}
+:is(.h2, .h3, .hero-h, .cta-h, .page-h, .foot-word, .quote p) em { font-weight: var(--w-key); }
 sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; color: var(--muted); font-style: normal; margin-left: .2em; }
 :focus-visible { outline: 1.5px solid var(--orange); outline-offset: 4px; }
 
@@ -68,13 +76,12 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
   font-size: var(--fs-label); letter-spacing: .18em; text-transform: uppercase;
   font-weight: 500; line-height: 1.4; color: var(--muted);
 }
-.h2 { font-size: var(--fs-h2); font-weight: 400; line-height: .98; letter-spacing: -.02em; }
-.h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.12; letter-spacing: -.01em; }
-.h2 em, .page-h em, .cta-h em, .hero-h em { color: var(--soft); }
-/* Two-part headlines break where the thought turns; the italic word is the idea. */
+.h2 { font-size: var(--fs-h2); line-height: 1; letter-spacing: -.02em; }
+.h3 { font-size: var(--fs-h3); font-weight: 350; line-height: 1.15; letter-spacing: -.01em; }
+/* Two-part headlines break where the thought turns; the heavy word is the idea. */
 @media (min-width: 761px) { .ln { display: block; } }
 .cta-h:has(.ln), .page-h:has(.ln) { max-width: none; }
-.h3 em { font-weight: 400; }
+.h3 em { font-weight: 600; }
 .lead { font-size: var(--fs-lead); line-height: 1.38; letter-spacing: -.005em; color: var(--soft); }
 
 /* drawn underline links */
@@ -111,7 +118,7 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 }
 .site-head.is-hidden { transform: translateY(-100%); }
 .head-row { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.mark { font-size: 1.3rem; letter-spacing: -.005em; font-weight: 500; white-space: nowrap; }
+.mark { font-size: 1.2rem; letter-spacing: -.01em; font-weight: 600; white-space: nowrap; }
 .mark .dot, .foot-word .dot { color: var(--orange); }
 .nav { display: flex; gap: clamp(18px, 3vw, 44px); }
 .nav a { position: relative; font-size: 1rem; padding: 12px 0; color: var(--soft); transition: color var(--t-fast); }
@@ -139,9 +146,10 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
   padding-top: clamp(20px, 4vh, 48px); padding-bottom: clamp(20px, 3.6vh, 40px);
 }
 .hero-top .label { grid-area: label; }
-.name-fx .ch { font-variation-settings: "wght" 400, "opsz" 96; }
+.name-fx .ch { font-variation-settings: "wght" 260, "wdth" 100; }
+.name-fx em .ch { font-variation-settings: "wght" 640, "wdth" 100; }
 .name-fx .w { white-space: nowrap; }
-.hero-h { grid-area: h1; font-size: min(clamp(3.4rem, 10.4vw, 11rem), 19svh); font-weight: 400; line-height: .84; letter-spacing: -.035em; white-space: nowrap; }
+.hero-h { grid-area: h1; font-size: min(clamp(3.2rem, 9.6vw, 10rem), 18svh); line-height: .9; letter-spacing: -.035em; white-space: nowrap; }
 .hero-p { grid-area: p; font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.5; color: var(--muted); padding-bottom: .5em; }
 
 .featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 3vw, 44px) var(--gap); }
@@ -184,8 +192,7 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 .cta { background: var(--green); color: var(--ink); }
 .cta-in { padding-block: clamp(96px, 12vw, 180px); }
 .cta .label { color: rgba(236,233,226,.7); }
-.cta-h { font-size: var(--fs-h1); font-weight: 400; line-height: .92; letter-spacing: -.03em; margin: 18px 0 clamp(32px, 4vw, 56px); max-width: 14ch; }
-.cta .cta-h em { color: var(--ink); }
+.cta-h { font-size: var(--fs-h1); line-height: .95; letter-spacing: -.03em; margin: 18px 0 clamp(32px, 4vw, 56px); max-width: 14ch; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
 .mail-link { font-size: clamp(1.6rem, 4vw, 3.4rem); letter-spacing: -.015em; line-height: 1.2; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size var(--t-mid) var(--ease); padding-bottom: 4px; overflow-wrap: anywhere; }
 .mail-link:hover { background-size: 0 1px; background-position: 100% 100%; }
@@ -193,15 +200,15 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 /* ---------- footer ---------- */
 .site-foot { background: var(--bg); padding: clamp(56px, 7vw, 100px) 0 28px; overflow: hidden; }
 .foot-word { font-size: clamp(3.6rem, 15.5vw, 16rem); line-height: .82; letter-spacing: -.04em; white-space: nowrap; margin-bottom: clamp(32px, 5vw, 64px); }
-.foot-word em { color: var(--soft); }
+.foot-word em { color: var(--ink); }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 40px; border-top: 1px solid var(--line); padding-top: 20px; font-size: .95rem; color: var(--muted); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .foot-links a { color: var(--ink); display: inline-block; padding-block: 12px; }
 
 /* ---------- work page ---------- */
 .work-hero { padding-top: clamp(40px, 8vh, 110px); padding-bottom: clamp(48px, 7vw, 100px); }
-.page-h { font-size: var(--fs-h1); font-weight: 400; line-height: .92; letter-spacing: -.03em; max-width: 16ch; margin-top: 18px; }
-.work-hero .page-h { font-size: var(--fs-mega); line-height: .84; }
+.page-h { font-size: var(--fs-h1); line-height: .95; letter-spacing: -.03em; max-width: 16ch; margin-top: 18px; }
+.work-hero .page-h { font-size: var(--fs-mega); line-height: .88; }
 .work-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px clamp(32px, 6vw, 96px); margin-top: clamp(32px, 5vw, 64px); border-top: 1px solid var(--line); padding-top: 24px; }
 .work-intro .lead { max-width: 34ch; }
 .work-sectors { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
@@ -222,7 +229,7 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 .p-hero { padding-top: clamp(32px, 6vh, 80px); }
 .p-top { display: grid; gap: 12px; padding-bottom: clamp(28px, 4vw, 52px); }
 .crumb { color: var(--soft); }
-.p-h { font-size: var(--fs-mega); font-weight: 400; line-height: .86; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.p-h { font-size: var(--fs-mega); line-height: .9; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .p-line { font-size: var(--fs-lead); color: var(--soft); }
 .p-film { max-height: 86svh; }
 
@@ -272,7 +279,7 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 .pnav a:hover .pnav-name { background-size: 100% 1px; }
 .pnav a:hover .arr-l { transform: translateX(-4px); }
 .pnav a:hover .arr-r { transform: translateX(4px); }
-.pnav-all .pnav-name { font-style: italic; color: var(--soft); }
+.pnav-all .pnav-name { font-weight: var(--w-key); color: var(--soft); }
 
 /* ---------- about & contact ---------- */
 .page-hero { padding-top: clamp(48px, 9vh, 120px); }
@@ -286,7 +293,7 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 .cap-list a { display: inline-block; }
 .quote { padding-bottom: clamp(80px, 11vw, 160px); }
 .quote blockquote { border-top: 1px solid var(--line); padding-top: clamp(32px, 4vw, 56px); display: grid; gap: 20px; }
-.quote p { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: -.02em; font-style: italic; max-width: 22ch; color: var(--soft); }
+.quote p { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: -.02em; max-width: 22ch; color: var(--soft); }
 
 .contact { min-height: calc(100svh - var(--head-h)); padding-top: clamp(48px, 9vh, 120px); padding-bottom: clamp(64px, 9vw, 140px); display: flex; flex-direction: column; }
 .contact-grid { margin-top: auto; padding-top: clamp(48px, 7vw, 100px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px clamp(32px, 6vw, 96px); align-items: end; }

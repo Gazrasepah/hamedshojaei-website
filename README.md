@@ -1,6 +1,6 @@
 # hamedshojaei.com
 
-Static site: dark ground, Bodoni Moda, deep green `#163a2c` surfaces and a little burnt orange `#d0692f`.
+Static site: dark ground, Mozilla Headline and Mozilla Text, deep green `#163a2c` surfaces and a little burnt orange `#d0692f`.
 
 Pages: `index.html` (home: four featured projects, then all six), `work.html` (all projects), `about.html`, `contact.html`, and one page per project in `projects/`.
 
@@ -28,4 +28,4 @@ Then open http://localhost:4321.
 
 The site is hosted on Vercel (project `hamedshojaei`) and connected to the GitHub repo `Gazrasepah/hamedshojaei-website`. After `node src/build.mjs`, commit and push to `main`; Vercel publishes it to hamedshojaei.com in about a minute. `src/` and this README are kept off the live site by `.vercelignore`.
 
-Font: Bodoni Moda (SIL Open Font License, `assets/fonts/OFL.txt`), self-hosted.
+Fonts: Mozilla Headline (headings, the name) and Mozilla Text (body), both variable and self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`). Neither has an italic, so the key word in a headline is set heavy instead. Share pictures are rendered from `src/share.html` and `src/share-project.html`.

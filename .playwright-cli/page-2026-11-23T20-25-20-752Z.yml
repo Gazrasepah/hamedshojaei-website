@@ -1,0 +1,11 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - generic [ref=f3e3]: Brand designer
+    - heading [level=1] [ref=f3e4]:
+      - text: Hamed
+      - emphasis [ref=f3e5]: Shojaei
+    - generic [ref=f3e6]:
+      - generic [ref=f3e7]: Rada Coin
+      - text: Gold coin packaging
+      - generic [ref=f3e8]: hamedshojaei.com.
+  - figure [ref=f3e9]

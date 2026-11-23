@@ -1,0 +1,10 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]: Brand designer
+    - generic [ref=e4]: Portfolio 2026
+  - heading [level=1] [ref=e5]:
+    - text: Hamed
+    - emphasis [ref=e6]: Shojaei
+  - generic [ref=e9]:
+    - generic [ref=e10]: hamedshojaei.com.
+    - generic [ref=e11]: Identity · Packaging · Campaigns

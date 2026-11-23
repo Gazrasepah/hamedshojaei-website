@@ -64,14 +64,16 @@
     hoverVids.forEach((v) => io2.observe(v));
   }
 
-  // 5. The name: letters near the pointer grow heavy and sturdy; far ones stay hairline-fine.
-  //    Bodoni Moda's weight (400-900) and optical size (6-96) axes do the work.
+  // 5. The name: near the pointer, letters swap weight (light "Hamed" turns heavy, heavy "Shojaei" turns light)
+  //    and widen a little. Mozilla Headline's weight (200-700) and width (75-125) axes do the work.
   const name = document.querySelector('.name-fx');
   if (name && !reduce) {
     const chars = [...name.querySelectorAll('.ch')];
     const cur = chars.map(() => 0);
+    const from = chars.map((c) => (c.closest('em') ? 640 : 260));
+    const to = chars.map((c) => (c.closest('em') ? 220 : 700));
     let px = null, py = null, lastMove = -1e9, raf = 0, visible = true;
-    const W0 = 400, W1 = 880, O0 = 96, O1 = 9;
+    const D0 = 100, D1 = 114;
     const tick = (now) => {
       const fs = parseFloat(getComputedStyle(name).fontSize);
       const R = fs * 1.5;
@@ -94,7 +96,7 @@
         }
         cur[i] += (t - cur[i]) * (idle ? 0.06 : 0.14);
         if (Math.abs(t - cur[i]) > 0.002) busy = true;
-        c.style.fontVariationSettings = `"wght" ${(W0 + (W1 - W0) * cur[i]).toFixed(1)}, "opsz" ${(O0 + (O1 - O0) * cur[i]).toFixed(1)}`;
+        c.style.fontVariationSettings = `"wght" ${(from[i] + (to[i] - from[i]) * cur[i]).toFixed(1)}, "wdth" ${(D0 + (D1 - D0) * cur[i]).toFixed(1)}`;
       });
       raf = (visible && (idle || busy)) ? requestAnimationFrame(tick) : 0;
     };

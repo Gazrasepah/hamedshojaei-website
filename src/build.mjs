@@ -59,7 +59,8 @@ ${ogImg.startsWith('share') ? `<meta property="og:image:width" content="1200">\n
 <meta name="theme-color" content="#0e0f0d">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="${a}icon.svg" type="image/svg+xml">
-<link rel="preload" href="${a}fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${a}fonts/mozilla-headline-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${a}fonts/mozilla-text-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a}css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="${a}js/site.js" defer></script>
