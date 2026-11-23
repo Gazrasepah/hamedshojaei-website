@@ -11,6 +11,18 @@
   font-weight: 200 700; font-style: normal; font-display: swap;
 }
 
+/* Bodoni Moda: only for Hamed's name in the homepage hero */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2-variations");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/bodoni-moda-latin-opsz-italic.woff2") format("woff2-variations");
+  font-weight: 400 900; font-style: italic; font-display: swap;
+}
+
 /* ---------- tokens ---------- */
 :root {
   --bg: #0e0f0d;
@@ -146,10 +158,12 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
   padding-top: clamp(20px, 4vh, 48px); padding-bottom: clamp(20px, 3.6vh, 40px);
 }
 .hero-top .label { grid-area: label; }
-.name-fx .ch { font-variation-settings: "wght" 260, "wdth" 100; }
-.name-fx em .ch { font-variation-settings: "wght" 640, "wdth" 100; }
+.name-fx .ch { font-variation-settings: "wght" 400, "opsz" 96; }
 .name-fx .w { white-space: nowrap; }
-.hero-h { grid-area: h1; font-size: min(clamp(3.2rem, 9.6vw, 10rem), 18svh); line-height: .9; letter-spacing: -.035em; white-space: nowrap; }
+.hero-h { grid-area: h1; font-size: min(clamp(3.4rem, 10.4vw, 11rem), 19svh); line-height: .84; letter-spacing: -.035em; white-space: nowrap; }
+/* The name keeps the Bodoni Moda of the first design: roman "Hamed", italic "Shojaei". */
+.hero-h { font-family: "Bodoni Moda", "Bodoni 72", Didot, serif; font-weight: 400; font-optical-sizing: auto; }
+.hero-h em { font-style: italic; font-weight: 400; color: var(--soft); }
 .hero-p { grid-area: p; font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.5; color: var(--muted); padding-bottom: .5em; }
 
 .featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 3vw, 44px) var(--gap); }

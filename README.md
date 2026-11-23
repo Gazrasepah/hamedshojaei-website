@@ -28,4 +28,4 @@ Then open http://localhost:4321.
 
 The site is hosted on Vercel (project `hamedshojaei`) and connected to the GitHub repo `Gazrasepah/hamedshojaei-website`. After `node src/build.mjs`, commit and push to `main`; Vercel publishes it to hamedshojaei.com in about a minute. `src/` and this README are kept off the live site by `.vercelignore`.
 
-Fonts: Mozilla Headline (headings, the name) and Mozilla Text (body), both variable and self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`). Neither has an italic, so the key word in a headline is set heavy instead. Share pictures are rendered from `src/share.html` and `src/share-project.html`.
+Fonts: Mozilla Headline (headings) and Mozilla Text (body), both variable and self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`). Hamed's name in the homepage hero stays in Bodoni Moda, roman and italic (`assets/fonts/OFL-Bodoni-Moda.txt`). Neither has an italic, so the key word in a headline is set heavy instead. Share pictures are rendered from `src/share.html` and `src/share-project.html`.
