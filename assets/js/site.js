@@ -71,7 +71,7 @@
     const chars = [...name.querySelectorAll('.ch')];
     const cur = chars.map(() => 0);
     let px = null, py = null, lastMove = -1e9, raf = 0, visible = true;
-    const W0 = 400, W1 = 880, O0 = 96, O1 = 9;
+    const W0 = 400, W1 = 880, O0 = 96, O1 = 6;
     const tick = (now) => {
       const fs = parseFloat(getComputedStyle(name).fontSize);
       const R = fs * 1.5;
