@@ -18,7 +18,7 @@ const W = 10;          // room width
 const RH = 4.4;        // room height
 const D = 9;           // room depth
 // floor-to-floor; the gap above each room is the dark slab. Taller on a phone, where the camera stands further back.
-const H = innerWidth / innerHeight < 0.85 ? 12 : 6.6;
+const H = innerWidth / innerHeight < 0.85 ? 9 : 6.6;
 const SW = 5.9, SH = SW / 1.6;     // the screen, 16:10 like the films
 const SY = 2.2;                    // screen centre above the floor
 const EYE = 2.05;                  // camera height above the floor
@@ -320,9 +320,12 @@ if (renderer) {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // keep the whole screen in frame on a tall phone
-    const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
-    zRest = Math.max(5.2, (SW * 0.62) / Math.tan(hf) - D);
+    // On a tall screen, a wider lens and the whole back wall in frame, so it still reads as a room
+    const portrait = camera.aspect < 0.85;
+    camera.fov = portrait ? 60 : 40;
+    const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+    zRest = portrait ? (W * 0.56) / tanH - D : Math.max(5.2, (SW * 0.62) / tanH - D);
+    scene.fog.near = zRest + 18; scene.fog.far = zRest + 40;
     camera.updateProjectionMatrix();
   };
   resize();
