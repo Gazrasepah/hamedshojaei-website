@@ -240,7 +240,22 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 .wcap-scope { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
 
 /* ---------- project page ---------- */
+/* The stage: the film centred on the first screen, at the exact size and place the lift's
+   camera lands on (assets/js/lift.js, landingRect), so Explore runs straight into it. */
+.p-stage { position: relative; height: calc(100svh - var(--head-h)); display: grid; place-items: center; }
+.stage-frame { position: relative; left: calc((100vw - 100%) / 2); /* centre on the window, as the lift does, even with a scrollbar */ width: min(64vw, calc((100svh - var(--head-h)) * 1.152)); aspect-ratio: 16 / 10; background: #000; overflow: hidden; }
+.stage-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage-bar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-bottom: clamp(16px, 2vw, 28px); }
+.stage-bar .label { color: var(--ink); }
+.stage-n { color: var(--muted); margin-right: .8em; }
+.stage-back { justify-self: center; }
+.stage-down { justify-self: end; }
+.stage-back:hover, .stage-down:hover { color: var(--orange); }
 .p-hero { padding-top: clamp(32px, 6vh, 80px); }
+/* arriving from the lift: the frame is already in place, the chrome around it fades in */
+.from-lift .site-head, .from-lift .stage-bar { animation: lift-in .7s var(--ease) .1s both; }
+@keyframes lift-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .from-lift .site-head, .from-lift .stage-bar { animation: none; } }
 .p-top { display: grid; gap: 12px; padding-bottom: clamp(28px, 4vw, 52px); }
 .crumb { color: var(--soft); }
 .p-h { font-size: var(--fs-mega); line-height: .9; letter-spacing: -.035em; overflow-wrap: anywhere; }
@@ -344,6 +359,10 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 }
 @media (max-width: 760px) {
   :root { --head-h: 60px; }
+  .stage-frame { width: calc(100vw - 32px); }
+  .stage-bar { grid-template-columns: 1fr auto; }
+  .stage-down { display: none; }
+  .stage-back { justify-self: end; }
   .mark { font-size: 1.12rem; }
   .nav { gap: 18px; }
   .nav a { font-size: .95rem; }

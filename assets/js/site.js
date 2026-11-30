@@ -18,6 +18,20 @@
   }, { passive: true });
   addEventListener('focusin', () => head && head.classList.remove('is-hidden'));
 
+  // 2b. Arriving from the lift's Explore: pick the film up at the frame the lift left it on.
+  const stage = document.querySelector('video[data-stage]');
+  if (stage) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('lift-film') || 'null');
+      sessionStorage.removeItem('lift-film');
+      if (saved && saved.slug === stage.dataset.stage && Date.now() - saved.at < 8000) {
+        root.classList.add('from-lift');
+        const seek = () => { if (stage.duration) stage.currentTime = (saved.t + (Date.now() - saved.at) / 1000 + 0.05) % stage.duration; };
+        stage.readyState >= 1 ? seek() : stage.addEventListener('loadedmetadata', seek, { once: true });
+      }
+    } catch { /* storage blocked: start from the top */ }
+  }
+
   // 3. Films: muted loops play while on screen. A button (where present) pauses and resumes.
   const vids = [...document.querySelectorAll('video[data-autoplay]')];
   const setState = (v, playing) => {
