@@ -63,7 +63,7 @@ ${ogImg.startsWith('share') ? `<meta property="og:image:width" content="1200">\n
 <link rel="preload" href="${a}fonts/mozilla-headline-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${a}fonts/mozilla-text-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a}css/site.css?v=${V}">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');addEventListener('pageswap',(e)=>{if(e.viewTransition&&!document.documentElement.classList.contains('vt-lift'))e.viewTransition.skipTransition()})</script>
 <script src="${a}js/site.js?v=${V}" defer></script>${extra ? `\n${extra}` : ''}
 </head>
 <body>
@@ -242,6 +242,7 @@ ${header({ b, current: 'work' })}
 <main id="main" class="project">
 <section class="p-stage" aria-label="${esc(p.name)} film">
   <figure class="stage-frame"><video muted loop playsinline autoplay preload="auto" poster="${a}video/loop-${p.slug}.jpg" data-autoplay data-stage="${p.slug}" aria-label="${esc(p.name)} work in motion"><source src="${a}video/loop-${p.slug}.mp4" type="video/mp4"></video></figure>
+  <script>/* from the lift's Explore: show its last frame before the first paint, and hold the film until it is at that moment (site.js) */(()=>{try{const s=JSON.parse(sessionStorage.getItem('lift-film')||'null');if(!s||s.slug!==${JSON.stringify(p.slug)}||Date.now()-s.at>8000)return;document.documentElement.classList.add('from-lift');const f=document.currentScript.previousElementSibling,v=f.querySelector('video');v.autoplay=false;v.removeAttribute('autoplay');if(s.still){const i=new Image();i.className='stage-still';i.alt='';i.src=s.still;f.append(i);}}catch(e){}})()</script>
   <div class="stage-bar wrap">
     <p class="label"><span class="stage-n">${projects.length - i}/${projects.length}</span> ${esc(p.name)}</p>
     <a class="label stage-back" href="${b}index.html#${projects.length - i}f">Back to the lift</a>

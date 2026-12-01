@@ -1,3 +1,5 @@
+@view-transition { navigation: auto; } /* only Explore keeps it: the head script skips every other navigation */
+
 /* Home: the lift. A fixed screen over a 3D stack of rooms (assets/js/lift.js).
    Same palette and fonts as the rest of the site. */
 
@@ -37,6 +39,7 @@ html:has(.lift), body:has(.lift) { height: 100%; overflow: hidden; overscroll-be
 /* Explore: the chrome steps aside, then everything but the screen goes to the page colour,
    leaving the frame exactly where the project page draws it. */
 .l-mask { position: absolute; z-index: 4; pointer-events: none; box-shadow: 0 0 0 300vmax var(--bg); opacity: 0; } /* faded in by lift.js as the camera lands */
+.l-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .lift.is-leaving :is(.l-top, .l-main, .l-bottom, .l-hint, .l-grain) { opacity: 0; transition: opacity .35s var(--ease); pointer-events: none; }
 .lift.is-leaving::after { opacity: 0; transition: opacity .6s var(--ease); }
 

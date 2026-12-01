@@ -18,18 +18,37 @@
   }, { passive: true });
   addEventListener('focusin', () => head && head.classList.remove('is-hidden'));
 
-  // 2b. Arriving from the lift's Explore: pick the film up at the frame the lift left it on.
+  // 2b. Arriving from the lift's Explore: the inline script under the frame has already put the lift's
+  //     last frame over the film (.stage-still). Seek the film to that moment, start it there,
+  //     and lift the still away only once a real frame of the film is on screen.
   const stage = document.querySelector('video[data-stage]');
   if (stage) {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('lift-film') || 'null');
-      sessionStorage.removeItem('lift-film');
-      if (saved && saved.slug === stage.dataset.stage && Date.now() - saved.at < 8000) {
-        root.classList.add('from-lift');
-        const seek = () => { if (stage.duration) stage.currentTime = (saved.t + (Date.now() - saved.at) / 1000 + 0.05) % stage.duration; };
-        stage.readyState >= 1 ? seek() : stage.addEventListener('loadedmetadata', seek, { once: true });
-      }
-    } catch { /* storage blocked: start from the top */ }
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('lift-film') || 'null'); sessionStorage.removeItem('lift-film'); } catch { /* storage blocked */ }
+    if (saved && root.classList.contains('from-lift') && saved.slug === stage.dataset.stage) {
+      const still = stage.parentElement.querySelector('.stage-still');
+      const reveal = () => {
+        if (!still) return;
+        still.classList.add('is-gone');
+        setTimeout(() => still.remove(), 400);
+      };
+      stage.holdForLift = true;                 // section 3 leaves it paused until the seek lands
+      const start = () => {
+        stage.holdForLift = false; stage.userPaused = reduce;
+        if (reduce) return reveal();
+        stage.play().catch(() => {});
+        if (stage.requestVideoFrameCallback) stage.requestVideoFrameCallback(() => requestAnimationFrame(reveal));
+        stage.addEventListener('playing', () => setTimeout(reveal, stage.requestVideoFrameCallback ? 700 : 60), { once: true });  // safety net
+      };
+      const seek = () => {
+        const t = stage.duration ? (saved.t + (Date.now() - saved.at) / 1000 + 0.05) % stage.duration : 0;
+        stage.addEventListener('seeked', start, { once: true });
+        stage.currentTime = t;
+      };
+      stage.preload = 'auto';
+      stage.readyState >= 1 ? seek() : stage.addEventListener('loadedmetadata', seek, { once: true });
+      setTimeout(() => { if (stage.holdForLift) start(); }, 4000);   // a slow network: don't hold forever
+    }
   }
 
   // 3. Films: muted loops play while on screen. A button (where present) pauses and resumes.
@@ -41,7 +60,7 @@
     b.setAttribute('aria-label', playing ? 'Pause film' : 'Play film');
   };
   vids.forEach((v) => {
-    v.userPaused = reduce; // under reduced motion, films wait for a press
+    v.userPaused = reduce || !!v.holdForLift; // under reduced motion, films wait for a press; from the lift, until the seek lands
     v.addEventListener('play', () => setState(v, true));
     v.addEventListener('pause', () => setState(v, false));
     const b = v.parentElement.querySelector('.vid-toggle');

@@ -368,7 +368,7 @@ if (renderer) {
       aim.lerp(new THREE.Vector3(0, end.y, end.z - 10), e);
       roll *= 1 - e; yaw *= 1 - e;
       mask.style.opacity = clamp((exploreT - 0.82) / 0.18, 0, 1).toFixed(3);
-      if (exploreT >= 1 && !leaving) { leaving = true; requestAnimationFrame(() => { location.href = ui.explore.href; }); }
+      if (exploreT >= 1 && !leaving) { leaving = true; land(); }
     }
     camera.position.copy(pos);
     camera.lookAt(aim);
@@ -416,6 +416,26 @@ if (renderer) {
     return new THREE.Vector3(0, floorY + SY + offset, -D + 0.07 + dz);
   }
   const mask = root.querySelector('.l-mask');
+  // Landed: freeze the film's current frame into the frame, hand it to the project page, then go.
+  // The page shows this exact picture before its first paint and lets the film take over from it.
+  const land = () => {
+    const i = Math.round(cur), f = floors[i], v = videos[i], r = landingRect();
+    const saved = { slug: f.slug, t: v.currentTime, at: Date.now() };
+    try {
+      if (v.readyState >= 2) {
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        const c = document.createElement('canvas');
+        c.width = Math.round(r.w * dpr); c.height = Math.round(r.h * dpr);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        saved.still = c.toDataURL('image/jpeg', 0.86);
+        c.className = 'l-still';
+        mask.replaceChildren(c);
+      }
+    } catch { /* a tainted or unready frame: go without the still */ }
+    try { sessionStorage.setItem('lift-film', JSON.stringify(saved)); } catch {}
+    document.documentElement.classList.add('vt-lift');   // let this one navigation cross-fade (see head script)
+    requestAnimationFrame(() => { location.href = ui.explore.href; });
+  };
 
   ui.explore.addEventListener('click', (e) => {
     if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -426,14 +446,13 @@ if (renderer) {
     Object.assign(mask.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
     exploring = true; exploreT = 0; exploreStart = performance.now(); leaving = false;
     root.classList.add('is-leaving');
-    const f = floors[Math.round(cur)], v = videos[Math.round(cur)];
-    try { sessionStorage.setItem('lift-film', JSON.stringify({ slug: f.slug, t: v.currentTime, at: Date.now() })); } catch {}
   });
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     exploring = false; exploreT = 0; leaving = false;
-    mask.style.opacity = '0';
+    mask.style.opacity = '0'; mask.replaceChildren();
     root.classList.remove('is-leaving');
+    document.documentElement.classList.remove('vt-lift');
   });
 } else {
   // no WebGL: the counter and the still still move with the scroll
