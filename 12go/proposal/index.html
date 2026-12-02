@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Voorstel voor het redesign van 12gobiking.nl door Hamed Shojaei.">
+<title>12GO Redesign Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single reading column (~68ch) with a sticky language/section bar; findings as a ruled list, phases as a timeline table. */
+:root{
+  --bg:#fbfaf8; --surface:#ffffff; --ink:#161b1c; --ink-2:#434a4c; --muted:#6a7173; --line:#e4e0da;
+  --accent:#e8860f; --accent-ink:#161b1c; --accent-soft:#fdf0de; --sev-hi:#b4361a; --sev-md:#a86a00; --sev-lo:#4d6b52;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121516;--surface:#1a1f20;--ink:#eef0ef;--ink-2:#c4c9c9;--muted:#959c9d;--line:#2c3335;--accent:#f39a2b;--accent-ink:#121516;--accent-soft:#2d2416;--sev-hi:#f07a5c;--sev-md:#e5b04a;--sev-lo:#8fbf95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121516;--surface:#1a1f20;--ink:#eef0ef;--ink-2:#c4c9c9;--muted:#959c9d;--line:#2c3335;--accent:#f39a2b;--accent-ink:#121516;--accent-soft:#2d2416;--sev-hi:#f07a5c;--sev-md:#e5b04a;--sev-lo:#8fbf95;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+html[data-lang="nl"] [lang="en"], html[data-lang="en"] [lang="nl"]{display:none!important}
+.page{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar .in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:16px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{white-space:nowrap;color:var(--ink-2);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+.bar nav a:hover{background:var(--accent-soft);color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:transparent;color:var(--ink);font:600 13px var(--f-body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:-.005em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}
+h2{font-size:clamp(28px,4.2vw,36px);margin-bottom:18px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+.cover{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.cover .for{font:600 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.cover .lede{font-size:19px;color:var(--ink-2);margin-top:20px;max-width:58ch}
+.muted-s{font-size:13px;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;font-size:14px}
+.meta div{border-top:2px solid var(--ink);padding-top:10px;min-width:0}
+.meta span{display:block;color:var(--muted)}
+.meta b{font-weight:600}
+section{padding-top:56px}
+.kicker{font:600 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:20px 22px;margin:8px 0 18px}
+.callout p:last-child{margin:0}
+ul.plain{margin:0 0 14px;padding-left:20px}
+ul.plain li{margin-bottom:6px}
+.finding{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:20px 0;border-top:1px solid var(--line)}
+.finding:last-child{border-bottom:1px solid var(--line)}
+.sev{font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:4px;align-self:start;margin-top:3px;white-space:nowrap;border:1px solid currentColor}
+.sev.hi{color:var(--sev-hi)}.sev.md{color:var(--sev-md)}.sev.lo{color:var(--sev-lo)}
+.finding h3{font-size:20px}
+.finding p{margin:0;color:var(--ink-2)}
+.finding .ev{font-size:14px;color:var(--muted);margin-top:6px}
+.finding .ev code{font-size:13px;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--ink-2);margin:0}
+.path{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 15px var(--f-body);margin:6px 0 20px}
+.path span{background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.path i{font-style:normal;color:var(--muted)}
+.tbl{overflow-x:auto;margin:4px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td b{font-weight:600}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fill{color:var(--accent);font-weight:600}
+.next{margin-top:56px;padding:28px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.next h2{color:var(--bg)}
+.next p{color:var(--bg);opacity:.85}
+.fine{font-size:13px;color:var(--muted);margin-top:40px}
+@media (max-width:640px){.meta,.cols{grid-template-columns:1fr}.finding{grid-template-columns:1fr}.cover{padding-top:40px}}
+</style>
+<style>*{box-sizing:border-box}html,body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <nav aria-label="Sections">
+    <a href="#samenvatting"><span lang="nl">Samenvatting</span><span lang="en">Summary</span></a>
+    <a href="#bevindingen"><span lang="nl">Bevindingen</span><span lang="en">Findings</span></a>
+    <a href="#concept">Concept</a>
+    <a href="#aanpak"><span lang="nl">Aanpak</span><span lang="en">Approach</span></a>
+    <a href="#investering"><span lang="nl">Investering</span><span lang="en">Investment</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="nl" aria-pressed="true">NL</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div></div>
+
+<main class="page">
+  <header class="cover">
+    <div class="for"><span lang="nl">Voorstel voor 12GO Biking · december 2026</span><span lang="en">Proposal for 12GO Biking · December 2026</span></div>
+    <h1><span lang="nl">Laat de website verkopen wat de winkel al verkoopt</span><span lang="en">Make the website sell what the store already sells</span></h1>
+    <p class="lede"><span lang="nl">12gobiking.nl is snel en technisch solide. Wat ontbreekt is het verhaal: de grootste testbaan van de Benelux, eerlijk advies en fietsen die vandaag mee kunnen, verdwijnen achter kortingsbanners. Dit voorstel herstelt eerst wat klanten nu kost, en ontwerpt daarna de route die het meeste oplevert: homepage, e-bikecategorie en productpagina.</span><span lang="en">12gobiking.nl is fast and technically sound. What’s missing is the story: the largest test track in the Benelux, honest advice and bikes you can ride home today get lost behind discount banners. This proposal first fixes what is costing you customers now, then redesigns the path that earns the most: homepage, e-bike category and product page.</span></p>
+    <div class="meta">
+      <div><span lang="nl">Door</span><span lang="en">By</span><b>Hamed Shojaei</b></div>
+      <div><span lang="nl">Voor</span><span lang="en">For</span><b>12GO Biking, Moordrecht</b></div>
+      <div><span lang="nl">Scope</span><span lang="en">Scope</span><b><span lang="nl">Audit, redesign, uitvoering</span><span lang="en">Audit, redesign, delivery</span></b></div>
+      <div><span lang="nl">Doorlooptijd</span><span lang="en">Timeline</span><b><span lang="nl">ca. 10–15 weken</span><span lang="en">about 10–15 weeks</span></b></div>
+    </div>
+  </header>
+
+  <section id="samenvatting">
+    <div class="kicker"><span lang="nl">Samenvatting</span><span lang="en">Summary</span></div>
+    <h2><span lang="nl">Geen nieuwe webshop, een betere</span><span lang="en">Not a new webshop, a better one</span></h2>
+    <p><span lang="nl">Jullie draaien op Magento 2 met het Hyvä-thema. Dat is een moderne, snelle basis: de homepage laadt in ongeveer een seconde. Een complete herbouw zou geld en tijd kosten zonder dat klanten het merken. Wij werken daarom binnen het bestaande thema, naast jullie huidige ontwikkelpartner, en richten ons op drie dingen:</span><span lang="en">You run on Magento 2 with the Hyvä theme. That’s a modern, fast base: the homepage loads in about a second. A full rebuild would cost money and time without customers noticing. So we work inside the existing theme, alongside your current development partner, and focus on three things:</span></p>
+    <ul class="plain">
+      <li><span lang="nl"><b>Vertrouwen herstellen.</b> Een fiets voor €0 op de homepage en vier verschillende reviewscores ondermijnen een merk met 24.000 reviews.</span><span lang="en"><b>Restore trust.</b> A €0 bike on the homepage and four different review scores undermine a brand with 24,000 reviews.</span></li>
+      <li><span lang="nl"><b>De winkel online laten zien.</b> Testbaan, werkplaats, bikefitting en direct-mee-service zijn jullie voorsprong op webshops zonder winkel. Nu staan ze in één alinea onderaan de homepage.</span><span lang="en"><b>Show the store online.</b> Test track, workshop, bike fitting and ride-home-today service are your edge over online-only shops. Today they sit in one paragraph at the bottom of the homepage.</span></li>
+      <li><span lang="nl"><b>Sneller de juiste e-bike vinden.</b> Minder klikken tot het productoverzicht, specificaties op de kaart, framemaat op basis van lengte.</span><span lang="en"><b>Find the right e-bike faster.</b> Fewer clicks to the product grid, specs on the card, frame size from your height.</span></li>
+    </ul>
+  </section>
+
+  <section id="sterk">
+    <div class="kicker"><span lang="nl">Wat we houden</span><span lang="en">What we keep</span></div>
+    <h2><span lang="nl">Wat al goed werkt</span><span lang="en">What already works</span></h2>
+    <div class="cols">
+      <div class="card"><h3><span lang="nl">Snelheid</span><span lang="en">Speed</span></h3><p><span lang="nl">Hyvä-thema, ±1,2 MB homepage, laadtijd rond één seconde. Dat beschermen we.</span><span lang="en">Hyvä theme, about 1.2 MB homepage, load time around one second. We protect that.</span></p></div>
+      <div class="card"><h3><span lang="nl">Oordeel van de specialist</span><span lang="en">Specialist’s verdict</span></h3><p><span lang="nl">De plus- en minpunten op productpagina’s zijn eerlijk en zeldzaam in de markt. Wij zetten ze bovenaan.</span><span lang="en">The pros and cons on product pages are honest and rare in the market. We move them to the top.</span></p></div>
+      <div class="card"><h3><span lang="nl">Filter op lichaamslengte</span><span lang="en">Height filter</span></h3><p><span lang="nl">Al aanwezig in de categorie. Wij trekken het door naar de maatkeuze op de productpagina.</span><span lang="en">Already in the category. We carry it through to the size picker on the product page.</span></p></div>
+      <div class="card"><h3><span lang="nl">Reviews en service</span><span lang="en">Reviews and service</span></h3><p><span lang="nl">4,6 op Trustpilot uit 23.989 reviews en klantenservice zes dagen per week. Sterk bewijs, mits overal hetzelfde getal.</span><span lang="en">4.6 on Trustpilot from 23,989 reviews and service six days a week. Strong proof, as long as the number is the same everywhere.</span></p></div>
+    </div>
+  </section>
+
+  <section id="bevindingen">
+    <div class="kicker"><span lang="nl">Audit · 1 december 2026</span><span lang="en">Audit · 1 December 2026</span></div>
+    <h2><span lang="nl">Wat we vonden</span><span lang="en">What we found</span></h2>
+    <p><span lang="nl">Gecontroleerd op desktop en mobiel: homepage, e-bikecategorie en productpagina’s. Elk punt is terug te vinden op de live site.</span><span lang="en">Checked on desktop and mobile: homepage, e-bike category and product pages. Every point can be seen on the live site.</span></p>
+
+    <div class="finding"><span class="sev hi"><span lang="nl">Hoog</span><span lang="en">High</span></span><div>
+      <h3><span lang="nl">Een fiets voor €0 op de homepage</span><span lang="en">A €0 bike on the homepage</span></h3>
+      <p><span lang="nl">In de Black Friday-rij staat de Batavus Fonk N3 voor <b>0,-</b> (adviesprijs 799,99). De productpagina zegt dat de fiets uit het assortiment is, maar toont nog steeds het Black Friday-label en €0.</span><span lang="en">The Black Friday row shows the Batavus Fonk N3 at <b>0,-</b> (list price 799.99). Its product page says the bike is discontinued, yet still shows the Black Friday label and €0.</span></p>
+      <p class="ev"><span lang="nl">Oplossing: uitlopende producten automatisch uit promoties halen en doorverwijzen naar vergelijkbare fietsen.</span><span lang="en">Fix: remove discontinued products from promotions automatically and redirect to similar bikes.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev hi"><span lang="nl">Hoog</span><span lang="en">High</span></span><div>
+      <h3><span lang="nl">Cijfers spreken elkaar tegen</span><span lang="en">The numbers contradict each other</span></h3>
+      <p><span lang="nl">Reviewscore: “4,6”, “4,7/5” en “30.000+ klanten geven ons een 9,2/10”. E-bikes: “meer dan 3.500 op voorraad”, “meer dan 300”, “meer dan 350” en 394 in het filter. “Grootste van Nederland” naast “grootste van de Benelux”. Op de Gazelle Grenoble C8: motor met 60 Nm in de specificaties, “tot wel 50 Nm” verderop.</span><span lang="en">Review score: “4.6”, “4.7/5” and “30,000+ customers rate us 9.2/10”. E-bikes: “over 3,500 in stock”, “over 300”, “over 350” and 394 in the filter. “Largest in the Netherlands” next to “largest in the Benelux”. On the Gazelle Grenoble C8: 60 Nm motor in the specs, “up to 50 Nm” further down.</span></p>
+      <p class="ev"><span lang="nl">Oplossing: één bron per kerncijfer (reviews via Trustpilot-feed, voorraad via Magento) en één formulering per claim.</span><span lang="en">Fix: one source per key figure (reviews from the Trustpilot feed, stock from Magento) and one wording per claim.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev hi"><span lang="nl">Hoog</span><span lang="en">High</span></span><div>
+      <h3><span lang="nl">Bij delen verschijnt het Magento-logo</span><span lang="en">Sharing shows the Magento logo</span></h3>
+      <p><span lang="nl">De deelafbeelding van de homepage (<code>og:image</code>) verwijst naar het standaard Magento-logo, niet naar 12GO. Een link in WhatsApp of op Facebook toont daardoor geen of een verkeerde preview.</span><span lang="en">The homepage share image (<code>og:image</code>) points to the default Magento logo, not 12GO’s. A link shared in WhatsApp or on Facebook shows no preview or the wrong one.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev md"><span lang="nl">Midden</span><span lang="en">Medium</span></span><div>
+      <h3><span lang="nl">Tekst ingebakken in afbeeldingen</span><span lang="en">Text baked into images</span></h3>
+      <p><span lang="nl">“Accell failliet”, “Topdeals vanaf 60% korting” en “Kom naar de winkel” zijn foto’s met tekst erin. Op mobiel wordt die tekst klein, schermlezers en Google kunnen hem niet lezen, de Engelse en Belgische versie kunnen hem niet vertalen, en elke actie vraagt een ontwerper.</span><span lang="en">“Accell failliet”, “Topdeals from 60% off” and “Come to the store” are photos with text inside. On mobile the text gets tiny, screen readers and Google can’t read it, the English and Belgian versions can’t translate it, and every promotion needs a designer.</span></p>
+      <p class="ev"><span lang="nl">Oplossing: promoblokken met echte tekst die marketing zelf vult in Magento.</span><span lang="en">Fix: promo blocks with live text that marketing fills in Magento.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev md"><span lang="nl">Midden</span><span lang="en">Medium</span></span><div>
+      <h3><span lang="nl">Een extra klik naar de e-bikes</span><span lang="en">An extra click to the e-bikes</span></h3>
+      <p><span lang="nl">“Elektrische fietsen” opent een landingspagina met tegels en vier populaire fietsen. Het overzicht met filters staat pas één klik dieper. Dat is de drukste route van de site.</span><span lang="en">“Electric bikes” opens a landing page with tiles and four popular bikes. The filterable grid is one click deeper. That’s the busiest path on the site.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev md"><span lang="nl">Midden</span><span lang="en">Medium</span></span><div>
+      <h3><span lang="nl">Productkaarten zonder specificaties</span><span lang="en">Product cards without specs</span></h3>
+      <p><span lang="nl">Een kaart toont merk, model, prijs en voorraad. Om motorkracht, versnellingen, aandrijving of bereik te vergelijken moet een klant elke fiets apart openen.</span><span lang="en">A card shows brand, model, price and stock. To compare motor power, gears, drive or range, a shopper has to open every bike.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev md"><span lang="nl">Midden</span><span lang="en">Medium</span></span><div>
+      <h3><span lang="nl">Cookiemelding: weigeren is lastiger dan accepteren</span><span lang="en">Cookie banner: rejecting is harder than accepting</span></h3>
+      <p><span lang="nl">“Oké” is een grote groene knop, “Alles afwijzen” een kleine tekstlink. De Autoriteit Persoonsgegevens heeft gewaarschuwd tegen deze ongelijke vormgeving.</span><span lang="en">“Oké” is a big green button, “Alles afwijzen” (reject all) a small text link. The Dutch Data Protection Authority has warned against this uneven design.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev lo"><span lang="nl">Laag</span><span lang="en">Low</span></span><div>
+      <h3><span lang="nl">Kleine SEO-punten</span><span lang="en">Small SEO points</span></h3>
+      <p><span lang="nl">De homepage heeft geen H1, en de organisatiegegevens (schema.org) staan er drie keer in.</span><span lang="en">The homepage has no H1, and the organisation data (schema.org) appears three times.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev lo"><span lang="nl">Laag</span><span lang="en">Low</span></span><div>
+      <h3><span lang="nl">Merk en actie lopen door elkaar</span><span lang="en">Brand and action colours compete</span></h3>
+      <p><span lang="nl">Het merk is oranje, de knoppen zijn groen, de acties rood. Elke tegel roept even hard. Winkelfoto’s zijn 500 tot 1.000 pixels breed, te klein voor een moderne, brede layout.</span><span lang="en">The brand is orange, buttons are green, promotions red. Every tile shouts equally loud. Store photos are 500 to 1,000 pixels wide, too small for a modern wide layout.</span></p>
+    </div></div>
+  </section>
+
+  <section id="concept">
+    <div class="kicker">Concept</div>
+    <h2><span lang="nl">De route die we hebben uitgewerkt</span><span lang="en">The path we designed</span></h2>
+    <p><span lang="nl">We hebben een klikbaar concept gebouwd met jullie eigen foto’s, producten, prijzen en specificaties van 1 december 2026. Het werkt in het Nederlands en Engels, op desktop en mobiel. We laten het zien in het gesprek.</span><span lang="en">We built a clickable concept with your own photos, products, prices and specs from 1 December 2026. It works in Dutch and English, on desktop and mobile. We’ll walk through it in the meeting.</span></p>
+    <div class="path"><span>Home</span><i>→</i><span><span lang="nl">Elektrische fietsen</span><span lang="en">E-bikes</span></span><i>→</i><span>Gazelle Grenoble C8 HMB</span></div>
+    <p><a href="../prototype/" style="display:inline-flex;gap:8px;align-items:center;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:999px"><span lang="nl">Open het klikbare concept</span><span lang="en">Open the clickable concept</span> →</a></p>
+    <div class="cols">
+      <div class="card"><h3>Homepage</h3><p><span lang="nl">Eén heldere boodschap met harde feiten (8.000+ fietsen, 400 m testbaan, 4,6 uit 23.989 reviews). Black Friday als echte tekst met aftelklok. Een e-bike keuzehulp in drie vragen met framemaat. De megastore in beeld: showroom, proefrit, werkplaats, bikefitting, lunchcafé.</span><span lang="en">One clear message with hard facts (8,000+ bikes, 400 m test track, 4.6 from 23,989 reviews). Black Friday as live text with a countdown. A three-question e-bike finder with frame size. The megastore on show: showroom, test ride, workshop, bike fitting, lunch café.</span></p></div>
+      <div class="card"><h3><span lang="nl">E-bikecategorie</span><span lang="en">E-bike category</span></h3><p><span lang="nl">Direct het overzicht, geen tussenpagina. Typefilters bovenaan, lengte, levertijd, prijs, motorkracht, aandrijving en merk opzij. Kaarten tonen Nm, versnellingen, aandrijving en bereik. Een hulpblok met chat en proefrit tussen de producten.</span><span lang="en">Straight to the grid, no in-between page. Type filters on top; height, availability, price, motor power, drive and brand on the side. Cards show Nm, gears, drive and range. A help block with chat and test ride between the products.</span></p></div>
+      <div class="card"><h3><span lang="nl">Productpagina</span><span lang="en">Product page</span></h3><p><span lang="nl">Het oordeel van de specialist bovenaan. Kleur wisselt de foto’s, framemaat volgt uit je lengte, accukeuze past de prijs aan. Thuisbezorgen of vandaag ophalen als duidelijke keuze. Een proefrit boeken op de pagina zelf.</span><span lang="en">The specialist’s verdict at the top. Colour switches the photos, frame size follows from your height, battery choice updates the price. Home delivery or collect today as a clear choice. Book a test ride on the page itself.</span></p></div>
+      <div class="card"><h3><span lang="nl">Systeem</span><span lang="en">System</span></h3><p><span lang="nl">Eén accentkleur (12GO-oranje) voor alle actieknoppen, één knopstijl, één kaartstijl. Barlow als letter, dezelfde familie als jullie testbaansite. Alles als Tailwind- en Alpine-componenten voor Hyvä.</span><span lang="en">One accent (12GO orange) for every action button, one button style, one card style. Barlow as the typeface, the same family as your test track site. Everything built as Tailwind and Alpine components for Hyvä.</span></p></div>
+    </div>
+  </section>
+
+  <section id="aanpak">
+    <div class="kicker"><span lang="nl">Aanpak</span><span lang="en">Approach</span></div>
+    <h2><span lang="nl">Vier fases, eerst de snelle winst</span><span lang="en">Four phases, quick wins first</span></h2>
+    <div class="tbl"><table>
+      <thead><tr><th><span lang="nl">Fase</span><span lang="en">Phase</span></th><th><span lang="nl">Wat</span><span lang="en">What</span></th><th><span lang="nl">Duur</span><span lang="en">Duration</span></th></tr></thead>
+      <tbody>
+        <tr><td><b><span lang="nl">0 · Snelle fixes</span><span lang="en">0 · Quick fixes</span></b></td><td><span lang="nl">€0-prijs en uitlopende producten, kerncijfers gelijktrekken, deelafbeelding, H1 en schema, cookiemelding.</span><span lang="en">€0 price and discontinued products, align key figures, share image, H1 and schema, cookie banner.</span></td><td class="num"><span lang="nl">1–2 weken</span><span lang="en">1–2 weeks</span></td></tr>
+        <tr><td><b><span lang="nl">1 · Systeem en homepage</span><span lang="en">1 · System and homepage</span></b></td><td><span lang="nl">Componenten in Hyvä, promoblokken met echte tekst, keuzehulp, megastore-sectie.</span><span lang="en">Hyvä components, live-text promo blocks, finder, megastore section.</span></td><td class="num"><span lang="nl">3–4 weken</span><span lang="en">3–4 weeks</span></td></tr>
+        <tr><td><b><span lang="nl">2 · Categorie en product</span><span lang="en">2 · Category and product</span></b></td><td><span lang="nl">Direct overzicht, specificaties op kaarten, nieuwe filters, productpagina met maatadvies en levermomenten.</span><span lang="en">Direct grid, specs on cards, new filters, product page with size advice and delivery options.</span></td><td class="num"><span lang="nl">4–6 weken</span><span lang="en">4–6 weeks</span></td></tr>
+        <tr><td><b><span lang="nl">3 · Winkel online</span><span lang="en">3 · Store online</span></b></td><td><span lang="nl">Proefrit en bikefitting online boeken, fotoshoot van winkel en testbaan in hoge resolutie.</span><span lang="en">Online booking for test rides and bike fitting, high-resolution photoshoot of the store and test track.</span></td><td class="num"><span lang="nl">2–3 weken</span><span lang="en">2–3 weeks</span></td></tr>
+      </tbody>
+    </table></div>
+    <p><span lang="nl">Elke fase gaat live met een A/B-test waar het verkeer het toelaat. We meten conversie op e-bikeproductpagina’s, toevoegen-aan-winkelwagen, geboekte proefritten, uitval op de categoriepagina en klikratio in Google.</span><span lang="en">Each phase goes live with an A/B test where traffic allows. We measure conversion on e-bike product pages, add-to-cart rate, booked test rides, category page exits and Google click-through rate.</span></p>
+    <h3 style="margin-top:28px"><span lang="nl">Wat we van jullie nodig hebben</span><span lang="en">What we need from you</span></h3>
+    <ul class="plain">
+      <li><span lang="nl">Toegang tot een staging-omgeving en de thema-repository</span><span lang="en">Access to a staging environment and the theme repository</span></li>
+      <li><span lang="nl">Analytics-toegang (GA4 of vergelijkbaar) voor de nulmeting</span><span lang="en">Analytics access (GA4 or similar) for the baseline</span></li>
+      <li><span lang="nl">Eén contactpersoon in marketing en één bij jullie ontwikkelpartner</span><span lang="en">One contact in marketing and one at your development partner</span></li>
+      <li><span lang="nl">Twee dagdelen in de winkel voor de fotoshoot</span><span lang="en">Two half-days in the store for the photoshoot</span></li>
+    </ul>
+  </section>
+
+  <section id="investering">
+    <div class="kicker"><span lang="nl">Investering</span><span lang="en">Investment</span></div>
+    <h2><span lang="nl">Per fase te bestellen</span><span lang="en">Ordered phase by phase</span></h2>
+    <p><span lang="nl">Jullie zitten na elke fase nergens aan vast. Fase 0 kan los, zodat jullie eerst onze manier van werken zien.</span><span lang="en">You’re not committed beyond each phase. Phase 0 can stand alone, so you see how we work first.</span></p>
+    <div class="tbl"><table>
+      <thead><tr><th><span lang="nl">Fase</span><span lang="en">Phase</span></th><th><span lang="nl">Investering (excl. btw)</span><span lang="en">Investment (excl. VAT)</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="nl">0 · Snelle fixes</span><span lang="en">0 · Quick fixes</span></td><td class="num">€ 3.500</td></tr>
+        <tr><td><span lang="nl">1 · Systeem en homepage</span><span lang="en">1 · System and homepage</span></td><td class="num">€ 11.500</td></tr>
+        <tr><td><span lang="nl">2 · Categorie en product</span><span lang="en">2 · Category and product</span></td><td class="num">€ 17.000</td></tr>
+        <tr><td><span lang="nl">3 · Winkel online</span><span lang="en">3 · Store online</span><br><span class="muted-s"><span lang="nl">excl. fotograaf, ca. € 1.500 per dag</span><span lang="en">excl. photographer, about € 1,500 per day</span></span></td><td class="num">€ 7.500</td></tr>
+        <tr><td><b><span lang="nl">Totaal fase 0–3</span><span lang="en">Total phases 0–3</span></b></td><td class="num"><b>€ 39.500</b></td></tr>
+        <tr><td><span lang="nl">Optioneel · maandelijkse optimalisatie (16 uur)</span><span lang="en">Optional · monthly optimisation (16 hours)</span></td><td class="num"><span lang="nl">€ 1.500 per maand</span><span lang="en">€ 1,500 per month</span></td></tr>
+      </tbody>
+    </table></div>
+    <p><span lang="nl">Vaste prijs per fase, gebaseerd op een tarief van € 95 per uur voor ontwerp en Hyvä-ontwikkeling. Het klikbare concept is kosteloos. Betaling per fase: 50% bij start, 50% bij livegang.</span><span lang="en">Fixed price per phase, based on a rate of €95 per hour for design and Hyvä development. The clickable concept is free of charge. Payment per phase: 50% at the start, 50% at launch.</span></p>
+  </section>
+
+  <div class="next">
+    <h2><span lang="nl">Volgende stap</span><span lang="en">Next step</span></h2>
+    <p><span lang="nl">Een gesprek van 45 minuten waarin we het concept live doorlopen en de bevindingen op jullie eigen site laten zien. Daarna sturen we binnen een week de definitieve offerte voor fase 0.</span><span lang="en">A 45-minute meeting where we walk through the concept live and show the findings on your own site. Within a week after that we send the final quote for phase 0.</span></p>
+    <p style="margin:0">Hamed Shojaei</p>
+  </div>
+
+  <p class="fine"><span lang="nl">Bevindingen gecontroleerd op 12gobiking.nl op 1 december 2026. Prijzen, cijfers en citaten komen van de site zelf.</span><span lang="en">Findings checked on 12gobiking.nl on 1 December 2026. Prices, figures and quotes come from the site itself.</span></p>
+</main>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  function set(l){
+    root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    try { localStorage.setItem('proposal-lang', l); } catch(e) {}
+  }
+  let start = 'nl';
+  if (location.hash === '#en' || location.hash === '#nl') start = location.hash.slice(1);
+  else { try { start = localStorage.getItem('proposal-lang') || 'nl'; } catch(e) {} }
+  set(start);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => set(b.dataset.l)));
+  window.addEventListener('hashchange', () => { if (location.hash === '#en' || location.hash === '#nl') set(location.hash.slice(1)); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12GO Biking — fietsen, e-bikes en de grootste fietsenwinkel van Nederland (concept)</title>
+<meta name="description" content="Redesign-concept voor 12gobiking.nl: homepage.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131819">
+<link rel="icon" href="assets/logo-12go.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="home">
+<div id="shell-top"></div>
+
+<main id="main">
+  <!-- Hero: what is sold, where, one hard fact, two actions -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div data-enter>
+        <h1 data-en="The largest bike shop in the Netherlands. <span class='o'>Online and in Moordrecht.</span>">De grootste fietsenwinkel van Nederland. <span class="o">Online én in Moordrecht.</span></h1>
+        <p class="lead" data-en="More than 8,000 bikes in stock from 40+ brands. Order before 21:00 and it arrives ride-ready tomorrow, or come and test ride it today on our 400-metre indoor track.">Ruim 8.000 fietsen op voorraad van meer dan 40 merken. Voor 21:00 besteld, morgen rijklaar thuis. Of rij hem vandaag nog in op onze indoor testbaan van 400 meter.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="e-bikes.html"><span data-en="Shop e-bikes">Shop e-bikes</span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#winkel" data-en="Plan a test ride">Plan een proefrit</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>8.000+</b><span data-en="bikes in stock">fietsen op voorraad</span></div>
+          <div><b>400 m</b><span data-en="indoor test track">indoor testbaan</span></div>
+          <div><b>4,6 ★</b><span data-en="23,989 reviews">23.989 reviews</span></div>
+        </div>
+      </div>
+      <div class="hero-media" data-enter>
+        <img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/Showroom-e-bikes-klant.png" alt="Klanten bekijken e-bikes met een 12GO-adviseur in de showroom" fetchpriority="high">
+        <div class="store-card">
+          <span class="pin" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#131819" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div><b data-en="Open today until 18:00">Vandaag open tot 18:00</b><span data-en="Moordrecht, near Gouda · free parking">Moordrecht, bij Gouda · gratis parkeren</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-en="Shop by category">Shop per categorie</h2><a class="link" href="#" data-en="All categories →">Alle categorieën →</a></div>
+      <div class="cats">
+        <a class="cat" href="e-bikes.html"><div class="ph"><img src="https://www.12gobiking.nl/m/catalog/product/g/r/grenoble-c8-hmb_1_.jpg?profile=category_page_grid_retina" alt=""></div><b>E-bikes</b><span data-en="394 models">394 modellen</span></a>
+        <a class="cat" href="e-bikes.html"><div class="ph"><img src="https://www.12gobiking.nl/m/catalog/product/k/o/koga_e-f3_6_1_.png?profile=category_page_grid_retina" alt=""></div><b data-en="Urban e-bikes">Urban e-bikes</b><span data-en="42 models">42 modellen</span></a>
+        <a class="cat" href="#"><div class="ph"><img src="https://www.12gobiking.nl/m/catalog/product/s/t/stevens-izoard-105-2026_5_.jpg?profile=category_page_grid_retina" alt=""></div><b data-en="Road bikes">Racefietsen</b><span data-en="Carbon, aero, endurance">Carbon, aero, endurance</span></a>
+        <a class="cat" href="#"><div class="ph"><img src="https://www.12gobiking.nl/m/catalog/product/s/u/superior_eway_6.2_blauw.jpg?profile=category_page_grid_retina" alt=""></div><b data-en="Cargo &amp; family">Transport &amp; gezin</b><span data-en="Child seats, front racks">Kinderzitjes, voordragers</span></a>
+        <a class="cat" href="#"><div class="ph"><img src="https://www.12gobiking.nl/m/catalog/product/o/r/original_regenpak_zwart.jpg?profile=category_page_grid_retina" alt=""></div><b data-en="Cycling clothing">Fietskleding</b><span data-en="AGU, Assos, Gore">AGU, Assos, Gore</span></a>
+        <a class="cat" href="#"><div class="ph"><img src="https://www.12gobiking.nl/m/catalog/product/f/o/forerunner_970_8_.png?profile=category_page_grid_retina" alt=""></div><b data-en="Electronics">Elektronica</b><span data-en="Garmin, Wahoo, lights">Garmin, Wahoo, verlichting</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Black Friday as live text, not a baked-in banner -->
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <a class="dealband" href="e-bikes.html">
+        <div class="txt">
+          <span class="tag" data-en="Extended through 6 December">Verlengd t/m 6 december</span>
+          <h2>Black Friday</h2>
+          <p data-en="We bought up stock from Batavus, Sparta and KOGA after the Accell bankruptcy. You get the discount, on bikes that are in our warehouse today.">Na het faillissement van Accell kochten we de voorraad van Batavus, Sparta en KOGA op. Jij krijgt de korting, op fietsen die vandaag in ons magazijn staan.</p>
+          <div class="countdown" id="cd" aria-label="Tijd tot einde actie">
+            <div><b id="cd-d">0</b><span data-en="days">dagen</span></div>
+            <div><b id="cd-h">0</b><span data-en="hours">uur</span></div>
+            <div><b id="cd-m">0</b><span data-en="min">min</span></div>
+          </div>
+          <span class="btn btn-primary" style="align-self:flex-start"><span data-en="See all deals">Bekijk alle deals</span> <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+        <div class="pics">
+          <img src="https://www.12gobiking.nl/m/catalog/product/k/o/koga_evia_pro_pro_2025_4_.jpg" alt="KOGA Evia PT Pro">
+          <div class="price-tag"><s>4.924,-</s><b>2.999,99</b><span style="font-size:13px">KOGA Evia PT Pro</span></div>
+        </div>
+      </a>
+      <div class="tiles">
+        <a class="tile" href="e-bikes.html"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/Showroom-fietsen.png" alt="" loading="lazy"><div class="in"><small data-en="Buy-out deals">Opkoopdeals</small><h3 data-en="Batavus, Sparta and KOGA below list price">Batavus, Sparta en KOGA onder adviesprijs</h3><span class="go"><span data-en="Shop buy-out deals">Shop opkoopdeals</span> <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <a class="tile" href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/Showroom-accessoires-winkel.png" alt="" loading="lazy"><div class="in"><small data-en="Top deals">Topdeals</small><h3 data-en="Clothing and accessories from 60% off">Kleding en accessoires vanaf 60% korting</h3><span class="go"><span data-en="Shop top deals">Shop topdeals</span> <span class="arr" aria-hidden="true">→</span></span></div></a>
+        <a class="tile" href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/Showroom-racefietsen-winkel.png" alt="" loading="lazy"><div class="in"><small data-en="New in">Nieuw binnen</small><h3 data-en="Tenways: clean design, ready to ride">Tenways: strak design, direct leverbaar</h3><span class="go"><span data-en="View Tenways">Bekijk Tenways</span> <span class="arr" aria-hidden="true">→</span></span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deals row: correct prices, stock and delivery on every card -->
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 data-en="Black Friday picks">Black Friday-favorieten</h2><p class="muted" data-en="Every price comes straight from live stock.">Alle prijzen live uit de voorraad.</p></div><a class="link" href="e-bikes.html" data-en="All deals →">Alle deals →</a></div>
+      <div class="grid-p five scroll" id="deals"></div>
+    </div>
+  </section>
+
+  <!-- E-bike finder -->
+  <section class="alt" id="keuzehulp">
+    <div class="wrap finder">
+      <div>
+        <h2 data-en="Find your e-bike in three questions">Vind je e-bike in drie vragen</h2>
+        <p class="lead" style="margin-top:16px" data-en="394 e-bikes is a lot of choice. Tell us how you ride and we narrow it down, with the frame size that fits you.">394 e-bikes is veel keuze. Vertel hoe je fietst en wij maken de lijst kort, inclusief de framemaat die bij je past.</p>
+        <div class="steps" style="margin-top:28px">
+          <fieldset class="q"><legend><span class="n">1</span><span data-en="Where will you ride most?">Waar fiets je vooral?</span></legend>
+            <div class="chips" data-q="use">
+              <button type="button" class="chip" data-v="stad" aria-pressed="true" data-en="City &amp; errands">Stad &amp; boodschappen</button>
+              <button type="button" class="chip" data-v="woonwerk" aria-pressed="false" data-en="Commute over 15 km">Woon-werk, 15+ km</button>
+              <button type="button" class="chip" data-v="sport" aria-pressed="false" data-en="Sporty &amp; touring">Sportief &amp; toertochten</button>
+              <button type="button" class="chip" data-v="transport" aria-pressed="false" data-en="Kids &amp; cargo">Kinderen &amp; bagage</button>
+            </div>
+          </fieldset>
+          <div class="q"><label class="ql" for="len"><span class="n">2</span><span data-en="How tall are you?">Hoe lang ben je?</span></label>
+            <div class="len"><input type="range" id="len" min="150" max="205" value="172"><output for="len" id="lenOut">172 cm</output></div>
+            <p class="fit-note" id="fitNote"></p>
+          </div>
+          <fieldset class="q"><legend><span class="n">3</span><span data-en="Your budget">Je budget</span></legend>
+            <div class="chips" data-q="budget">
+              <button type="button" class="chip" data-v="0-2000" aria-pressed="false" data-en="Up to €2,000">Tot €2.000</button>
+              <button type="button" class="chip" data-v="2000-3000" aria-pressed="true" data-en="€2,000 – €3,000">€2.000 – €3.000</button>
+              <button type="button" class="chip" data-v="3000-99999" aria-pressed="false" data-en="Over €3,000">Vanaf €3.000</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="results" aria-live="polite">
+        <div class="res-head"><b id="resCount" style="font:700 22px/1 var(--f-display)"></b><a class="link" href="e-bikes.html" id="resAll" data-en="Show all matches →">Toon alle matches →</a></div>
+        <div id="res" style="display:flex;flex-direction:column;gap:12px"></div>
+        <p class="muted" style="font-size:15px" data-en="Still unsure? Our 25 e-bike specialists answer on chat and WhatsApp six days a week.">Twijfel je nog? Onze 25 e-bikespecialisten zitten zes dagen per week klaar op chat en WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Megastore: the advantage online-only rivals can't copy -->
+  <section id="winkel">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 data-en="Test ride before you buy. 400 metres, indoors.">Eerst proefrijden. 400 meter, overdekt.</h2><p class="lead" data-en="Our megastore in Moordrecht has thousands of bikes on the floor, our own workshop, bike fitting and a lunch café. Come by, take your time, ride it home today.">In onze megastore in Moordrecht staan duizenden fietsen, met een eigen werkplaats, bikefitting en een lunchcafé. Kom langs, neem de tijd, rij hem vandaag mee naar huis.</p></div></div>
+      <div class="store">
+        <figure class="s1"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/Showroom-klant-verkoper-fiets.png" alt="Adviseur helpt een klant in de showroom" loading="lazy"><span class="lbl" data-en="Showroom">Showroom</span></figure>
+        <figure class="s2"><img src="https://www.12gobiking.nl/m/wysiwyg/1-TEGEL/ebike/TEGEL-CAT-SFEER-ELEKTRISCHEFIETSEN-.jpg" alt="Klant maakt een proefrit op een e-bike" loading="lazy"><span class="lbl" data-en="Test ride">Proefrit</span></figure>
+        <figure class="s3"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/Werkplaats-monteur.png" alt="Monteur in de werkplaats" loading="lazy"><span class="lbl" data-en="Workshop">Werkplaats</span></figure>
+        <figure class="s4"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/12GO-bikefitting-sportfiets.png" alt="Bikefitting op een racefiets" loading="lazy"><span class="lbl">Bikefitting</span></figure>
+        <figure class="s5"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/La-msuette-lunchroom-12GO.png" alt="Lunchcafé La Musette" loading="lazy"><span class="lbl" data-en="Lunch café">Lunchcafé</span></figure>
+        <figure class="s6"><img src="https://www.12gobiking.nl/m/wysiwyg/2025/Winkel/Showroom-gravelbikes-winkel.png" alt="Gravelbikes in de showroom" loading="lazy"><span class="lbl" data-en="Gravel &amp; road">Gravel &amp; race</span></figure>
+        <a class="s7" href="#"><b data-en="Book a test ride or fitting">Plan een proefrit of fitting</b><span class="btn btn-dark"><span data-en="Pick a time">Kies een tijd</span> <span class="arr" aria-hidden="true">→</span></span></a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b data-en="Ride it home today">Vandaag mee naar huis</b><p data-en="Pick a bike in the store and we make it ride-ready within two hours.">Kies in de winkel en wij maken hem binnen twee uur rijklaar.</p></div>
+        <div class="fact"><b data-en="Our own workshop">Eigen werkplaats</b><p data-en="Service, repairs and warranty by our own mechanics in the Service Center.">Onderhoud, reparatie en garantie door eigen monteurs in het Service Center.</p></div>
+        <div class="fact"><b data-en="10-day exchange guarantee">10 dagen omruilgarantie</b><p data-en="Not the right bike after all? Swap it within ten days.">Toch niet de juiste fiets? Binnen tien dagen ruil je hem om.</p></div>
+        <div class="fact"><b data-en="Opening hours">Openingstijden</b><div class="hours"><span data-en="Tue – Fri">di – vr</span><span>10:00 – 18:00</span><span data-en="Thursday">donderdag</span><span>10:00 – 20:00</span><span data-en="Saturday">zaterdag</span><span>09:00 – 17:00</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews: one score, said the same way everywhere -->
+  <section class="alt" id="reviews">
+    <div class="wrap reviews">
+      <div>
+        <h2 data-en="Rated by 23,989 riders">Beoordeeld door 23.989 fietsers</h2>
+        <div style="margin-top:24px"><span class="score">4,6<small>/5</small></span></div>
+        <div class="tp" aria-label="4,6 van 5 sterren"><i>★</i><i>★</i><i>★</i><i>★</i><i class="half">★</i></div>
+        <p class="muted" data-en="Trustpilot · finalist Two-wheeler Shop of the Year 2026">Trustpilot · finalist Tweewielerwinkel van het Jaar 2026</p>
+      </div>
+      <div class="rv-list">
+        <figure class="rv" style="margin:0"><span class="st" style="color:#00b67a">★★★★★</span><q>Een nieuwe fiets besteld, een Merida Cross 20 EQ deze werd keurig binnen een week geleverd. Zeer scherpe prijs en zeer goede kwaliteit</q><figcaption class="who"><b>Dick Groen</b> · 25-11-2026</figcaption></figure>
+        <figure class="rv" style="margin:0"><span class="st" style="color:#00b67a">★★★★★</span><q>Goede service. De Tacs, die opgestuurd was, en die ik nooit ontvangen heb, heb ik opnieuw, gratis, bij jullie kunnen ophalen. Fijn mailcontact hierover gehad. Goede service, ook in de zaak zelf</q><figcaption class="who"><b>Sandro Watrin</b> · 27-11-2026</figcaption></figure>
+        <figure class="rv" style="margin:0"><span class="st" style="color:#00b67a">★★★★★</span><q>Snel opgestuurd en alles werkt naar behoren. Communicatie is ook goed.</q><figcaption class="who"><b>Burak Deger</b> · 28-11-2026</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2 data-en="40+ A-brands, in stock">40+ A-merken, op voorraad</h2><a class="link" href="#" data-en="All brands →">Alle merken →</a></div>
+      <div class="brands">
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Gazelle_logo_371x161.png" alt="Gazelle" loading="lazy"></a>
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Batavus_logo_371x161.png" alt="Batavus" loading="lazy"></a>
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Kalkhoff_logo_371x161.png" alt="Kalkhoff" loading="lazy"></a>
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Cortina_logo_371x161.png" alt="Cortina" loading="lazy"></a>
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Flyer_logo_371x161.png" alt="Flyer" loading="lazy"></a>
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Giant_logo_371x161.png" alt="Giant" loading="lazy"></a>
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Cube_logo_371x161.png" alt="Cube" loading="lazy"></a>
+        <a href="#"><img src="https://www.12gobiking.nl/m/wysiwyg/2026/logos-nieuw-371-161/Haibike_logo_371x161.png" alt="Haibike" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" style="padding:48px 0">
+    <div class="wrap usps">
+      <div class="usp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b data-en="Ride-ready at your door">Rijklaar thuisbezorgd</b><span data-en="Assembled and adjusted, €39.99">Gemonteerd en afgesteld, €39,99</span></div></div>
+      <div class="usp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><div><b data-en="Order by 21:00">Voor 21:00 besteld</b><span data-en="Next working day delivery, NL and BE">Volgende werkdag in huis, NL en BE</span></div></div>
+      <div class="usp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><div><b data-en="10-day exchange">10 dagen omruilen</b><span data-en="Swap for another bike">Ruil voor een andere fiets</span></div></div>
+      <div class="usp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></span><div><b data-en="Help six days a week">6 dagen per week hulp</b><span data-en="Phone, WhatsApp and email">Telefoon, WhatsApp en e-mail</span></div></div>
+    </div>
+  </section>
+</main>
+
+<div id="shell-bottom"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const G = window.GO;
+  // Deals row
+  G.onLang(() => { document.getElementById('deals').innerHTML = HOME_DEALS.map(p => G.pcard(p)).join(''); });
+
+  // Countdown to end of Black Friday (6 Dec 2026, 23:59)
+  const end = new Date('2026-12-06T23:59:00+01:00').getTime();
+  function tick(){ let s = Math.max(0, (end - Date.now())/1000); const d=Math.floor(s/86400); s-=d*86400; const h=Math.floor(s/3600); s-=h*3600; const m=Math.floor(s/60);
+    document.getElementById('cd-d').textContent=d; document.getElementById('cd-h').textContent=h; document.getElementById('cd-m').textContent=m; }
+  tick(); setInterval(tick, 30000);
+
+  // Finder
+  const state = { use: 'stad', budget: '2000-3000', len: 172 };
+  const sizes = [[46,155,170],[49,160,170],[53,165,178],[57,173,185],[61,180,195],[65,190,205]];
+  const why = {
+    stad: ['Comfortabel rechtop, lage instap', 'Upright and comfortable, low step-through'],
+    woonwerk: ['Sterke motor of grote accu voor lange ritten', 'Strong motor or big battery for long rides'],
+    sport: ['Lichter en sportiever afgesteld', 'Lighter, sportier set-up'],
+    transport: ['Stevige drager, klaar voor zitjes en bagage', 'Sturdy rack, ready for seats and bags']
+  };
+  function matches(){
+    const [lo,hi] = state.budget.split('-').map(Number);
+    return EBIKES.filter(p => p.price >= lo && p.price < hi).filter(p => {
+      if (state.use === 'woonwerk') return p.nm >= 60 || /150/.test(p.range);
+      return p.type === state.use;
+    }).sort((a,b) => (b.stock-a.stock) || (b.reviews-a.reviews));
+  }
+  function render(){
+    const l = G.lang, list = matches();
+    const fits = sizes.filter(s => state.len >= s[1] && state.len <= s[2]).map(s => s[0] + ' cm');
+    document.getElementById('lenOut').textContent = state.len + ' cm';
+    document.getElementById('fitNote').innerHTML = fits.length
+      ? G.t('Op een Gazelle-stadsfiets past jij framemaat <b>' + fits.join(' of ') + '</b>. We tonen alleen fietsen in jouw maat.', 'On a Gazelle city bike you fit frame size <b>' + fits.join(' or ') + '</b>. We only show bikes in your size.')
+      : '';
+    document.getElementById('resCount').textContent = list.length ? G.t(list.length + ' e-bikes passen bij jou', list.length + ' e-bikes match you') : G.t('Geen exacte match', 'No exact match');
+    document.getElementById('resAll').href = 'e-bikes.html?use=' + state.use + '&budget=' + state.budget;
+    const show = (list.length ? list : EBIKES.filter(p => p.type === state.use)).slice(0, 3);
+    document.getElementById('res').innerHTML = show.map(p => `
+      <a class="mini" href="${p.href || 'e-bikes.html'}"><img src="${IMG}${p.img}?profile=category_page_grid_retina" alt="" loading="lazy">
+        <div><div class="br" style="font-size:14px;color:var(--muted);font-weight:600">${p.brand}</div><div class="nm">${p.model}</div><div class="why">${why[state.use][l==='en'?1:0]} · ${p.nm} Nm · ${p.gears}</div></div>
+        <div class="pr"><b>${G.money(p.price)}</b><s>${G.money(p.list)}</s></div></a>`).join('');
+  }
+  document.querySelectorAll('.chips[data-q]').forEach(group => group.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    group.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    state[group.dataset.q] = b.dataset.v; render();
+  }));
+  document.getElementById('len').addEventListener('input', e => { state.len = +e.target.value; render(); });
+  G.onLang(render);
+})();
+</script>
+</body>
+</html>

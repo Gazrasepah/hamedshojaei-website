@@ -116,6 +116,34 @@ function footer({ b }) {
 </html>`;
 }
 
+// ---------- /12go: a private pitch for 12GO Biking (not linked from the site, not indexed) ----------
+// The proposal and the clickable prototype are plain static files in 12go/proposal and 12go/prototype.
+// Links are absolute so hamedshojaei.com/12go works with or without the trailing slash.
+function pitch12go() {
+  const a = '/assets/', b = '/';
+  const card = (n, title, text, href, cta, extra = '') => `<article class="pitch-card">
+    <p class="pitch-n" aria-hidden="true">${n}</p>
+    <h2 class="pitch-h"><a href="${href}">${title}</a></h2>
+    <p class="pitch-t">${text}</p>
+    <div class="pitch-foot"><a class="btn" href="${href}">${cta} ${arrow}</a>${extra}</div>
+  </article>`;
+  return `${head({ a, title: 'Redesign for 12GO Biking, by Hamed Shojaei', desc: 'A redesign proposal for 12gobiking.nl and a clickable prototype of the homepage, e-bike category and product page.', path: '12go/', ogImg: 'share.jpg', extra: '<meta name="robots" content="noindex, nofollow">' })}
+${header({ b, current: '' })}
+<main id="main">
+<section class="page-hero wrap" aria-labelledby="pg-h" data-enter>
+  <p class="label">For 12GO Biking &middot; December 2026</p>
+  <h1 id="pg-h" class="page-h"><span class="ln">Make the website sell</span> <span class="ln">what the <em>store</em> already sells.</span></h1>
+  <p class="lead pitch-lead">A redesign proposal for 12gobiking.nl, and a clickable prototype of the three pages that earn the most: the homepage, the e-bike category and the product page.</p>
+</section>
+
+<section class="pitch wrap" aria-label="Proposal and prototype">
+  ${card('01', 'Proposal', 'What the audit found, what we keep, the approach inside your current Magento theme, the timeline and the investment. In Dutch and English.', '/12go/proposal/', 'Read the proposal')}
+  ${card('02', 'Prototype', 'The redesign, clickable. Try it on your phone and on a desktop, in Dutch or English.', '/12go/prototype/', 'Open the prototype', `<p class="pitch-links label"><a href="/12go/prototype/">Home</a><a href="/12go/prototype/e-bikes.html">E-bikes</a><a href="/12go/prototype/gazelle-grenoble-c8-hmb.html">Product</a></p>`)}
+</section>
+</main>
+${footer({ b })}`;
+}
+
 // ---------- home: the lift ----------
 // One room per project, stacked like floors. Scrolling moves a camera between them (assets/js/lift.js).
 // The first project is the top floor; the counter reads 6/6 and counts down.
@@ -357,5 +385,7 @@ writeFileSync(join(ROOT, 'index.html'), home());
 writeFileSync(join(ROOT, 'work.html'), work());
 writeFileSync(join(ROOT, 'about.html'), about());
 writeFileSync(join(ROOT, 'contact.html'), contact());
+mkdirSync(join(ROOT, '12go'), { recursive: true });
+writeFileSync(join(ROOT, '12go', 'index.html'), pitch12go());
 projects.forEach((p, i) => writeFileSync(join(ROOT, 'projects', `${p.slug}.html`), projectPage(p, i)));
 console.log('Built', 4 + projects.length, 'pages');

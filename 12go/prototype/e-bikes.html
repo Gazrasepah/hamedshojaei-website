@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elektrische fietsen kopen — 394 e-bikes op voorraad | 12GO Biking (concept)</title>
+<meta name="description" content="Redesign-concept voor 12gobiking.nl: categoriepagina e-bikes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131819">
+<link rel="icon" href="assets/logo-12go.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="e-bikes">
+<div id="shell-top"></div>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page" data-en="E-bikes">Elektrische fietsen</span></nav>
+    <div class="plp-head" data-enter>
+      <div>
+        <h1 data-en="E-bikes">Elektrische fietsen</h1>
+        <p data-en="394 e-bikes from 20+ brands, 286 ready to ship. Test ride any of them on our indoor track in Moordrecht.">394 e-bikes van meer dan 20 merken, waarvan 286 direct leverbaar. Elke fiets kun je proefrijden op onze indoor testbaan in Moordrecht.</p>
+      </div>
+      <a class="btn btn-ghost" href="index.html#keuzehulp" data-en="Not sure? Use the e-bike finder">Twijfel je? Doe de keuzehulp</a>
+    </div>
+    <div class="typerail" role="group" aria-label="Type e-bike" id="types">
+      <button type="button" class="chip" data-v="all" aria-pressed="true"><span data-en="All">Alle</span> <span class="c">394</span></button>
+      <button type="button" class="chip" data-v="stad" aria-pressed="false"><span data-en="City">Stad</span> <span class="c">200</span></button>
+      <button type="button" class="chip" data-v="sport" aria-pressed="false"><span data-en="Hybrid &amp; urban">Hybride &amp; urban</span> <span class="c">158</span></button>
+      <button type="button" class="chip" data-v="transport" aria-pressed="false"><span data-en="Cargo &amp; family">Transport &amp; moederfiets</span> <span class="c">21</span></button>
+      <button type="button" class="chip" data-v="x" aria-pressed="false" disabled style="opacity:.55"><span data-en="Speed pedelecs">Speed pedelecs</span> <span class="c">6</span></button>
+      <button type="button" class="chip" data-v="x" aria-pressed="false" disabled style="opacity:.55"><span data-en="E-mountain bikes">E-mountainbikes</span> <span class="c">29</span></button>
+    </div>
+  </div>
+
+  <div class="wrap plp">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="fclose"><b style="font:700 22px var(--f-display)">Filters</b><button class="icon-btn" type="button" id="fClose" aria-label="Sluiten" data-en-label="Close"></button></div>
+      <div class="fgroup">
+        <b data-en="Your height">Jouw lengte</b>
+        <div class="lenbox"><input type="number" id="fLen" min="140" max="210" placeholder="cm" aria-label="Lengte in cm" data-en-label="Height in cm"><span id="fLenNote" data-en="We show only frames that fit you">We tonen alleen frames die passen</span></div>
+      </div>
+      <div class="fgroup">
+        <b data-en="Availability">Levertijd</b>
+        <label class="cb"><input type="checkbox" id="fStock"> <span data-en="In stock, collect today">Op voorraad, vandaag ophalen</span></label>
+      </div>
+      <div class="fgroup">
+        <b data-en="Price">Prijs</b>
+        <div id="fBudget" class="chips">
+          <button type="button" class="chip" data-v="0-2000" aria-pressed="false" data-en="Up to €2,000">Tot €2.000</button>
+          <button type="button" class="chip" data-v="2000-3000" aria-pressed="false">€2.000 – 3.000</button>
+          <button type="button" class="chip" data-v="3000-99999" aria-pressed="false" data-en="€3,000+">€3.000+</button>
+        </div>
+      </div>
+      <div class="fgroup">
+        <b data-en="Motor power">Motorkracht</b>
+        <label class="cb"><input type="checkbox" name="nm" value="40"> <span data-en="Gentle · 40 Nm">Rustig · 40 Nm</span></label>
+        <label class="cb"><input type="checkbox" name="nm" value="50"> <span data-en="Steady · 50 Nm">Gemiddeld · 50 Nm</span></label>
+        <label class="cb"><input type="checkbox" name="nm" value="60"> <span data-en="Strong · 60+ Nm">Krachtig · 60+ Nm</span></label>
+      </div>
+      <div class="fgroup">
+        <b data-en="Drive">Aandrijving</b>
+        <label class="cb"><input type="checkbox" name="drive" value="riem"> <span data-en="Belt (low maintenance)">Riem (onderhoudsarm)</span></label>
+        <label class="cb"><input type="checkbox" name="drive" value="ketting"> <span data-en="Chain">Ketting</span></label>
+      </div>
+      <div class="fgroup" id="fBrands"><b data-en="Brand">Merk</b></div>
+      <div class="fapply"><button class="btn btn-primary" type="button" id="fApply"></button></div>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-ghost filter-btn" type="button" id="fOpen" aria-controls="filters">Filters</button>
+          <b id="count"></b>
+          <div class="active" id="active"></div>
+        </div>
+        <label><span class="sr" data-en="Sort">Sorteren</span>
+          <select id="sort">
+            <option value="rec" data-en="Recommended">Aanbevolen</option>
+            <option value="asc" data-en="Price: low to high">Prijs: laag naar hoog</option>
+            <option value="desc" data-en="Price: high to low">Prijs: hoog naar laag</option>
+            <option value="rev" data-en="Most reviewed">Meeste reviews</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-p" id="grid"></div>
+      <p class="muted" style="margin-top:24px;font-size:14px" data-en="Concept shows 13 of 394 e-bikes, with real prices and specs from 12gobiking.nl.">Concept toont 13 van de 394 e-bikes, met echte prijzen en specificaties van 12gobiking.nl.</p>
+    </div>
+  </div>
+</main>
+
+<div id="shell-bottom"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const G = window.GO;
+  const qs = new URLSearchParams(location.search);
+  const st = { type: 'all', budget: null, stock: false, nm: [], drive: [], brands: [], sort: 'rec', len: null };
+  if (qs.get('use')) st.type = qs.get('use') === 'woonwerk' ? 'all' : qs.get('use');
+  if (qs.get('use') === 'woonwerk') st.nm = ['60'];
+  if (qs.get('budget')) st.budget = qs.get('budget');
+
+  document.getElementById('fClose').innerHTML = G.icons.close;
+  const brands = [...new Set(EBIKES.map(p => p.brand))].sort();
+  document.getElementById('fBrands').insertAdjacentHTML('beforeend', brands.map(b => `<label class="cb"><input type="checkbox" name="brand" value="${b}"> ${b} <span class="c">${EBIKES.filter(p=>p.brand===b).length}</span></label>`).join(''));
+
+  function list(){
+    let l = EBIKES.filter(p => st.type === 'all' || p.type === st.type);
+    if (st.budget){ const [lo,hi] = st.budget.split('-').map(Number); l = l.filter(p => p.price >= lo && p.price < hi); }
+    if (st.stock) l = l.filter(p => p.stock);
+    if (st.nm.length) l = l.filter(p => st.nm.some(v => v === '60' ? p.nm >= 60 : p.nm === +v));
+    if (st.drive.length) l = l.filter(p => st.drive.includes(p.drive));
+    if (st.brands.length) l = l.filter(p => st.brands.includes(p.brand));
+    const s = { asc: (a,b)=>a.price-b.price, desc: (a,b)=>b.price-a.price, rev: (a,b)=>b.reviews-a.reviews, rec: (a,b)=>(!!b.href-!!a.href)||(b.stock-a.stock)||(b.reviews-a.reviews) }[st.sort];
+    return l.sort(s);
+  }
+  const helpcard = () => `<div class="helpcard">
+    <img src="https://www.12gobiking.nl/m/wysiwyg/2025/Klantenservice/12GO_klantenservice_medewerker.png" alt="">
+    <div><b>${G.t('Twijfel tussen twee e-bikes?','Torn between two e-bikes?')}</b><p>${G.t('Onze e-bikespecialisten helpen je kiezen, zes dagen per week. Of rij ze allebei in op de testbaan.','Our e-bike specialists help you choose, six days a week. Or ride both on the test track.')}</p></div>
+    <div class="acts"><a class="btn btn-primary" href="#">${G.t('Chat met een expert','Chat with an expert')}</a><a class="btn btn-ghost" href="index.html#winkel">${G.t('Plan een proefrit','Plan a test ride')}</a></div></div>`;
+
+  function render(){
+    const l = list();
+    const cards = l.map(p => G.pcard(p, { compare: true }));
+    if (cards.length > 6) cards.splice(6, 0, helpcard()); else if (cards.length) cards.push(helpcard());
+    document.getElementById('grid').innerHTML = cards.length ? cards.join('') : `<div class="empty"><b style="font:700 22px var(--f-display)">${G.t('Geen e-bikes met deze filters','No e-bikes match these filters')}</b><p class="muted" style="margin-top:8px">${G.t('Haal een filter weg of vraag een specialist.','Remove a filter or ask a specialist.')}</p></div>`;
+    document.getElementById('count').textContent = G.t(l.length + ' e-bikes', l.length + ' e-bikes');
+    document.getElementById('fApply').textContent = G.t('Toon ' + l.length + ' e-bikes', 'Show ' + l.length + ' e-bikes');
+    // active filter pills
+    const pills = [];
+    if (st.budget) pills.push(['budget', '€ ' + st.budget.replace('-99999','+').replace('-', ' – ')]);
+    if (st.stock) pills.push(['stock', G.t('Op voorraad','In stock')]);
+    st.nm.forEach(v => pills.push(['nm:'+v, v === '60' ? '60+ Nm' : v + ' Nm']));
+    st.drive.forEach(v => pills.push(['drive:'+v, v === 'riem' ? G.t('Riem','Belt') : G.t('Ketting','Chain')]));
+    st.brands.forEach(v => pills.push(['brand:'+v, v]));
+    document.getElementById('active').innerHTML = pills.map(p => `<button type="button" data-k="${p[0]}" aria-label="${G.t('Verwijder filter','Remove filter')} ${p[1]}">${p[1]} ✕</button>`).join('');
+    // sync controls
+    document.querySelectorAll('#types .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === st.type)));
+    document.querySelectorAll('#fBudget .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === st.budget)));
+    document.getElementById('fStock').checked = st.stock;
+    document.querySelectorAll('input[name=nm]').forEach(i => i.checked = st.nm.includes(i.value));
+    document.querySelectorAll('input[name=drive]').forEach(i => i.checked = st.drive.includes(i.value));
+    document.querySelectorAll('input[name=brand]').forEach(i => i.checked = st.brands.includes(i.value));
+  }
+
+  document.getElementById('types').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b || b.disabled) return; st.type = b.dataset.v; render(); });
+  document.getElementById('fBudget').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.budget = st.budget === b.dataset.v ? null : b.dataset.v; render(); });
+  document.getElementById('filters').addEventListener('change', e => {
+    const i = e.target;
+    if (i.id === 'fStock') st.stock = i.checked;
+    const key = { nm: 'nm', drive: 'drive', brand: 'brands' }[i.name];
+    if (key) st[key] = i.checked ? [...st[key], i.value] : st[key].filter(v => v !== i.value);
+    render();
+  });
+  document.getElementById('fLen').addEventListener('input', e => {
+    const v = +e.target.value, note = document.getElementById('fLenNote');
+    const sizes = [[46,155,170],[49,160,170],[53,165,178],[57,173,185],[61,180,195],[65,190,205]];
+    const f = sizes.filter(s => v >= s[1] && v <= s[2]).map(s => s[0]);
+    note.innerHTML = f.length ? G.t('Framemaat <b>' + f.join(' of ') + ' cm</b> past bij jou', 'Frame size <b>' + f.join(' or ') + ' cm</b> fits you') : G.t('We tonen alleen frames die passen','We show only frames that fit you');
+  });
+  document.getElementById('active').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const [k, v] = b.dataset.k.split(':');
+    if (k === 'budget') st.budget = null; else if (k === 'stock') st.stock = false; else { const key = k === 'brand' ? 'brands' : k; st[key] = st[key].filter(x => x !== v); }
+    render();
+  });
+  document.getElementById('sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
+  const fl = document.getElementById('filters');
+  document.getElementById('fOpen').addEventListener('click', () => fl.classList.add('open'));
+  document.getElementById('fClose').addEventListener('click', () => fl.classList.remove('open'));
+  document.getElementById('fApply').addEventListener('click', () => fl.classList.remove('open'));
+  G.onLang(render);
+})();
+</script>
+</body>
+</html>
