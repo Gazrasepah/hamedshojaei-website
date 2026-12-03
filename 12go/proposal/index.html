@@ -66,6 +66,21 @@ ul.plain li{margin-bottom:6px}
 .path{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 15px var(--f-body);margin:6px 0 20px}
 .path > span{background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
 .path i{font-style:normal;color:var(--muted)}
+.card.wide{grid-column:1/-1}
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.mm-box{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}
+.mm-cap{display:block;font:600 13px var(--f-body);color:var(--muted);margin-bottom:10px}
+.mm i{display:block;height:5px;border-radius:3px;background:var(--line);margin-bottom:5px}
+.mm i.h{background:var(--ink-2);width:70%;margin-bottom:8px}
+.mm-old{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mm-new{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;align-items:start}
+.mm-new .rail i{height:9px;margin-bottom:6px}
+.mm-new .rail i.on{background:var(--accent)}
+.mm-new .pane{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.mm-new .pane i.h{grid-column:1/-1;width:50%}
+.mm-new .help{background:var(--ink);border-radius:6px;padding:8px}
+.mm-new .help i{background:var(--bg);opacity:.45}
+@media (max-width:640px){.mm{grid-template-columns:1fr}}
 .tbl{overflow-x:auto;margin:4px 0 16px}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
 th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -162,6 +177,12 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     </div></div>
 
     <div class="finding"><span class="sev md"><span lang="nl">Midden</span><span lang="en">Medium</span></span><div>
+      <h3><span lang="nl">Megamenu’s met tot 64 links tegelijk</span><span lang="en">Mega menus with up to 64 links at once</span></h3>
+      <p><span lang="nl">Zeven menu’s, samen ruim 300 links. Onder “Fietsen” staan 64 links in vijf kolommen, zonder beeld of uitleg. Kolomkoppen en vetgedrukte tussenkoppen lopen door elkaar: onder “Fietsendragers” staan ook fietssloten, tassen en manden. Zes keuzehulpen staan cursief tussen de gewone links en vallen weg.</span><span lang="en">Seven menus, together over 300 links. “Fietsen” alone shows 64 links in five columns, with no images or explanation. Column headings and bold sub-headings blur together: under “Fietsendragers” (bike carriers) you also find locks, bags and baskets. Six buying guides sit in italics between ordinary links and get lost.</span></p>
+      <p class="ev"><span lang="nl">Oplossing: per menu een rij secties, één sectie tegelijk open, en de keuzehulpen samen in een eigen blok. Alle bestaande links blijven.</span><span lang="en">Fix: a rail of sections per menu, one section open at a time, and the buying guides together in their own block. Every existing link stays.</span></p>
+    </div></div>
+
+    <div class="finding"><span class="sev md"><span lang="nl">Midden</span><span lang="en">Medium</span></span><div>
       <h3><span lang="nl">Productkaarten zonder specificaties</span><span lang="en">Product cards without specs</span></h3>
       <p><span lang="nl">Een kaart toont merk, model, prijs en voorraad. Om motorkracht, versnellingen, aandrijving of bereik te vergelijken moet een klant elke fiets apart openen.</span><span lang="en">A card shows brand, model, price and stock. To compare motor power, gears, drive or range, a shopper has to open every bike.</span></p>
     </div></div>
@@ -186,13 +207,21 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="kicker">Concept</div>
     <h2><span lang="nl">De route die we hebben uitgewerkt</span><span lang="en">The path we designed</span></h2>
     <p><span lang="nl">We hebben een klikbaar concept gebouwd met jullie eigen foto’s, producten, prijzen en specificaties van 1 december 2026. Het werkt in het Nederlands en Engels, op desktop en mobiel. We laten het zien in het gesprek.</span><span lang="en">We built a clickable concept with your own photos, products, prices and specs from 1 December 2026. It works in Dutch and English, on desktop and mobile. We’ll walk through it in the meeting.</span></p>
-    <div class="path"><span>Home</span><i>→</i><span><span lang="nl">Elektrische fietsen</span><span lang="en">E-bikes</span></span><i>→</i><span>Gazelle Grenoble C8 HMB</span></div>
-    <p><a href="../prototype/" style="display:inline-flex;gap:8px;align-items:center;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:999px"><span lang="nl">Open het klikbare concept</span><span lang="en">Open the clickable concept</span> →</a></p>
+    <div class="path"><span>Home</span><i>→</i><span><span lang="nl">Megamenu</span><span lang="en">Mega menu</span></span><i>→</i><span><span lang="nl">Elektrische fietsen</span><span lang="en">E-bikes</span></span><i>→</i><span>Gazelle Grenoble C8 HMB</span></div>
+    <p><a href="../" style="display:inline-flex;gap:8px;align-items:center;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:999px"><span lang="nl">Open het klikbare concept</span><span lang="en">Open the clickable concept</span> →</a></p>
     <div class="cols">
       <div class="card"><h3>Homepage</h3><p><span lang="nl">Eén heldere boodschap met harde feiten (8.000+ fietsen, 400 m testbaan, 4,6 uit 23.989 reviews). Black Friday als echte tekst met aftelklok. Een e-bike keuzehulp in drie vragen met framemaat. De megastore in beeld: showroom, proefrit, werkplaats, bikefitting, lunchcafé.</span><span lang="en">One clear message with hard facts (8,000+ bikes, 400 m test track, 4.6 from 23,989 reviews). Black Friday as live text with a countdown. A three-question e-bike finder with frame size. The megastore on show: showroom, test ride, workshop, bike fitting, lunch café.</span></p></div>
       <div class="card"><h3><span lang="nl">E-bikecategorie</span><span lang="en">E-bike category</span></h3><p><span lang="nl">Direct het overzicht, geen tussenpagina. Typefilters bovenaan, lengte, levertijd, prijs, motorkracht, aandrijving en merk opzij. Kaarten tonen Nm, versnellingen, aandrijving en bereik. Een hulpblok met chat en proefrit tussen de producten.</span><span lang="en">Straight to the grid, no in-between page. Type filters on top; height, availability, price, motor power, drive and brand on the side. Cards show Nm, gears, drive and range. A help block with chat and test ride between the products.</span></p></div>
       <div class="card"><h3><span lang="nl">Productpagina</span><span lang="en">Product page</span></h3><p><span lang="nl">Het oordeel van de specialist bovenaan. Kleur wisselt de foto’s, framemaat volgt uit je lengte, accukeuze past de prijs aan. Thuisbezorgen of vandaag ophalen als duidelijke keuze. Een proefrit boeken op de pagina zelf.</span><span lang="en">The specialist’s verdict at the top. Colour switches the photos, frame size follows from your height, battery choice updates the price. Home delivery or collect today as a clear choice. Book a test ride on the page itself.</span></p></div>
       <div class="card"><h3><span lang="nl">Systeem</span><span lang="en">System</span></h3><p><span lang="nl">Eén accentkleur (12GO-oranje) voor alle actieknoppen, één knopstijl, één kaartstijl. Barlow als letter, dezelfde familie als jullie testbaansite. Alles als Tailwind- en Alpine-componenten voor Hyvä.</span><span lang="en">One accent (12GO orange) for every action button, one button style, one card style. Barlow as the typeface, the same family as your test track site. Everything built as Tailwind and Alpine components for Hyvä.</span></p></div>
+      <div class="card wide"><h3><span lang="nl">Megamenu</span><span lang="en">Mega menu</span></h3><p><span lang="nl">Alle zeven menu’s opnieuw opgebouwd met dezelfde inhoud. Links een rij secties (Banden, Wielen, Zadels…), in het midden alleen de links van de gekozen sectie, rechts “Wij helpen je kiezen” met alle keuzehulpen van die categorie. Merken als tegels, losse links als knoppen. Op mobiel klapt elke categorie open in secties.</span><span lang="en">All seven menus rebuilt with the same content. On the left a rail of sections (tyres, wheels, saddles…), in the middle only the chosen section’s links, on the right “Let us help you choose” with every buying guide for that category. Brands as tiles, single links as buttons. On mobile each category expands into its sections.</span></p>
+        <div class="mm" aria-hidden="true">
+          <div class="mm-box"><span class="mm-cap"><span lang="nl">Nu · Fietsen: 64 links in 5 kolommen</span><span lang="en">Now · Bikes: 64 links in 5 columns</span></span>
+            <div class="mm-old"><div><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+          <div class="mm-box"><span class="mm-cap"><span lang="nl">Concept · 8 secties, één tegelijk open</span><span lang="en">Concept · 8 sections, one open at a time</span></span>
+            <div class="mm-new"><div class="rail"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pane"><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="help"><i></i><i></i><i></i><i></i></div></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -203,7 +232,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
       <thead><tr><th><span lang="nl">Fase</span><span lang="en">Phase</span></th><th><span lang="nl">Wat</span><span lang="en">What</span></th><th><span lang="nl">Duur</span><span lang="en">Duration</span></th></tr></thead>
       <tbody>
         <tr><td><b><span lang="nl">0 · Snelle fixes</span><span lang="en">0 · Quick fixes</span></b></td><td><span lang="nl">€0-prijs en uitlopende producten, kerncijfers gelijktrekken, deelafbeelding, H1 en schema, cookiemelding.</span><span lang="en">€0 price and discontinued products, align key figures, share image, H1 and schema, cookie banner.</span></td><td class="num"><span lang="nl">1–2 weken</span><span lang="en">1–2 weeks</span></td></tr>
-        <tr><td><b><span lang="nl">1 · Systeem en homepage</span><span lang="en">1 · System and homepage</span></b></td><td><span lang="nl">Componenten in Hyvä, promoblokken met echte tekst, keuzehulp, megastore-sectie.</span><span lang="en">Hyvä components, live-text promo blocks, finder, megastore section.</span></td><td class="num"><span lang="nl">3–4 weken</span><span lang="en">3–4 weeks</span></td></tr>
+        <tr><td><b><span lang="nl">1 · Systeem en homepage</span><span lang="en">1 · System and homepage</span></b></td><td><span lang="nl">Componenten in Hyvä, nieuw megamenu, promoblokken met echte tekst, keuzehulp, megastore-sectie.</span><span lang="en">Hyvä components, new mega menu, live-text promo blocks, finder, megastore section.</span></td><td class="num"><span lang="nl">3–4 weken</span><span lang="en">3–4 weeks</span></td></tr>
         <tr><td><b><span lang="nl">2 · Categorie en product</span><span lang="en">2 · Category and product</span></b></td><td><span lang="nl">Direct overzicht, specificaties op kaarten, nieuwe filters, productpagina met maatadvies en levermomenten.</span><span lang="en">Direct grid, specs on cards, new filters, product page with size advice and delivery options.</span></td><td class="num"><span lang="nl">4–6 weken</span><span lang="en">4–6 weeks</span></td></tr>
         <tr><td><b><span lang="nl">3 · Winkel online</span><span lang="en">3 · Store online</span></b></td><td><span lang="nl">Proefrit en bikefitting online boeken, fotoshoot van winkel en testbaan in hoge resolutie.</span><span lang="en">Online booking for test rides and bike fitting, high-resolution photoshoot of the store and test track.</span></td><td class="num"><span lang="nl">2–3 weken</span><span lang="en">2–3 weeks</span></td></tr>
       </tbody>
