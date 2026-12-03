@@ -50,16 +50,57 @@
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    down: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
   };
   G.icons = I;
 
   const page = document.body.dataset.page;
-  const navItems = [
-    ['Fietsen', 'Bikes', '#'], ['E-bikes', 'E-bikes', 'e-bikes.html', 'e-bikes'], ['Racefietsen', 'Road bikes', '#'], ['Mountainbikes', 'Mountain bikes', '#'],
-    ['Onderdelen', 'Parts', '#'], ['Accessoires', 'Accessories', '#'], ['Kleding', 'Clothing', '#'], ['Black Friday', 'Black Friday', '#', null, 'deal']
-  ];
   const langSwitch = `<div class="lang" role="group" aria-label="Taal / Language"><button type="button" data-l="nl" aria-pressed="true">NL</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>`;
+
+  // Mega menus: every category, section and link from 12gobiking.nl's desktop menu (assets/menu-data.js),
+  // regrouped as a section rail + one visible section at a time, with buying help pulled into its own card.
+  const MENUS = window.MENUS || [];
+  const spot = (window.EBIKES || []).find(p => p.id === 'gazelle-grenoble-c8-hmb');
+  const tx = (o) => `data-en="${o.en.replace(/"/g, '&quot;')}"`;
+  const megaPanel = (m) => `
+  <div class="mega" id="mega-${m.key}" hidden>
+    <div class="wrap mega-in">
+      <nav class="mega-rail" aria-label="${m.nl}">
+        <a class="mega-all" href="${m.href}"><span data-en="All ${m.en.toLowerCase()}">Alle ${m.nl.toLowerCase()}</span> <span aria-hidden="true">→</span></a>
+        <ul>${m.secs.map((s, i) => `<li><a class="rl" href="${s.href}" data-i="${i}" ${i === 0 ? 'aria-current="true"' : ''}><span ${tx(s)}>${s.nl}</span>${I.chev}</a></li>`).join('')}</ul>
+        ${m.links.length ? `<div class="mega-also">${m.links.map(l => `<a href="${l.href}" ${tx(l)}>${l.nl}</a>`).join('')}</div>` : ''}
+      </nav>
+      <div class="mega-panes">${m.secs.map((s, i) => `
+        <section class="mega-pane" data-i="${i}" ${i ? 'hidden' : ''} aria-label="${s.nl}">
+          <div class="pane-head"><h2 ${tx(s)}>${s.nl}</h2><a href="${s.href}" class="link"><span data-en="View all">Bekijk alles</span> →</a></div>
+          <ul class="pane-grid${s.brands ? ' brands' : ''}">${s.items.map(it => `<li><a href="${it[2]}" data-en="${it[1]}">${it[0]}</a></li>`).join('')}</ul>
+        </section>`).join('')}
+      </div>
+      <aside class="mega-side">
+        ${m.help.length ? `<div class="mega-help">
+          <span class="k" data-en="Not sure which one?">Twijfel je nog?</span>
+          <b data-en="Let us help you choose">Wij helpen je kiezen</b>
+          <ul>${m.help.map(h => `<li><a href="${h[2]}"><span data-en="${h[1]}">${h[0]}</span><span aria-hidden="true">→</span></a></li>`).join('')}</ul>
+          <a class="chat" href="#" data-en="Or chat with a specialist">Of chat met een specialist</a>
+        </div>` : ''}
+        ${spot && ['bikes', 'e-bikes', 'deals'].includes(m.key) ? `<a class="mega-spot" href="${spot.href}">
+          <span class="ph"><img src="${IMG}${spot.img}?profile=category_page_grid_retina" alt="" loading="lazy"></span>
+          <span class="bd"><span class="flag">Black Friday</span><b>${spot.brand} ${spot.model}</b><span class="pr" data-mega-price></span></span>
+        </a>` : ''}
+      </aside>
+    </div>
+  </div>`;
+  const mnavGroup = (m) => `
+    <button type="button" class="mnav-grp" aria-expanded="false" aria-controls="mnav-${m.key}"><span ${tx(m)}>${m.nl}</span>${I.down}</button>
+    <div class="mnav-sub" id="mnav-${m.key}" hidden>
+      <a class="all" href="${m.href}"><span data-en="All ${m.en.toLowerCase()}">Alle ${m.nl.toLowerCase()}</span>${I.chev}</a>
+      ${m.secs.map(s => `<details><summary><span ${tx(s)}>${s.nl}</span>${I.down}</summary>
+        <a href="${s.href}" class="all"><span data-en="View all">Bekijk alles</span></a>
+        ${s.items.map(it => `<a href="${it[2]}" data-en="${it[1]}">${it[0]}</a>`).join('')}</details>`).join('')}
+      ${m.links.map(l => `<a class="solo" href="${l.href}" ${tx(l)}>${l.nl}</a>`).join('')}
+      ${m.help.map(h => `<a class="hl" href="${h[2]}"><span data-en="${h[1]}">${h[0]}</span>${I.chev}</a>`).join('')}
+    </div>`;
 
   const header = `
   <a class="skip" href="#main" data-en="Skip to content">Naar de inhoud</a>
@@ -85,13 +126,15 @@
       </div>
     </div>
     <nav class="nav" aria-label="Hoofdmenu">
-      ${navItems.map(n => `<a href="${n[2]}" ${n[3] === page ? 'aria-current="page"' : ''} class="${n[4] || ''}" data-en="${n[1]}">${n[0]}</a>`).join('')}
+      ${MENUS.map(m => `<div class="nav-mega${m.key === 'deals' ? ' deal' : ''}" data-key="${m.key}"><a href="${m.href}" ${m.key === page ? 'aria-current="page"' : ''} ${tx(m)}>${m.nl}</a><button type="button" class="mega-tg" aria-expanded="false" aria-controls="mega-${m.key}" aria-label="${m.nl} menu" data-en-label="${m.en} menu">${I.down}</button></div>`).join('')}
       <div class="nav-sp"><a href="index.html#winkel" data-en="The megastore">De megastore</a><a href="index.html#winkel" data-en="Test track">Testbaan</a><a href="#" data-en="Workshop">Werkplaats</a></div>
     </nav>
-  </div></header>
+  </div>
+  ${MENUS.map(megaPanel).join('')}
+  </header>
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="mnav-top"><a class="logo" href="index.html"><img src="assets/logo-12go.svg" alt="12GO Biking" width="58" height="38"></a><button class="icon-btn" type="button" data-close aria-label="Sluiten" data-en-label="Close">${I.close}</button></div>
-    ${navItems.map(n => `<a href="${n[2]}"><span data-en="${n[1]}">${n[0]}</span>${I.chev}</a>`).join('')}
+    ${MENUS.map(mnavGroup).join('')}
     <a href="index.html#winkel"><span data-en="Visit the megastore">Bezoek de megastore</span>${I.chev}</a>
     ${langSwitch}
   </div>`;
@@ -131,6 +174,42 @@
   mnav.querySelector('[data-close]').addEventListener('click', () => { mnav.classList.remove('open'); mbtn.setAttribute('aria-expanded', 'false'); mbtn.focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mnav.classList.contains('open')) mnav.querySelector('[data-close]').click(); });
   document.addEventListener('click', e => { const b = e.target.closest('.lang button'); if (b) G.setLang(b.dataset.l); });
+
+  // mega menus: hover intent on pointer devices, chevron button for keyboard/touch, Escape or click outside to close
+  const hosts = [...document.querySelectorAll('.nav-mega')];
+  let openKey = null, tIn, tOut;
+  const panel = (k) => document.getElementById('mega-' + k);
+  const setOpen = (k) => {
+    clearTimeout(tIn); clearTimeout(tOut);
+    if (k === openKey) return;
+    hosts.forEach(h => { const on = h.dataset.key === k; h.classList.toggle('open', on); h.querySelector('.mega-tg').setAttribute('aria-expanded', String(on)); panel(h.dataset.key).hidden = !on; });
+    openKey = k;
+  };
+  const hoverable = matchMedia('(hover:hover) and (pointer:fine)');
+  hosts.forEach(h => {
+    const k = h.dataset.key, p = panel(k);
+    h.addEventListener('mouseenter', () => { if (!hoverable.matches) return; clearTimeout(tOut); clearTimeout(tIn); tIn = setTimeout(() => setOpen(k), openKey ? 0 : 150); });
+    [h, p].forEach(el => el.addEventListener('mouseleave', () => { if (!hoverable.matches) return; clearTimeout(tIn); tOut = setTimeout(() => setOpen(null), 250); }));
+    p.addEventListener('mouseenter', () => clearTimeout(tOut));
+    h.querySelector('.mega-tg').addEventListener('click', () => { setOpen(openKey === k ? null : k); if (openKey) p.querySelector('.rl').focus(); });
+    p.addEventListener('focusout', e => { if (openKey === k && !p.contains(e.relatedTarget) && !h.contains(e.relatedTarget)) setOpen(null); });
+    // section rail: hovering or focusing a section shows its links
+    const rails = [...p.querySelectorAll('.rl')], panes = [...p.querySelectorAll('.mega-pane')];
+    let tRail;
+    const show = (i) => { rails.forEach(r => r.dataset.i === i ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current')); panes.forEach(x => x.hidden = x.dataset.i !== i); };
+    rails.forEach(r => {
+      r.addEventListener('mouseenter', () => { clearTimeout(tRail); tRail = setTimeout(() => show(r.dataset.i), 70); });
+      r.addEventListener('mouseleave', () => clearTimeout(tRail));
+      r.addEventListener('focus', () => show(r.dataset.i));
+    });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openKey) { const k = openKey; setOpen(null); document.querySelector(`.nav-mega[data-key="${k}"] .mega-tg`).focus(); } });
+  document.addEventListener('click', e => { if (openKey && !e.target.closest('.mega, .nav-mega')) setOpen(null); });
+  G.onLang(() => document.querySelectorAll('[data-mega-price]').forEach(el => { if (spot) el.innerHTML = `<b>${G.money(spot.price)}</b> <s>${G.money(spot.list)}</s>`; }));
+  document.querySelectorAll('.mnav-grp').forEach(b => b.addEventListener('click', () => {
+    const sub = document.getElementById(b.getAttribute('aria-controls')), open = sub.hidden;
+    sub.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  }));
 
   // cart count
   G.addToCart = (name) => {

@@ -93,6 +93,7 @@
 
 <div id="shell-bottom"></div>
 <script src="assets/data.js"></script>
+<script src="assets/menu-data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (function(){
@@ -102,6 +103,10 @@
   if (qs.get('use')) st.type = qs.get('use') === 'woonwerk' ? 'all' : qs.get('use');
   if (qs.get('use') === 'woonwerk') st.nm = ['60'];
   if (qs.get('budget')) st.budget = qs.get('budget');
+  if (qs.get('drive')) st.drive = [qs.get('drive')];
+  if (qs.get('nm')) st.nm = [qs.get('nm')];
+  if (qs.get('stock')) st.stock = true;
+  if (qs.get('brand')) st.brands = [qs.get('brand')];
 
   document.getElementById('fClose').innerHTML = G.icons.close;
   const brands = [...new Set(EBIKES.map(p => p.brand))].sort();
