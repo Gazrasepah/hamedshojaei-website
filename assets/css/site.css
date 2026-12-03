@@ -214,7 +214,9 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 
 /* ---------- footer ---------- */
 .site-foot { background: var(--bg); padding: clamp(56px, 7vw, 100px) 0 28px; overflow: hidden; }
-.foot-word { font-size: clamp(3.6rem, 15.5vw, 16rem); line-height: .82; letter-spacing: -.04em; white-space: nowrap; margin-bottom: clamp(32px, 5vw, 64px); }
+.site-foot .wrap { container-type: inline-size; }
+/* the name is ~6.5em wide, so it is sized by its column and always fits edge to edge */
+.foot-word { font-size: min(16rem, 15vw); font-size: min(16rem, calc(100cqi / 6.6)); line-height: .82; letter-spacing: -.04em; white-space: nowrap; margin-bottom: clamp(32px, 5vw, 64px); }
 .foot-word em { color: var(--ink); }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 40px; border-top: 1px solid var(--line); padding-top: 20px; font-size: .95rem; color: var(--muted); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
