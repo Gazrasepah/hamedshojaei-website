@@ -19,35 +19,35 @@
   addEventListener('focusin', () => head && head.classList.remove('is-hidden'));
 
   // 2b. Arriving from the lift's Explore: the inline script under the frame has already put the lift's
-  //     last frame over the film (.stage-still). Seek the film to that moment, start it there,
-  //     and lift the still away only once a real frame of the film is on screen.
+  //     last frame over the film (.stage-still). The film autoplays as on any visit (an iPhone loads
+  //     nothing until it plays), jumps to the lift's moment once it knows its length, and the still
+  //     lifts away when a frame from that moment is on screen, or after 2.5s whatever happens.
   const stage = document.querySelector('video[data-stage]');
   if (stage) {
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem('lift-film') || 'null'); sessionStorage.removeItem('lift-film'); } catch { /* storage blocked */ }
     if (saved && root.classList.contains('from-lift') && saved.slug === stage.dataset.stage) {
       const still = stage.parentElement.querySelector('.stage-still');
+      let gone = false;
       const reveal = () => {
-        if (!still) return;
+        if (gone || !still) return;
+        gone = true;
         still.classList.add('is-gone');
         setTimeout(() => still.remove(), 400);
       };
-      stage.holdForLift = true;                 // section 3 leaves it paused until the seek lands
-      const start = () => {
-        stage.holdForLift = false; stage.userPaused = reduce;
-        if (reduce) return reveal();
-        stage.play().catch(() => {});
+      const whenDrawn = () => {
         if (stage.requestVideoFrameCallback) stage.requestVideoFrameCallback(() => requestAnimationFrame(reveal));
-        stage.addEventListener('playing', () => setTimeout(reveal, stage.requestVideoFrameCallback ? 700 : 60), { once: true });  // safety net
+        else stage.addEventListener('timeupdate', reveal, { once: true });
       };
       const seek = () => {
-        const t = stage.duration ? (saved.t + (Date.now() - saved.at) / 1000 + 0.05) % stage.duration : 0;
-        stage.addEventListener('seeked', start, { once: true });
-        stage.currentTime = t;
+        const d = stage.duration;
+        if (!d || !isFinite(d)) return whenDrawn();
+        stage.addEventListener('seeked', whenDrawn, { once: true });
+        try { stage.currentTime = (saved.t + (Date.now() - saved.at) / 1000 + 0.1) % d; } catch { whenDrawn(); }
       };
-      stage.preload = 'auto';
       stage.readyState >= 1 ? seek() : stage.addEventListener('loadedmetadata', seek, { once: true });
-      setTimeout(() => { if (stage.holdForLift) start(); }, 4000);   // a slow network: don't hold forever
+      if (!reduce) stage.play().catch(() => {});
+      setTimeout(reveal, 2500);
     }
   }
 
@@ -60,7 +60,7 @@
     b.setAttribute('aria-label', playing ? 'Pause film' : 'Play film');
   };
   vids.forEach((v) => {
-    v.userPaused = reduce || !!v.holdForLift; // under reduced motion, films wait for a press; from the lift, until the seek lands
+    v.userPaused = reduce; // under reduced motion, films wait for a press
     v.addEventListener('play', () => setState(v, true));
     v.addEventListener('pause', () => setState(v, false));
     const b = v.parentElement.querySelector('.vid-toggle');

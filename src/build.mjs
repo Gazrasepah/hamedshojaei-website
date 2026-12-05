@@ -270,7 +270,7 @@ ${header({ b, current: 'work' })}
 <main id="main" class="project">
 <section class="p-stage" aria-label="${esc(p.name)} film">
   <figure class="stage-frame"><video muted loop playsinline autoplay preload="auto" poster="${a}video/loop-${p.slug}.jpg" data-autoplay data-stage="${p.slug}" aria-label="${esc(p.name)} work in motion"><source src="${a}video/loop-${p.slug}.mp4" type="video/mp4"></video></figure>
-  <script>/* from the lift's Explore: show its last frame before the first paint, and hold the film until it is at that moment (site.js) */(()=>{try{const s=JSON.parse(sessionStorage.getItem('lift-film')||'null');if(!s||s.slug!==${JSON.stringify(p.slug)}||Date.now()-s.at>8000)return;document.documentElement.classList.add('from-lift');const f=document.currentScript.previousElementSibling,v=f.querySelector('video');v.autoplay=false;v.removeAttribute('autoplay');if(s.still){const i=new Image();i.className='stage-still';i.alt='';i.src=s.still;f.append(i);}}catch(e){}})()</script>
+  <script>/* from the lift's Explore: show its last frame before the first paint, the film still autoplays and site.js moves it to that moment */(()=>{try{const s=JSON.parse(sessionStorage.getItem('lift-film')||'null');if(!s||s.slug!==${JSON.stringify(p.slug)}||Date.now()-s.at>8000)return;document.documentElement.classList.add('from-lift');const f=document.currentScript.previousElementSibling;if(s.still){const i=new Image();i.className='stage-still';i.alt='';i.src=s.still;f.append(i);}}catch(e){}})()</script>
   <div class="stage-bar wrap">
     <p class="label"><span class="stage-n">${projects.length - i}/${projects.length}</span> ${esc(p.name)}</p>
     <a class="label stage-back" href="${b}index.html#${projects.length - i}f">Back to the lift</a>

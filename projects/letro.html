@@ -22,9 +22,9 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/mozilla-headline-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/mozilla-text-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=mx7ooxh3">
+<link rel="stylesheet" href="../assets/css/site.css?v=mxaxzyms">
 <script>document.documentElement.classList.add('js');addEventListener('pageswap',(e)=>{if(e.viewTransition&&!document.documentElement.classList.contains('vt-lift'))e.viewTransition.skipTransition()})</script>
-<script src="../assets/js/site.js?v=mx7ooxh3" defer></script>
+<script src="../assets/js/site.js?v=mxaxzyms" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
 <main id="main" class="project">
 <section class="p-stage" aria-label="Letro film">
   <figure class="stage-frame"><video muted loop playsinline autoplay preload="auto" poster="../assets/video/loop-letro.jpg" data-autoplay data-stage="letro" aria-label="Letro work in motion"><source src="../assets/video/loop-letro.mp4" type="video/mp4"></video></figure>
-  <script>/* from the lift's Explore: show its last frame before the first paint, and hold the film until it is at that moment (site.js) */(()=>{try{const s=JSON.parse(sessionStorage.getItem('lift-film')||'null');if(!s||s.slug!=="letro"||Date.now()-s.at>8000)return;document.documentElement.classList.add('from-lift');const f=document.currentScript.previousElementSibling,v=f.querySelector('video');v.autoplay=false;v.removeAttribute('autoplay');if(s.still){const i=new Image();i.className='stage-still';i.alt='';i.src=s.still;f.append(i);}}catch(e){}})()</script>
+  <script>/* from the lift's Explore: show its last frame before the first paint, the film still autoplays and site.js moves it to that moment */(()=>{try{const s=JSON.parse(sessionStorage.getItem('lift-film')||'null');if(!s||s.slug!=="letro"||Date.now()-s.at>8000)return;document.documentElement.classList.add('from-lift');const f=document.currentScript.previousElementSibling;if(s.still){const i=new Image();i.className='stage-still';i.alt='';i.src=s.still;f.append(i);}}catch(e){}})()</script>
   <div class="stage-bar wrap">
     <p class="label"><span class="stage-n">1/6</span> Letro</p>
     <a class="label stage-back" href="../index.html#1f">Back to the lift</a>
