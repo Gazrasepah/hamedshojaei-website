@@ -108,7 +108,10 @@ function footer({ b }) {
         <li><a href="mailto:${site.email}">Email</a></li>
         <li><a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
-      <p>&copy; ${site.year} ${site.name}</p>
+      <div class="foot-copy">
+        <p>&copy; ${site.year} ${site.name}</p>
+        <p class="foot-credit">Website by <a class="text-link" href="https://pooria-ghahramani.com" target="_blank" rel="noopener">Pooria</a></p>
+      </div>
     </div>
   </div>
 </footer>
