@@ -256,7 +256,7 @@ function galleryBlock(p, blk, a) {
       return `<div class="g g-pair wrap" style="--r:16/9">${blk.srcs.map((s) => `<figure class="vid" style="--r:16/9">${film(a, s, { label: `${p.name} film` })}</figure>`).join('')}</div>`;
     case 'text': {
       const s = p.story[blk.i];
-      return `<div class="g g-text wrap"><p class="label">${s.label}</p><div><h2 class="h3">${s.h}</h2><p>${s.p}</p></div></div>`;
+      return `<div class="g g-text wrap"><p class="label">${s.label}</p><div><h2 class="h3">${s.h}</h2>${[].concat(s.p).map((t) => `<p>${t}</p>`).join('')}</div></div>`;
     }
   }
   throw new Error('Unknown block ' + blk.t);

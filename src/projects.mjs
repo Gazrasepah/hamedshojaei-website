@@ -39,6 +39,13 @@ export const projects = [
     story: [
       { label: 'The research', h: 'Ask the <em>market</em> first.', p: 'A brand perception survey came before any sketch. Traders were the biggest group and used the platform every day; miners barely appeared. So traders became the core audience, and the brand was written for them.' },
       { label: 'The idea', h: 'One <em>angle</em>, everywhere.', p: 'The logo’s corner comes from the angle of the Sharif University gate. A gate stands for knowledge, and it also marks a guarded entrance, the point where someone decides who gets in. For a platform selling safety, both readings mattered. A 5-degree tilt taken from that angle sets every frame, from the app to the office walls.' },
+      { label: 'The strategic report', h: 'Read the <em>company</em> before the brand.', p: [
+        'Before any design work, Mavaray wrote a strategic report on Ramzinex (May 2023) describing the brand as it stood from the inside. It was the first step of the Immersion phase: structured in-depth interviews with founders and senior managers, a DISC behavioural assessment and a CliftonStrengths talent assessment. Its premise is that a brand is made inside a company as much as outside it, so the gaps between what managers think, what the organisation actually does and what customers perceive have to be measured before they can be closed. At this stage the report describes; it prescribes nothing yet.',
+        'Each unit was scored out of ten, and the company averaged 5.3. Technical (6.6) and operations (6.2) were strongest, with experienced leads, clear plans and fast, round-the-clock response. Support (6.1) shared knowledge well but lost staff quickly and was slow on live chat. Human resources (5.5) hired well and trained people, yet watched staff closely and had no employer brand or performance reviews. Public relations (5.25) reacted fast but had few media ties and little product knowledge. Product (4.7) worked hard without a lead or roadmap, and marketing (3.5), with no manager or plan, scored lowest.',
+        'Some problems ran through every team: no written communication between supervisors, information that did not move between teams, no job descriptions, limits of authority or KPIs, and no mission, vision or values for the company as a whole. Marketing and product had little real say in decisions, and remote work had left part of the operations team distant from the company’s culture.',
+        'The senior managers’ DISC results came out as code 6424, led by Dominance, which made up 85 percent of the results. That brings quick decisions, a focus on results, appetite for risk, accountability and candour. It also brings hard communication, weak soft skills, a need for control, reluctance to delegate, plans without clear aims and no successors in key roles. The report names the cost: wasted capital, missed opportunities, lost talent and potential left undeveloped.',
+        'It ends with a roadmap in three phases. As-Is opens with a kickoff session and covers interviews, both assessments, a McKinsey 7S review and customer and market research. Meant-To-Be moves through SWOT and PESTEL to brand essence, mission, vision and values, then conceptual and strategic identity. Becoming turns that into brand personality, visual identity, guidelines and detailed design. The identity shown on this page is where that path led.',
+      ] },
     ],
     gallery: [
       { t: 'full', img: 'png-asset-8-4x' },
@@ -53,6 +60,7 @@ export const projects = [
       { t: 'trio', imgs: ['ramzinex-business-card-05-02-copy', 'iphone-pro-mockup-void-series-02-copy', 'ipad-pro-mockup-null-series-01-copy'], ratio: '1/1' },
       { t: 'pair', imgs: ['asset-8', 'torn-sticke-on-macbook'], ratio: '1/1' },
       { t: 'wide', img: 'asset-27' },
+      { t: 'text', i: 2 },
     ],
   },
   {
