@@ -96,9 +96,12 @@ function settle(i, y) {
   for (const j of [i - 1, i + 1]) if (pts[j]) { lo = Math.max(lo, pts[j][1] - cap(i, j)); hi = Math.min(hi, pts[j][1] + cap(i, j)); }
   return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, y));
 }
-$('#wv').innerHTML = `<path fill="none" stroke="#F37021"/>` + pts.map((_, i) => `<circle class="pt" r="15" data-i="${i}" tabindex="0" role="slider" aria-label="Point ${i + 1} height" aria-valuemin="0" aria-valuemax="460"/>`).join('');
+// No dots on the curve: the line itself is the handle. The points stay as focus stops for the keyboard.
+$('#wv').innerHTML = `<path class="ln-draw" fill="none" stroke="#F37021"/><path class="ln-grab" fill="none"/>` + pts.map((_, i) => `<circle class="pt" r="15" data-i="${i}" tabindex="0" role="slider" aria-label="Point ${i + 1} height" aria-valuemin="0" aria-valuemax="460"/>`).join('');
 function drawWave() {
-  const p = $('#wv path'); p.setAttribute('d', wavePath(pts)); p.setAttribute('stroke-width', sw);
+  const d = wavePath(pts);
+  $('.ln-draw').setAttribute('d', d); $('.ln-draw').setAttribute('stroke-width', sw);
+  $('.ln-grab').setAttribute('d', d); $('.ln-grab').setAttribute('stroke-width', Math.max(sw, 44 * 1200 / ($('#wv').clientWidth || 1200)));
   document.querySelectorAll('#wv circle').forEach((c, i) => { c.setAttribute('cx', pts[i][0]); c.setAttribute('cy', pts[i][1]); c.setAttribute('aria-valuenow', Math.round(460 - pts[i][1])); });
 }
 function move(i, x, y) {
@@ -115,9 +118,17 @@ function move(i, x, y) {
 }
 function relax() { for (let k = 0; k < 6; k++) pts.forEach((p, i) => { p[1] = settle(i, p[1]); }); }
 let drag = null;
-$('#wv').addEventListener('pointerdown', (e) => { if (e.target.dataset.i) { drag = +e.target.dataset.i; e.target.setPointerCapture(e.pointerId); } });
-$('#wv').addEventListener('pointermove', (e) => { if (drag === null) return; const r = $('#wv').getBoundingClientRect(), k = 1200 / r.width; move(drag, (e.clientX - r.left) * k, (e.clientY - r.top) * k); });
-for (const n of ['pointerup', 'pointercancel']) $('#wv').addEventListener(n, () => { drag = null; });
+let off = [0, 0];
+const at = (e) => { const r = $('#wv').getBoundingClientRect(), k = 1200 / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+$('.ln-grab').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  const [x, y] = at(e);
+  drag = pts.reduce((best, p, i) => Math.abs(p[0] - x) < Math.abs(pts[best][0] - x) ? i : best, 0);
+  off = [pts[drag][0] - x, pts[drag][1] - y]; // the line follows the hand without a jump
+  $('#wv').setPointerCapture(e.pointerId); $('#wv').classList.add('is-drag');
+});
+$('#wv').addEventListener('pointermove', (e) => { if (drag === null) return; const [x, y] = at(e); move(drag, x + off[0], y + off[1]); });
+for (const n of ['pointerup', 'pointercancel']) $('#wv').addEventListener(n, () => { drag = null; $('#wv').classList.remove('is-drag'); });
 $('#wv').addEventListener('keydown', (e) => {
   const k = { ArrowUp: [0, -10], ArrowDown: [0, 10], ArrowLeft: [-10, 0], ArrowRight: [10, 0] }[e.key], i = e.target.dataset.i;
   if (k && i) { e.preventDefault(); move(+i, pts[i][0] + k[0], pts[i][1] + k[1]); }

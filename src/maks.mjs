@@ -37,7 +37,7 @@ export function maksBody({ p, a, b, img, esc, n }) {
 </section>
 <section class="wave" aria-label="Soft wave tool">
   <div class="wrap wave-in">
-    <div class="wave-top"><h2 class="h2">Pull the line. <em>It stays soft.</em></h2><p>Drag a point. The bend radius never drops below 0.55 of the stroke, so a wave stops before it turns sharp.</p></div>
+    <div class="wave-top"><h2 class="h2">Pull the line. <em>It stays soft.</em></h2><p>Drag the line. The bend radius never drops below 0.55 of the stroke, so a wave stops before it turns sharp.</p></div>
     <svg id="wv" viewBox="0 0 1200 460" aria-label="Editable wave"></svg>
     <div class="wave-ctl"><label for="ws">Stroke</label><input type="range" id="ws" min="24" max="80" value="54"><button type="button" class="dark" id="wn">New wave</button></div>
   </div>
