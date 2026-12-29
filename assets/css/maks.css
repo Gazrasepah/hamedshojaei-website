@@ -1,0 +1,38 @@
+/* MAKS project page: the two working tools. Loaded after site.css, only on projects/maks.html. */
+@font-face{font-family:"Archivo";src:url("../fonts/archivo-latin-var.woff2") format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.project{--maks:#F37021;--coal:#1d1c1b}
+
+.t-h{font-family:var(--head);font-weight:var(--w-light);font-size:clamp(2.3rem,5vw,4.6rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.t-h em,.wave em{font-weight:var(--w-key)}
+.t-open{padding-block:clamp(32px,5vw,64px) clamp(24px,3vw,40px);display:grid;gap:16px}
+.bench{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--gap)}
+.ctl{background:var(--ink);color:var(--coal);padding:22px;display:grid;gap:8px;align-content:start}
+.ctl fieldset{border:0;padding:0;margin:0 0 12px}.ctl legend,.ctl label{font-size:15px;font-weight:600;padding:0 0 6px;display:flex;justify-content:space-between}
+.ctl output{font-weight:400}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{min-height:44px;border:1px solid var(--coal);background:none;color:var(--coal);font:500 15px var(--text);cursor:pointer}
+.seg [aria-pressed=true]{background:var(--coal);color:var(--ink)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coal);cursor:pointer}
+.ctl input[type=text]{min-height:44px;font:16px var(--text);padding:0 12px;border:1px solid var(--coal);background:#fff;color:var(--coal);width:100%}
+.rule{font-size:15px;line-height:1.45;margin-top:10px}
+.table{background:#dcdad5;display:grid;place-items:center;padding:clamp(14px,3vw,44px);height:min(72vh,680px)}
+#box{width:100%;height:100%;min-height:0;font-family:"Archivo",Arial,sans-serif;font-stretch:125%}
+.t-full{margin-top:clamp(72px,10vw,150px)}.t-full img{width:100%;max-height:92vh;object-fit:cover;object-position:0 70%}
+.t-two{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,80px);align-items:end;padding-block:clamp(56px,8vw,120px)}
+.t-two em{font-weight:var(--w-key)}.t-two p{margin-top:20px;color:var(--soft);max-width:40ch}
+.wave{background:var(--maks);color:var(--coal)}
+.wave-in{padding-block:clamp(48px,7vw,100px);display:grid;gap:24px}
+.wave-top{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:end}.wave-top p{max-width:44ch}
+#wv{background:#fff;width:100%;height:auto;touch-action:pan-y}
+#wv circle.pt{cursor:grab;fill:#fff;stroke:var(--coal);stroke-width:5;touch-action:none}
+#wv circle.pt:focus-visible{outline:none;fill:var(--coal)}
+.wave-ctl{display:grid;grid-template-columns:auto minmax(0,320px) auto;gap:18px;align-items:center;justify-content:start;font-weight:600}
+.dark{min-height:48px;padding:0 24px;border:0;background:var(--coal);color:var(--ink);font:500 16px var(--text);cursor:pointer}
+.dark:active{transform:scale(.98)}
+.t-obj{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-block:clamp(56px,8vw,120px)}
+.t-obj img{width:100%;aspect-ratio:1;object-fit:cover}
+
+.t-full,.t-two figure,.t-obj figure{background:var(--surface)}.t-obj figcaption{padding-top:10px;color:var(--soft);font-size:1rem}.t-obj figure{background:none}
+.bench-note{padding-top:14px;color:var(--muted);font-size:1rem}
+@media(max-width:860px){.bench,.t-two,.wave-top{grid-template-columns:minmax(0,1fr)}.table{order:-1;height:auto;padding:14px}#box{height:auto}}
+@media(max-width:560px){.t-obj{grid-template-columns:1fr}.wave-ctl{grid-template-columns:auto minmax(0,1fr)}.wave-ctl button{grid-column:1/-1}}

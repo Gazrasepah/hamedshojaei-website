@@ -238,6 +238,7 @@ sup.count { font-size: .28em; vertical-align: super; letter-spacing: .04em; colo
 .wgrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(56px, 7vw, 110px) var(--gap); padding-bottom: clamp(96px, 12vw, 180px); }
 .wcard.is-wide { grid-column: span 7; }
 .wcard.is-narrow { grid-column: span 5; }
+.wcard.is-full { grid-column: 1 / -1; } /* the last card when the count is odd */
 .wcard a { display: grid; gap: 18px; }
 .wcard .media { height: clamp(360px, 44vw, 680px); }
 .wcap { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 16px; }

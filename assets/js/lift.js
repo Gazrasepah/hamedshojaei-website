@@ -52,7 +52,7 @@ function showFloor(i, dir) {
   ui.ticks.forEach((t, k) => t.setAttribute('aria-current', k === i ? 'true' : 'false'));
   ui.fallback.style.backgroundImage = `url(assets/video/loop-${f.slug}.jpg)`;
   history.replaceState(null, '', `#${f.n}f`);
-  if (first) { ui.cur.textContent = f.n; return; }
+  if (first) { ui.cur.textContent = f.n; ui.pname.textContent = f.name; ui.pkind.textContent = f.kind; return; }
 
   // the counter rolls: going down the building, numbers leave upwards
   const out = ui.cur.cloneNode(true);

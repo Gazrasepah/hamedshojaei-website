@@ -56,6 +56,23 @@ export const projects = [
     ],
   },
   {
+    slug: 'maks',
+    name: 'MAKS',
+    kind: 'Power tool identity & packaging',
+    featured: true,
+    page: 'tools', // built by maksBody() in src/maks.mjs instead of the gallery
+    heroVideo: 'loop-maks', heroRatio: '16/10',
+    line: 'Packing 130 products with one grid.',
+    sector: 'Power tools',
+    scope: ['Visual identity', 'Packaging system', 'Grid tool', 'Soft wave tool'],
+    cover: 'blower-carried',
+    hero: 'blower-carried',
+    intro:
+      'MAKS sells power tools in Iran. More than five factories make its boxes, each with its own dieline and its own mistakes. I turned the packaging rules into a tool that checks them.',
+    story: [],
+    gallery: [],
+  },
+  {
     slug: 'ramzinex',
     name: 'Ramzinex',
     kind: 'Crypto exchange identity',

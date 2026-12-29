@@ -6,7 +6,7 @@ Pages: `index.html` (home: the lift, see below), `work.html` (all projects), `ab
 
 ## Home: the lift
 
-The home page is a 3D stack of rooms, one per project, each with its film playing on a screen (Three.js, vendored at `assets/js/vendor/three.module.min.js`). Scrolling, swiping, the arrow keys or the ticks bottom right move a camera between floors; it leans and pulls back on the way, then settles. The counter reads 6/6 for the first project and counts down. "Explore" flies the camera into the screen and lands it exactly on the film frame centred at the top of each project page (`.stage-frame` in `site.css`; `landingRect()` in `lift.js` must use the same size rule), then opens the page with the film at the same moment. Behaviour is in `assets/js/lift.js`, layout in `assets/css/lift.css`. Without WebGL the page still works, showing the current project's still.
+The home page is a 3D stack of rooms, one per project, each with its film playing on a screen (Three.js, vendored at `assets/js/vendor/three.module.min.js`). Scrolling, swiping, the arrow keys or the ticks bottom right move a camera between floors; it leans and pulls back on the way, then settles. The counter reads 7/7 for the first project and counts down. "Explore" flies the camera into the screen and lands it exactly on the film frame centred at the top of each project page (`.stage-frame` in `site.css`; `landingRect()` in `lift.js` must use the same size rule), then opens the page with the film at the same moment. Behaviour is in `assets/js/lift.js`, layout in `assets/css/lift.css`. Without WebGL the page still works, showing the current project's still.
 
 ## Edit
 
@@ -15,6 +15,10 @@ All copy, image choices and which projects are featured (`featured: true`) are i
 ```
 node src/build.mjs
 ```
+
+## The MAKS page
+
+`projects/maks.html` has two working tools in place of a gallery (`page: 'tools'` in `src/projects.mjs`). Its copy is in `src/maks.mjs`, the tools in `assets/js/maks.js`, the layout in `assets/css/maks.css`. Box artwork uses Archivo (`assets/fonts/OFL-Archivo.txt`).
 
 ## Films
 

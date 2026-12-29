@@ -940,5 +940,37 @@
    1860,
    "Result/text_overlay.png"
   ]
+ },
+ "maks": {
+  "blower-carried": [
+   1600,
+   1064,
+   "blower-carried.png"
+  ],
+  "fridge-magnet": [
+   1078,
+   1078,
+   "fridge-magnet.png"
+  ],
+  "blower-corner": [
+   1575,
+   1050,
+   "blower-corner.png"
+  ],
+  "polisher-trolley": [
+   1575,
+   1050,
+   "polisher-trolley.png"
+  ],
+  "phone-stickers": [
+   1248,
+   1400,
+   "phone-stickers.png"
+  ],
+  "drill": [
+   409,
+   447,
+   "drill.png"
+  ]
  }
 }
