@@ -5,19 +5,17 @@ export function maksBody({ p, a, b, img, esc, n }) {
   return `<section class="wrap t-open" aria-labelledby="p-h">
   <p class="label"><a class="crumb" href="${b}work.html">Work</a> / ${n} &mdash; ${esc(p.kind)}</p>
   <h1 id="p-h" class="t-h">MAKS. Change the box, <em>the grid holds.</em></h1>
-  <p class="lead">130 products, more than five factories, one set of rules. Pick a product or resize the box.</p>
+  <p class="lead">130 products, more than five factories, one set of rules. Pull an edge to resize the box. Slide the line to see the grid under the print.</p>
 </section>
 <section class="wrap" aria-label="Packaging grid tool">
   <div class="bench">
+    <svg id="box" role="group" aria-label="A MAKS box, front and side"></svg>
     <form class="ctl" id="ctl">
-      <fieldset><legend>Product</legend><div class="seg" id="prod"></div></fieldset>
-      <fieldset><legend>Show</legend><div class="seg" id="mode"><button type="button" data-m="print" aria-pressed="true">Print</button><button type="button" data-m="grid" aria-pressed="false">Grid</button><button type="button" data-m="both" aria-pressed="false">Both</button></div></fieldset>
-      <label for="bw">Width <output id="ow"></output></label><input type="range" id="bw" min="180" max="340" step="5">
-      <label for="bh">Height <output id="oh"></output></label><input type="range" id="bh" min="180" max="300" step="5">
-      <label for="nm">Name on the box</label><input type="text" id="nm" maxlength="24" autocomplete="off">
-      <p class="rule" id="rule" aria-live="polite"></p>
+      <div class="fam"><div class="seg" id="prod" role="group" aria-label="Product"></div></div>
+      <div class="nm"><label for="nm">Name on the box</label><input type="text" id="nm" maxlength="24" autocomplete="off"></div>
+      <div role="group" aria-label="Front size in millimetres"><span class="cap">Front, mm</span><div class="dims"><input type="number" id="bw" min="180" max="340" aria-label="Width in millimetres"><i aria-hidden="true">&times;</i><input type="number" id="bh" min="180" max="300" aria-label="Height in millimetres"></div></div>
+      <p class="rule"><span class="cap">Margin, 5% of the short side</span><b id="rule"></b></p>
     </form>
-    <div class="table"><svg id="box" viewBox="0 0 265 210" role="img" aria-label="Front and side of a MAKS box"></svg></div>
   </div>
   <p class="bench-note">A simplified version of the tool I built for the project.</p>
   <noscript><p class="bench-note">The tool needs JavaScript. The photographs below show the finished boxes.</p></noscript>
@@ -36,10 +34,12 @@ export function maksBody({ p, a, b, img, esc, n }) {
   <figure>${pic('polisher-trolley', 'Eight MAKS polisher boxes on a red trolley', '(max-width: 860px) 100vw, 58vw')}</figure>
 </section>
 <section class="wave" aria-label="Soft wave tool">
-  <div class="wrap wave-in">
-    <div class="wave-top"><h2 class="h2">Pull the line. <em>It stays soft.</em></h2><p>Drag the line. The bend radius never drops below 0.55 of the stroke, so a wave stops before it turns sharp.</p></div>
-    <svg id="wv" viewBox="0 0 1200 460" aria-label="Editable wave"></svg>
-    <div class="wave-ctl"><label for="ws">Stroke</label><input type="range" id="ws" min="24" max="80" value="54"><button type="button" class="dark" id="wn">New wave</button></div>
+  <div class="wrap wave-top"><h2 class="h2">Pull the line. <em>It stays soft.</em></h2><p>The bend radius never drops below 0.55 of the stroke, so a wave stops before it turns sharp.</p></div>
+  <svg id="wv" viewBox="0 0 1200 460" role="group" aria-label="Editable wave"></svg>
+  <div class="wrap wave-ctl">
+    <div class="ideas" role="group" aria-label="Suggested waves"><div id="ideas"></div><button type="button" class="more" id="wn">Four more</button></div>
+    <div><label for="ws">Stroke</label><div class="wedge"><input type="range" id="ws" min="28" max="96" value="64"></div></div>
+    <p class="read"><span class="cap">Tightest bend</span><b><span id="wr"></span> &times; stroke</b><span id="wlim" hidden>At the limit</span></p>
   </div>
 </section>
 <section class="wrap t-obj" aria-label="Concept objects">
