@@ -5,16 +5,28 @@ export function maksBody({ p, a, b, img, esc, n }) {
   return `<section class="wrap t-open" aria-labelledby="p-h">
   <p class="label"><a class="crumb" href="${b}work.html">Work</a> / ${n} &mdash; ${esc(p.kind)}</p>
   <h1 id="p-h" class="t-h">MAKS. Change the box, <em>the grid holds.</em></h1>
-  <p class="lead">130 products, more than five factories, one set of rules. Pull an edge to resize the box. Slide the line to see the grid under the print.</p>
+  <p class="lead">130 products, more than five factories, one set of rules. Pull an edge of the box, then lift its print off to see the grid move with it.</p>
 </section>
 <section class="wrap" aria-label="Packaging grid tool">
   <div class="bench">
-    <svg id="box" role="group" aria-label="A MAKS box, front and side"></svg>
+    <div class="stage" id="stage" role="group" aria-label="A MAKS box you can turn and resize">
+      <div class="space">
+        <div class="body" id="cube"><svg id="grip"><g id="g-dim"></g>
+          <g id="b-w" class="grip" tabindex="0" role="slider" aria-label="Box width" aria-valuemin="180" aria-valuemax="340"><rect class="hit"/><rect class="bar" width="8" height="48" rx="4"/></g>
+          <g id="b-h" class="grip" tabindex="0" role="slider" aria-label="Box height" aria-valuemin="180" aria-valuemax="300"><rect class="hit"/><rect class="bar" width="48" height="8" rx="4"/></g></svg></div>
+        <div class="body" id="sheet" aria-hidden="true"><svg></svg><svg></svg></div>
+      </div>
+      <button type="button" class="act" id="lift">Lift the print off</button>
+      <label class="turn">Turn<input type="range" id="turn" min="10" max="65" value="32"></label>
+    </div>
     <form class="ctl" id="ctl">
-      <div class="fam"><div class="seg" id="prod" role="group" aria-label="Product"></div></div>
+      <div class="seg" id="prod" role="group" aria-label="Product"></div>
       <div class="nm"><label for="nm">Name on the box</label><input type="text" id="nm" maxlength="24" autocomplete="off"></div>
-      <div role="group" aria-label="Front size in millimetres"><span class="cap">Front, mm</span><div class="dims"><input type="number" id="bw" min="180" max="340" aria-label="Width in millimetres"><i aria-hidden="true">&times;</i><input type="number" id="bh" min="180" max="300" aria-label="Height in millimetres"></div></div>
-      <p class="rule"><span class="cap">Margin, 5% of the short side</span><b id="rule"></b></p>
+      <div class="nums">
+        <div class="num"><label for="bw">Width</label><span><button type="button" data-step="w:-5" aria-label="Width, 5 mm less">&minus;</button><input type="number" id="bw" min="180" max="340" inputmode="numeric"><i>mm</i><button type="button" data-step="w:5" aria-label="Width, 5 mm more">+</button></span></div>
+        <div class="num"><label for="bh">Height</label><span><button type="button" data-step="h:-5" aria-label="Height, 5 mm less">&minus;</button><input type="number" id="bh" min="180" max="300" inputmode="numeric"><i>mm</i><button type="button" data-step="h:5" aria-label="Height, 5 mm more">+</button></span></div>
+      </div>
+      <div class="facts" aria-label="What the grid works out"><p>From that size the grid sets</p><dl><div><dt>Margin</dt><dd id="r-m"></dd></div><div><dt>Photo area</dt><dd id="r-p"></dd></div><div><dt>Spec tile</dt><dd id="r-t"></dd></div></dl></div>
     </form>
   </div>
   <p class="bench-note">A simplified version of the tool I built for the project.</p>
@@ -34,13 +46,15 @@ export function maksBody({ p, a, b, img, esc, n }) {
   <figure>${pic('polisher-trolley', 'Eight MAKS polisher boxes on a red trolley', '(max-width: 860px) 100vw, 58vw')}</figure>
 </section>
 <section class="wave" aria-label="Soft wave tool">
-  <div class="wrap wave-top"><h2 class="h2">Pull the line. <em>It stays soft.</em></h2><p>The bend radius never drops below 0.55 of the stroke, so a wave stops before it turns sharp.</p></div>
-  <svg id="wv" viewBox="0 0 1200 460" role="group" aria-label="Editable wave"></svg>
-  <div class="wrap wave-ctl">
-    <div class="ideas" role="group" aria-label="Suggested waves"><div id="ideas"></div><button type="button" class="more" id="wn">Four more</button></div>
-    <div><label for="ws">Stroke</label><div class="wedge"><input type="range" id="ws" min="28" max="96" value="64"></div></div>
-    <p class="read"><span class="cap">Tightest bend</span><b><span id="wr"></span> &times; stroke</b><span id="wlim" hidden>At the limit</span></p>
+  <div class="canvas">
+    <div class="wave-top"><h2 class="h2">Pull the line. <em>It stays soft.</em></h2><p>The bend radius never drops below 0.55 of the stroke, so a wave stops before it turns sharp.</p></div>
+    <svg id="wv" viewBox="0 0 1000 440" role="group" aria-label="Editable wave"></svg>
+    <div class="wave-ctl">
+      <div class="ideas" role="group" aria-label="Suggested waves"><div id="ideas"></div><button type="button" class="act" id="wn">Four more</button></div>
+      <div class="stroke"><label for="ws">Stroke</label><div class="wedge"><input type="range" id="ws" min="28" max="96" value="64"></div></div>
+    </div>
   </div>
+  <figure class="wear"><div class="space"><div class="body" id="worn"></div></div><figcaption>Your line, printed on the DL1 box.</figcaption></figure>
 </section>
 <section class="wrap t-obj" aria-label="Concept objects">
   <figure>${pic('phone-stickers', 'MAKS stickers on a phone in a blue work shirt pocket', '(max-width: 560px) 100vw, 50vw')}<figcaption>Concept: stickers on a phone.</figcaption></figure>

@@ -39,6 +39,13 @@ function lines(name, max) {
 
 /* The artwork for one box: the print, and the grid underneath it. `id` keeps the SVG ids unique. */
 const D = 65;
+let pulled = null; // set while the box beside the wave tool is drawn
+function soft(W, H, id) {
+  const ink = `fill="none" stroke="url(#${id}-fade)"`;
+  if (!pulled) return `<path d="${wavePath([[-W * .12, H * .66], [W * .02, H * .66], [W * .46, H * .96], [W * .93, H * .43], [W * 1.2, H * .6]])}" ${ink} stroke-width="${Math.min(W, H) * .2}"/>`;
+  const k = W * 1.16 / pulled.w; // one scale for both axes, so the bends stay true
+  return `<path transform="translate(${-W * .08} ${H * .95 - pulled.h * k}) scale(${k})" d="${pulled.d}" ${ink.replace('-fade', '-wide')} stroke-width="${pulled.sw}"/><linearGradient id="${id}-wide" gradientUnits="userSpaceOnUse" x1="0" x2="${pulled.w}"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>`;
+}
 function art(key, st, id) {
   const p = products[key], { w: W, h: H } = st;
   const m = Math.min(W, H) * .05, g = m / 2, col = (W - 2 * m - 2 * g) / 3, t = Math.min((col - 2 * g) / 3, 1.9 * m);
@@ -49,7 +56,7 @@ function art(key, st, id) {
   const badge = (x, y, bw) => `<rect x="${x}" y="${y}" width="${bw}" height="${bw * .68}" rx="${bw * .06}" fill="#1d1c1b"/><text x="${x + bw * .1}" y="${y + bw * .38}" font-size="${bw * (key.length > 3 ? .27 : .36)}" font-weight="800" fill="#fff">${key}</text><text x="${x + bw * .1}" y="${y + bw * .57}" font-size="${bw * .13}" fill="#F37021">${p.sub}</text>`;
   const defs = `<defs><clipPath id="${id}-front"><rect width="${W}" height="${H}"/></clipPath><linearGradient id="${id}-fade" gradientUnits="userSpaceOnUse" x1="0" x2="${W}"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs>`;
   const print = defs + `
-    <g clip-path="url(#${id}-front)"><path d="${wavePath([[-W * .12, H * .66], [W * .02, H * .66], [W * .46, H * .96], [W * .93, H * .43], [W * 1.2, H * .6]])}" fill="none" stroke="url(#${id}-fade)" stroke-width="${Math.min(W, H) * .2}"/></g>
+    <g clip-path="url(#${id}-front)">${soft(W, H, id)}</g>
     ${badge(m, m, col * .46)}
     ${nameL.map((l, i) => `<text x="${m}" y="${m + col * .32 + fs * (1 + i * 1.1)}" font-size="${fs}" font-weight="800" fill="#fff">${esc(l)}</text>`).join('')}
     ${p.big ? `<text x="${m}" y="${m + col * .32 + fs * (1.55 + nameL.length * 1.1)}" font-size="${fs * 1.5}" font-weight="800" fill="#fff">${p.big}</text>` : ''}
@@ -67,99 +74,139 @@ function art(key, st, id) {
   const grid = cell(m, m, col, Math.max(5 * m, col * .32 + fs * (nameL.length * 1.1 + (p.big ? 1.9 : .4))), 'Identity') + cell(cx, m, cw, 1.6 * m, 'Logo') + cell(hero.x, hero.y, hero.w, hero.h, 'Product') + cell(cx, bot - foot, cw, foot, 'Footer')
     + tiles.map(([x, y]) => cell(x, y, t, t)).join('') + cell(s, m, sw, 11, 'Logo') + cell(s, m + 14, sw, 36, 'Identity') + cell(s, m + 53, sw, 32, 'Specs') + cell(s, bot - 9, sw, 9, 'Tagline')
     + `<path d="M0 ${bot}H${W + D}" stroke="#d3122a" stroke-width=".6"/>`;
-  return { print, grid, m };
+  return { print, grid, m, hero, tile: t };
 }
 
-/* ---------- the bench: a box you resize by its edges, print and grid split by a line you slide ---------- */
-const box = $('#box'), MIN = 180, MAXW = 340, MAXH = 300;
-const st = { key: 'DL1', w: 200, h: 210, name: 'Cordless Drill', cut: .64 };
-let view = {};
-$('#prod').innerHTML = Object.entries(products).map(([k, p]) => `<button type="button" data-p="${k}"><svg viewBox="0 0 ${p.w} ${p.h}" style="--w:${p.w};--h:${p.h}" aria-hidden="true"><rect width="${p.w}" height="${p.h}" fill="#F37021"/>${art(k, p, 'mini' + k.replace('-', '')).print.split('<!--side-->')[0]}</svg><span>${k}</span></button>`).join('');
-box.innerHTML = `<g id="b-dim"></g><g id="b-art"></g><rect id="b-face" class="hit-x"/>
-  <g id="b-cut" class="grip hit-x" tabindex="0" role="slider" aria-label="Print and grid split" aria-valuemin="0" aria-valuemax="100"><rect class="hit"/><path class="cutline"/><rect class="knob" width="34" height="18" rx="9"/><text class="tag" id="t-p" text-anchor="end">Print</text><text class="tag" id="t-g">Grid</text></g>
-  <g id="b-w" class="grip hit-x" tabindex="0" role="slider" aria-label="Box width" aria-valuemin="${MIN}" aria-valuemax="${MAXW}"><rect class="hit"/><rect class="bar" width="6" height="44" rx="3"/></g>
-  <g id="b-h" class="grip hit-y" tabindex="0" role="slider" aria-label="Box height" aria-valuemin="${MIN}" aria-valuemax="${MAXH}"><rect class="hit"/><rect class="bar" width="44" height="6" rx="3"/></g>`;
+/* A box in 3D: each face is its own SVG in millimetres, sized in pixels by `k`. */
+const px = (n) => n.toFixed(2) + 'px';
+const face = (el, w, h, t) => { el.style.cssText = `width:${px(w)};height:${px(h)};margin:${px(-h / 2)} 0 0 ${px(-w / 2)};transform:${t}`; };
+const split = (s) => s.split('<!--side-->');
+function placeCube(el, { w: W, h: H }, k) {
+  const q = (c) => el.querySelector(c), z = D * k / 2;
+  face(q('.front'), W * k, H * k, `translateZ(${px(z)})`);
+  face(q('.side'), D * k, H * k, `rotateY(90deg) translateZ(${px(W * k / 2)})`);
+  face(q('.top'), W * k, D * k, `rotateX(90deg) translateZ(${px(H * k / 2)})`);
+  face(q('.floor'), W * k, D * k, `rotateX(90deg) translateZ(${px(-H * k / 2)})`);
+}
+const CUBE = '<i class="floor"></i><i class="top"></i><svg class="side" aria-hidden="true"></svg><svg class="front" aria-hidden="true"></svg>';
+function paintFaces(front, side, { w: W, h: H }, f, s) {
+  front.setAttribute('viewBox', `0 0 ${W} ${H}`); side.setAttribute('viewBox', `${W} 0 ${D} ${H}`);
+  front.innerHTML = `<rect width="${W}" height="${H}" fill="#F37021"/>${f}`;
+  side.innerHTML = `<rect x="${W}" width="${D}" height="${H}" fill="#F37021"/>${s}`;
+}
 
-/* Wide screens keep one scale, so a bigger box looks bigger. Phones refit when the hand lets go. */
+/* ---------- the bench: a box on a floor. Its print lifts off, unfolds flat and leaves the grid ---------- */
+const stage = $('#stage'), cube = $('#cube'), sheet = $('#sheet'), grip = $('#grip'), MIN = 180, MAXW = 340, MAXH = 300;
+const st = { key: 'DL1', w: 200, h: 210, name: 'Cordless Drill' };
+let turn = -32, open = 0, scale = 0, hold = null, clock = 0;
+cube.insertAdjacentHTML('afterbegin', CUBE);
+$('#prod').innerHTML = Object.entries(products).map(([k, p]) => `<button type="button" data-p="${k}"><svg viewBox="0 0 ${p.w} ${p.h}" style="--w:${p.w};--h:${p.h}" aria-hidden="true"><rect width="${p.w}" height="${p.h}" fill="#F37021"/>${split(art(k, p, 'mini' + k.replace('-', '')).print)[0]}</svg><span>${k}</span></button>`).join('');
+
+const rad = Math.PI / 180, mix = (a, b, t) => a + (b - a) * t;
+const across = () => st.w * Math.cos(turn * rad) + D * Math.sin(-turn * rad); // width of the turned box on screen, mm
 function fit() {
-  const cw = box.clientWidth, ch = box.clientHeight, phone = cw < 600;
-  const padX = phone ? 38 : 64, top = 46, foot = 52;
-  const k = Math.min((cw - 2 * padX) / (phone ? st.w + D + 24 : MAXW + D), (ch - top - foot) / (phone ? Math.max(st.h + 24, 230) : MAXH));
-  view = { cw, ch, k, padX, base: phone ? (ch + top - foot + st.h * k) / 2 : ch - foot };
-  box.setAttribute('viewBox', `0 0 ${cw} ${ch}`);
+  const sw = stage.clientWidth, sh = stage.clientHeight, phone = sw < 620, room = sh - (phone ? 150 : 176);
+  const shut = Math.min((sw - (phone ? 110 : 200)) / across(), room / st.h, 2.3);
+  const wide = phone ? Math.min((sw - 72) / (st.w + D), (sw - 110) / across(), (room - 34) / (2 * st.h)) : Math.min((sw - 250) / (st.w + D + across()), room / st.h);
+  return { sw, sh, phone, floor: sh - (phone ? 112 : 126), k: mix(shut, wide, open) };
+}
+function place() {
+  const v = fit(), k = hold && hold.k || scale || v.k, W = st.w * k, H = st.h * k, o = open, flat = W + D * k, seen = across() * k;
+  const all = flat + seen + 96, cy = v.floor - H / 2;
+  const bx = v.phone ? v.sw / 2 : mix(v.sw / 2, v.sw / 2 + all / 2 - seen / 2, o);
+  cube.style.transform = `translate3d(${px(bx)},${px(cy)},0) rotateX(-7deg) rotateY(${turn}deg)`;
+  placeCube(cube, st, k);
+  /* the sheet starts wrapped around the box and ends flat beside it (above it on a phone) */
+  const tx = v.phone ? v.sw / 2 - D * k / 2 : v.sw / 2 - all / 2 + W / 2, ty = v.phone ? cy - H - 34 : cy;
+  sheet.style.transform = `translate3d(${px(mix(bx, tx, o))},${px(mix(cy, ty, o))},${px(Math.sin(Math.PI * o) * 90)}) rotateX(${-7 * (1 - o)}deg) rotateY(${turn * (1 - o)}deg)`;
+  const z = mix(D * k / 2 + 1, 0, o);
+  face(sheet.children[0], W, H, `translateZ(${px(z)})`);
+  sheet.children[1].style.cssText = `width:${px(D * k)};height:${px(H)};margin:${px(-H / 2)} 0 0 ${px(W / 2 + mix(1, 0, o))};transform:translateZ(${px(z)}) rotateY(${90 * (1 - o)}deg)`;
+  sheet.style.setProperty('--o', o);
+  /* measurements and edge handles sit in the plane of the front */
+  face(grip, W + 120, H + 120, `translateZ(${px(D * k / 2 + 2)})`); // 60 px of room on each side for the lines and handles
+  grip.setAttribute('viewBox', `-60 -60 ${W + 120} ${H + 120}`);
+  $('#g-dim').innerHTML = `<path d="M0 ${H + 14}H${W}M0 ${H + 9}v10M${W} ${H + 9}v10M-18 0V${H}M-23 0h10M-23 ${H}h10"/><text x="${W / 2}" y="${H + 34}" text-anchor="middle">${st.w} mm</text><text transform="translate(-27 ${H / 2}) rotate(-90)" text-anchor="middle">${st.h} mm</text>`;
+  set($('#b-w .hit'), { x: -30, y: 0, width: 44, height: H }); set($('#b-w .bar'), { x: -4, y: H / 2 - 24 });
+  set($('#b-h .hit'), { x: 0, y: -26, width: W, height: 44 }); set($('#b-h .bar'), { x: W / 2 - 24, y: -4 });
 }
 const set = (el, o) => { for (const n in o) el.setAttribute(n, o[n]); };
 function drawBox() {
-  const { cw, k, base } = view, W = st.w, H = st.h, T = W + D, a = art(st.key, st, 'main');
-  const x0 = (cw - T * k) / 2, y0 = base - H * k, x1 = x0 + T * k, xf = x0 + W * k, xc = x0 + st.cut * T * k;
-  $('#b-art').setAttribute('transform', `translate(${x0} ${y0}) scale(${k})`);
-  $('#b-art').innerHTML = `<defs><clipPath id="c-print"><rect width="${st.cut * T}" height="${H}"/></clipPath><clipPath id="c-grid"><rect x="${st.cut * T}" width="${(1 - st.cut) * T}" height="${H}"/></clipPath></defs>
-    <rect width="${T}" height="${H}" fill="#F37021"/><g clip-path="url(#c-print)">${a.print}</g><g clip-path="url(#c-grid)">${a.grid}</g><path d="M${W} 0V${H}" stroke="#1d1c1b" stroke-opacity=".5" stroke-width=".5" stroke-dasharray="2 1.5"/>`;
-  const dy = y0 - 16, dx = x0 - 16, tick = (x, y, v) => v ? `M${x} ${y - 5}V${y + 5}` : `M${x - 5} ${y}H${x + 5}`;
-  $('#b-dim').innerHTML = `<path d="M${x0} ${dy}H${x1}${tick(x0, dy, 1)}${tick(xf, dy, 1)}${tick(x1, dy, 1)}M${dx} ${y0}V${base}${tick(dx, y0)}${tick(dx, base)}"/>
-    <text x="${(x0 + xf) / 2}" y="${dy - 8}" text-anchor="middle">${W} mm</text><text x="${(xf + x1) / 2}" y="${dy - 8}" text-anchor="middle">${D}</text><text transform="translate(${dx - 8} ${(y0 + base) / 2}) rotate(-90)" text-anchor="middle">${H} mm</text>`;
-  set($('#b-face'), { x: x0, y: y0, width: T * k, height: H * k });
-  set($('#b-cut .hit'), { x: xc - 22, y: y0, width: 44, height: H * k + 44 }); set($('.cutline'), { d: `M${xc} ${y0}V${base + 14}` });
-  set($('.knob'), { x: xc - 17, y: base + 14 }); set($('#t-p'), { x: xc - 26, y: base + 28 }); set($('#t-g'), { x: xc + 26, y: base + 28 });
-  set($('#b-w .hit'), { x: x1 - 12, y: y0, width: 44, height: H * k }); set($('#b-w .bar'), { x: x1 + 8, y: (y0 + base) / 2 - 22 });
-  set($('#b-h .hit'), { x: x0, y: y0 - 14, width: T * k, height: 28 }); set($('#b-h .bar'), { x: (x0 + xf) / 2 - 22, y: y0 - 3 });
-  set($('#b-cut'), { 'aria-valuenow': Math.round(st.cut * 100), 'aria-valuetext': `${Math.round(st.cut * 100)}% print` });
-  set($('#b-w'), { 'aria-valuenow': W, 'aria-valuetext': W + ' mm' }); set($('#b-h'), { 'aria-valuenow': H, 'aria-valuetext': H + ' mm' });
-  for (const [el, v] of [[$('#bw'), W], [$('#bh'), H]]) if (document.activeElement !== el) el.value = v;
-  $('#rule').textContent = `${+a.m.toFixed(1)} mm`;
+  const a = art(st.key, st, 'main'), [pf, ps] = split(a.print), fold = ps.replaceAll('main-', 'fold-');
+  paintFaces(sheet.children[0], sheet.children[1], st, pf, fold);
+  paintFaces(cube.querySelector('.front'), cube.querySelector('.side'), st, a.grid, a.grid);
+  set($('#b-w'), { 'aria-valuenow': st.w, 'aria-valuetext': st.w + ' mm' }); set($('#b-h'), { 'aria-valuenow': st.h, 'aria-valuetext': st.h + ' mm' });
+  for (const [el, v] of [[$('#bw'), st.w], [$('#bh'), st.h]]) if (document.activeElement !== el) el.value = v;
+  $('#r-m').textContent = `${+a.m.toFixed(1)} mm`;
+  $('#r-p').textContent = `${Math.round(a.hero.w)} × ${Math.round(a.hero.h)} mm`;
+  $('#r-t').textContent = `${Math.round(a.tile)} mm`;
   document.querySelectorAll('#prod button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === st.key));
+  place();
 }
-const size = (w, h) => { st.w = clamp(Math.round(w / 5) * 5, MIN, MAXW); st.h = clamp(Math.round(h / 5) * 5, MIN, MAXH); };
-let play = 0;
-function pickProduct(key) {
-  const p = products[key], from = { w: st.w, h: st.h }, t0 = performance.now();
-  st.key = key; st.name = p.name; $('#nm').value = p.name;
-  cancelAnimationFrame(play);
-  const step = (now) => {
-    const t = calm.matches ? 1 : clamp((now - t0) / 380, 0, 1), e = 1 - (1 - t) ** 3;
-    st.w = Math.round(from.w + (p.w - from.w) * e); st.h = Math.round(from.h + (p.h - from.h) * e);
-    fit(); drawBox(); if (t < 1) play = requestAnimationFrame(step);
+/* One clock for the bench: starts from what is on screen, so it can be reversed halfway. */
+function run3(ms, step, done) {
+  cancelAnimationFrame(clock);
+  const t0 = performance.now();
+  const tick = (now) => {
+    const t = calm.matches ? 1 : clamp((now - t0) / ms, 0, 1);
+    step(t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+    if (t < 1) clock = requestAnimationFrame(tick); else if (done) done();
   };
-  step(t0);
+  tick(t0);
 }
-$('#prod').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pickProduct(b.dataset.p); });
+const settleScale = () => { const from = scale; run3(320, (e) => { scale = mix(from, fit().k, e); place(); }, () => { scale = 0; place(); }); };
+const size = (w, h) => { st.w = clamp(Math.round(w / 5) * 5, MIN, MAXW); st.h = clamp(Math.round(h / 5) * 5, MIN, MAXH); };
+let lifted = false;
+$('#lift').addEventListener('click', () => {
+  lifted = !lifted; scale = 0;
+  $('#lift').textContent = lifted ? 'Wrap it back on' : 'Lift the print off';
+  const from = open; run3(900, (e) => { open = mix(from, +lifted, e); place(); });
+});
+$('#turn').addEventListener('input', (e) => { turn = -e.target.value; place(); });
+$('#prod').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = products[b.dataset.p], w = st.w, h = st.h, o = open; scale = 0;
+  st.key = b.dataset.p; st.name = p.name; $('#nm').value = p.name;
+  run3(420, (e) => { st.w = Math.round(mix(w, p.w, e)); st.h = Math.round(mix(h, p.h, e)); open = mix(o, +lifted, e); drawBox(); });
+});
 $('#nm').addEventListener('input', (e) => { st.name = e.target.value; drawBox(); });
+const stop = () => { cancelAnimationFrame(clock); open = +lifted; scale = 0; };
 for (const [id, k, max] of [['#bw', 'w', MAXW], ['#bh', 'h', MAXH]]) {
-  $(id).addEventListener('input', (e) => { const v = +e.target.value; if (v >= MIN && v <= max) { cancelAnimationFrame(play); st[k] = Math.round(v); fit(); drawBox(); } });
-  $(id).addEventListener('change', (e) => { st[k] = clamp(Math.round(+e.target.value) || st[k], MIN, max); e.target.value = st[k]; fit(); drawBox(); });
+  $(id).addEventListener('input', (e) => { const v = +e.target.value; if (v >= MIN && v <= max) { stop(); st[k] = Math.round(v); drawBox(); } });
+  $(id).addEventListener('change', (e) => { stop(); st[k] = clamp(Math.round(+e.target.value) || st[k], MIN, max); e.target.value = st[k]; drawBox(); });
 }
+$('#ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (!b) return; stop(); const [k, d] = b.dataset.step.split(':'); size(st.w + (k === 'w') * d, st.h + (k === 'h') * d); drawBox(); });
 $('#ctl').addEventListener('submit', (e) => e.preventDefault());
-
-let hold = null;
-box.addEventListener('pointerdown', (e) => {
-  const g = e.target.closest('#b-w, #b-h, #b-cut, #b-face'); if (!g || e.button) return;
-  e.preventDefault(); cancelAnimationFrame(play);
-  const r = box.getBoundingClientRect(), T = st.w + D, x = e.clientX - r.left;
-  hold = { id: g.id, x: e.clientX, y: e.clientY, w: st.w, h: st.h, cut: st.cut };
-  if (g.id === 'b-face') { hold.cut = st.cut = clamp((x - (view.cw - T * view.k) / 2) / (T * view.k), 0, 1); drawBox(); }
-  box.setPointerCapture(e.pointerId); box.dataset.hold = g.id;
+/* Browsers disagree on hit tests for turned faces, so the edges are found from where they are drawn. */
+const edgeAt = (x, y) => ['b-w', 'b-h'].find((id) => { const r = $(`#${id} .hit`).getBoundingClientRect(); return x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4; });
+stage.addEventListener('touchstart', (e) => { const t = e.touches[0]; if (!e.target.closest('button, label') && edgeAt(t.clientX, t.clientY) === 'b-h') e.preventDefault(); }, { passive: false });
+stage.addEventListener('pointerdown', (e) => {
+  if (e.button || e.target.closest('button, label')) return;
+  e.preventDefault(); stop();
+  const g = edgeAt(e.clientX, e.clientY);
+  hold = { id: g || 'turn', x: e.clientX, y: e.clientY, w: st.w, h: st.h, turn, k: g ? fit().k : 0 };
+  stage.setPointerCapture(e.pointerId); stage.dataset.hold = hold.id;
 });
-box.addEventListener('pointermove', (e) => {
-  if (!hold) return;
-  const dx = (e.clientX - hold.x) / view.k, dy = (e.clientY - hold.y) / view.k;
+stage.addEventListener('pointermove', (e) => {
+  if (!hold) { stage.dataset.over = edgeAt(e.clientX, e.clientY) || ''; return; }
+  const dx = e.clientX - hold.x, dy = e.clientY - hold.y;
   /* the box stays centred, so its edge follows the hand when the width grows by twice the move */
-  if (hold.id === 'b-w') size(hold.w + 2 * dx, st.h);
-  else if (hold.id === 'b-h') size(st.w, hold.h - dy);
-  else st.cut = clamp(hold.cut + dx / (st.w + D), 0, 1);
-  drawBox();
+  if (hold.id === 'b-w') { size(hold.w - 2 * dx / (hold.k * Math.cos(turn * rad)), st.h); drawBox(); }
+  else if (hold.id === 'b-h') { size(st.w, hold.h - dy / hold.k); drawBox(); }
+  else { turn = clamp(hold.turn + dx * .3, -65, -10); $('#turn').value = -turn; place(); }
 });
-for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, () => { if (!hold) return; hold = null; delete box.dataset.hold; fit(); drawBox(); });
-box.addEventListener('keydown', (e) => {
-  const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key], id = e.target.id; if (!d) return;
-  e.preventDefault();
-  if (id === 'b-w') size(st.w + 5 * d, st.h); else if (id === 'b-h') size(st.w, st.h + 5 * d); else st.cut = clamp(st.cut + .05 * d, 0, 1);
-  fit(); drawBox();
+for (const n of ['pointerup', 'pointercancel']) stage.addEventListener(n, () => { if (!hold) return; scale = hold.k; hold = null; delete stage.dataset.hold; if (scale) settleScale(); });
+stage.addEventListener('keydown', (e) => {
+  const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key], id = e.target.id; if (!d || (id !== 'b-w' && id !== 'b-h')) return;
+  e.preventDefault(); stop();
+  if (id === 'b-w') size(st.w + d, st.h); else size(st.w, st.h + d);
+  drawBox();
 });
 
 /* ---------- soft wave ---------- */
 /* For a flat-ended curve with handles at half the span, the bend radius at a point is
    1.5 * (dx / 2)^2 / |dy|. Keeping it above 0.55 * stroke caps how far dy can go. */
-const wv = $('#wv'), VH = 460;
+const wv = $('#wv'), VH = 440, worn = $('#worn'); worn.innerHTML = CUBE;
 let sw = 64, VW = 0, pts = [], ideas = [], picked = -1, morph = 0;
 const bend = (p, i, j) => 1.5 * ((p[i][0] - p[j][0]) / 2) ** 2 / Math.max(.01, Math.abs(p[i][1] - p[j][1]));
 const cap = (p, i, j) => 1.5 * ((p[i][0] - p[j][0]) / 2) ** 2 / (.55 * sw);
@@ -173,7 +220,7 @@ const copy = (p) => p.map((q) => [...q]);
 /* The line runs off both sides of the page. */
 const run = (p) => { return wavePath(p).replace('M', `M-80 ${p[0][1]}L`) + `H${VW + 80}`; };
 function idea() {
-  const n = VW > 900 ? 7 : 5, gap = VW / (n - 1), up = Math.random() < .5 ? 0 : 1;
+  const n = VW > 900 ? 6 : 5, gap = VW / (n - 1), up = Math.random() < .5 ? 0 : 1;
   return relax(Array.from({ length: n }, (_, i) => [i * gap + (i && i < n - 1 ? (Math.random() - .5) * gap * .3 : 0), i % 2 === up ? 80 + Math.random() * 110 : 270 + Math.random() * 110]));
 }
 function drawWave() {
@@ -181,15 +228,25 @@ function drawWave() {
   set($('.ln-draw'), { d, 'stroke-width': sw });
   set($('.ln-grab'), { d, 'stroke-width': Math.max(sw, 44 * VW / (wv.clientWidth || VW)) });
   wv.querySelectorAll('.pt').forEach((c, i) => set(c, { cx: clamp(pts[i][0], 20, VW - 20), cy: pts[i][1], 'aria-valuenow': Math.round(VH - pts[i][1]) }));
-  const tight = Math.min(...pts.slice(1).map((_, i) => bend(pts, i, i + 1))) / sw;
-  $('#wr').textContent = tight > 5 ? 'over 5' : tight.toFixed(2);
-  $('#wlim').hidden = tight > .57;
-  const c = $('.radius');
-  if (drag === null) { c.style.display = 'none'; return; }
+  wear();
+  const c = $('.radius'), note = $('.bend');
+  if (drag === null) { c.style.display = note.style.display = 'none'; return; }
   /* the circle that fits inside the bend being pulled */
   const js = [drag - 1, drag + 1].filter((j) => pts[j]), j = js.reduce((a, b) => bend(pts, drag, a) < bend(pts, drag, b) ? a : b), r = bend(pts, drag, j);
-  c.style.display = r < 300 ? '' : 'none';
-  set(c, { cx: pts[drag][0], cy: pts[drag][1] + Math.sign(pts[j][1] - pts[drag][1]) * r, r });
+  c.style.display = note.style.display = r < 300 ? '' : 'none';
+  const way = Math.sign(pts[j][1] - pts[drag][1]) || 1, u = VW / (wv.clientWidth || VW);
+  set(c, { cx: pts[drag][0], cy: pts[drag][1] + way * r, r });
+  set(note, { x: pts[drag][0], y: clamp(pts[drag][1] + way * (2 * r + 16 * u) + (way > 0 ? 8 * u : 0), 20 * u, VH - 6 * u), 'font-size': 16 * u });
+  note.textContent = r / sw < .57 ? 'This is the limit' : `Bend ${(r / sw).toFixed(2)} × stroke`;
+}
+/* The box beside the canvas wears the line as it is pulled. */
+const wornBox = { w: 200, h: 210, name: 'Cordless Drill' };
+function wear() {
+  pulled = { d: run(pts), w: VW, h: VH, sw };
+  const [f, s] = split(art('DL1', wornBox, 'worn').print), r = worn.parentElement, k = Math.min((r.clientWidth - 72) / 238, (r.clientHeight - 150) / 210, 2);
+  pulled = null; // the bench keeps its own wave
+  worn.style.transform = `translate3d(${px(r.clientWidth / 2)},${px((r.clientHeight - 40) / 2)},0) rotateX(-7deg) rotateY(-24deg)`;
+  paintFaces(worn.querySelector('.front'), worn.querySelector('.side'), wornBox, f, s); placeCube(worn, wornBox, k);
 }
 function drawIdeas() {
   $('#ideas').innerHTML = ideas.map((p, i) => `<button type="button" data-n="${i}" aria-label="Wave ${i + 1}" aria-pressed="${i === picked}"><svg viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><path d="${run(relax(copy(p)))}" fill="none" stroke="#F37021" stroke-width="${sw}"/></svg></button>`).join('');
@@ -238,17 +295,17 @@ $('#ws').addEventListener('input', (e) => { cancelAnimationFrame(morph); sw = +e
 $('#ideas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; picked = +b.dataset.n; glide(relax(copy(ideas[picked]))); $('#ideas').querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', i === picked)); });
 $('#wn').addEventListener('click', () => { ideas = ideas.map(idea); picked = 0; drawIdeas(); glide(relax(copy(ideas[0]))); });
 function layWave() {
-  const w = innerWidth < 700 ? 640 : 1200; if (w === VW) return drawWave();
+  const w = innerWidth < 700 ? 640 : 1000; if (w === VW) return drawWave();
   cancelAnimationFrame(morph); VW = w; drag = null; picked = -1;
   wv.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
-  pts = relax(w > 900 ? [[0, 250], [200, 330], [400, 120], [610, 350], [810, 160], [1000, 300], [1200, 190]] : [[0, 230], [150, 330], [320, 120], [490, 330], [640, 200]]);
+  pts = relax(w > 900 ? [[0, 230], [190, 330], [390, 110], [600, 330], [800, 130], [1000, 270]] : [[0, 230], [150, 330], [320, 120], [490, 330], [640, 200]]);
   /* No dots on the curve: the line itself is the handle. The points stay as focus stops for the keyboard. */
-  wv.innerHTML = `<path class="ln-draw" fill="none"/><circle class="radius" fill="none"/><path class="ln-grab" fill="none"/>` + pts.map((_, i) => `<circle class="pt" r="16" data-i="${i}" tabindex="0" role="slider" aria-label="Bend ${i + 1} height" aria-valuemin="0" aria-valuemax="${VH}"/>`).join('');
+  wv.innerHTML = `<path class="ln-draw" fill="none"/><circle class="radius" fill="none"/><text class="bend" text-anchor="middle"></text><path class="ln-grab" fill="none"/>` + pts.map((_, i) => `<circle class="pt" r="16" data-i="${i}" tabindex="0" role="slider" aria-label="Bend ${i + 1} height" aria-valuemin="0" aria-valuemax="${VH}"/>`).join('');
   ideas = Array.from({ length: 4 }, idea); drawIdeas(); drawWave();
 }
 
 $('#nm').value = st.name;
-new ResizeObserver(() => { fit(); drawBox(); }).observe(box);
-addEventListener('resize', layWave);
-fit(); drawBox(); layWave();
+new ResizeObserver(place).observe(stage);
+new ResizeObserver(layWave).observe(worn.parentElement);
+drawBox(); layWave();
 })();
