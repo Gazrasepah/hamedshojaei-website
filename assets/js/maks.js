@@ -39,13 +39,6 @@ function lines(name, max) {
 
 /* The artwork for one box: the print, and the grid underneath it. `id` keeps the SVG ids unique. */
 const D = 65;
-let pulled = null; // set while the box beside the wave tool is drawn
-function soft(W, H, id) {
-  const ink = `fill="none" stroke="url(#${id}-fade)"`;
-  if (!pulled) return `<path d="${wavePath([[-W * .12, H * .66], [W * .02, H * .66], [W * .46, H * .96], [W * .93, H * .43], [W * 1.2, H * .6]])}" ${ink} stroke-width="${Math.min(W, H) * .2}"/>`;
-  const k = W * 1.16 / pulled.w; // one scale for both axes, so the bends stay true
-  return `<path transform="translate(${-W * .08} ${H * .95 - pulled.h * k}) scale(${k})" d="${pulled.d}" ${ink.replace('-fade', '-wide')} stroke-width="${pulled.sw}"/><linearGradient id="${id}-wide" gradientUnits="userSpaceOnUse" x1="0" x2="${pulled.w}"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>`;
-}
 function art(key, st, id) {
   const p = products[key], { w: W, h: H } = st;
   const m = Math.min(W, H) * .05, g = m / 2, col = (W - 2 * m - 2 * g) / 3, t = Math.min((col - 2 * g) / 3, 1.9 * m);
@@ -56,7 +49,7 @@ function art(key, st, id) {
   const badge = (x, y, bw) => `<rect x="${x}" y="${y}" width="${bw}" height="${bw * .68}" rx="${bw * .06}" fill="#1d1c1b"/><text x="${x + bw * .1}" y="${y + bw * .38}" font-size="${bw * (key.length > 3 ? .27 : .36)}" font-weight="800" fill="#fff">${key}</text><text x="${x + bw * .1}" y="${y + bw * .57}" font-size="${bw * .13}" fill="#F37021">${p.sub}</text>`;
   const defs = `<defs><clipPath id="${id}-front"><rect width="${W}" height="${H}"/></clipPath><linearGradient id="${id}-fade" gradientUnits="userSpaceOnUse" x1="0" x2="${W}"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs>`;
   const print = defs + `
-    <g clip-path="url(#${id}-front)">${soft(W, H, id)}</g>
+    <g clip-path="url(#${id}-front)"><path d="${wavePath([[-W * .12, H * .66], [W * .02, H * .66], [W * .46, H * .96], [W * .93, H * .43], [W * 1.2, H * .6]])}" fill="none" stroke="url(#${id}-fade)" stroke-width="${Math.min(W, H) * .2}"/></g>
     ${badge(m, m, col * .46)}
     ${nameL.map((l, i) => `<text x="${m}" y="${m + col * .32 + fs * (1 + i * 1.1)}" font-size="${fs}" font-weight="800" fill="#fff">${esc(l)}</text>`).join('')}
     ${p.big ? `<text x="${m}" y="${m + col * .32 + fs * (1.55 + nameL.length * 1.1)}" font-size="${fs * 1.5}" font-weight="800" fill="#fff">${p.big}</text>` : ''}
@@ -203,109 +196,165 @@ stage.addEventListener('keydown', (e) => {
   drawBox();
 });
 
-/* ---------- soft wave ---------- */
-/* For a flat-ended curve with handles at half the span, the bend radius at a point is
-   1.5 * (dx / 2)^2 / |dy|. Keeping it above 0.55 * stroke caps how far dy can go. */
-const wv = $('#wv'), VH = 440, worn = $('#worn'); worn.innerHTML = CUBE;
-let sw = 64, VW = 0, pts = [], ideas = [], picked = -1, morph = 0;
-const bend = (p, i, j) => 1.5 * ((p[i][0] - p[j][0]) / 2) ** 2 / Math.max(.01, Math.abs(p[i][1] - p[j][1]));
-const cap = (p, i, j) => 1.5 * ((p[i][0] - p[j][0]) / 2) ** 2 / (.55 * sw);
-function settle(p, i, y) {
-  let lo = sw / 2 + 16, hi = VH - sw / 2 - 16;
-  for (const j of [i - 1, i + 1]) if (p[j]) { lo = Math.max(lo, p[j][1] - cap(p, i, j)); hi = Math.min(hi, p[j][1] + cap(p, i, j)); }
-  return lo > hi ? (lo + hi) / 2 : clamp(y, lo, hi);
+/* ---------- the softness limit ---------- */
+/* The line is circles joined by the straight lines that touch both. A bend is a circle, so its
+   softness is simply radius / stroke, and no circle may go under LIMIT. */
+const wv = $('#wv'), LIMIT = .55, WIDEST = 2;
+let sw = 84, lo = .6, hi = 1.5, VW = 0, VH = 0, bends = [], R = [], drag = null, off = [0, 0], morph = 0, warm = 0, glow = 0;
+const PI = Math.PI, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const spin = (i) => i % 2 ? 1 : -1; // bottom bend first, then top, bottom, top
+const on = (c, r, a) => [c.x + r * Math.cos(a), c.y + r * Math.sin(a)];
+
+/* the straight run between bend i and bend i + 1 */
+function leg(b, r, i) {
+  const p = b[i], q = b[i + 1], s = spin(i), t = Math.atan2(q.y - p.y, q.x - p.x) + s * Math.asin(Math.min(1, (r[i] + r[i + 1]) / dist(p, q)));
+  return { a: on(p, r[i], t - s * PI / 2), b: on(q, r[i + 1], t + s * PI / 2) };
 }
-const relax = (p) => { for (let k = 0; k < 8; k++) p.forEach((q, i) => { q[1] = settle(p, i, q[1]); }); return p; };
-const copy = (p) => p.map((q) => [...q]);
-/* The line runs off both sides of the page. */
-const run = (p) => { return wavePath(p).replace('M', `M-80 ${p[0][1]}L`) + `H${VW + 80}`; };
-function idea() {
-  const n = VW > 900 ? 6 : 5, gap = VW / (n - 1), up = Math.random() < .5 ? 0 : 1;
-  return relax(Array.from({ length: n }, (_, i) => [i * gap + (i && i < n - 1 ? (Math.random() - .5) * gap * .3 : 0), i % 2 === up ? 80 + Math.random() * 110 : 270 + Math.random() * 110]));
+function toLine([x, y], a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+  return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy);
+}
+/* Room for every circle, for the ribbon around it, and for the edges of the canvas.
+   Returns the bends that are in the way of each other, or null when they all fit. */
+function clash(b, r) {
+  const n = b.length, gap = sw + 10;
+  for (let i = 0; i < n; i++) {
+    const e = r[i] + sw / 2 + 6; if (b[i].x < 40 || b[i].x > VW - 40 || b[i].y < e || b[i].y > VH - e) return [i];
+    if (i + 1 < n && (dist(b[i], b[i + 1]) < r[i] + r[i + 1] + 6 || b[i + 1].x < b[i].x + 24)) return [i, i + 1];
+    if (i + 2 < n && dist(b[i], b[i + 2]) < r[i] + r[i + 2] + gap) return [i, i + 2];
+  }
+  for (let j = 0; j < n - 1; j++) { const l = leg(b, r, j); for (const k of [j - 1, j + 2]) if (b[k] && toLine([b[k].x, b[k].y], l.a, l.b) < r[k] + gap) return [j - 1, j, j + 1, j + 2].filter((x) => b[x]); }
+  return null;
+}
+/* The radii the two handles ask for. Bends without room tighten, down to the limit and no further. */
+function radii(b) {
+  const r = b.map((c) => sw * Math.max(LIMIT, lo + c.q * (hi - lo))), min = sw * LIMIT;
+  for (let k = 0; k < 240; k++) {
+    const hit = clash(b, r); if (!hit) return r;
+    if (hit.every((i) => r[i] <= min)) return null;
+    for (const i of hit) r[i] = Math.max(min, r[i] * .97);
+  }
+  return null;
+}
+function trace(b, r) {
+  let d = `M-80 ${b[0].y - spin(0) * r[0]}H${b[0].x}`, from = -spin(0) * PI / 2;
+  b.forEach((c, i) => {
+    const s = spin(i), l = b[i + 1] && leg(b, r, i), end = l ? l.a : [c.x, c.y - s * r[i]], to = Math.atan2(end[1] - c.y, end[0] - c.x);
+    const turn = (((to - from) * s) % (2 * PI) + 2 * PI) % (2 * PI);
+    if (turn > .001 && turn < 2 * PI - .001) d += `A${r[i]} ${r[i]} 0 ${turn > PI ? 1 : 0} ${s > 0 ? 1 : 0} ${end}`;
+    if (l) { d += `L${l.b}`; from = Math.atan2(l.b[1] - b[i + 1].y, l.b[0] - b[i + 1].x); }
+  });
+  return d + `H${VW + 80}`;
+}
+function geometry(b, r) {
+  const u = VW / (wv.clientWidth || VW), f = 14 * u, c = 9 * u;
+  return b.map((p, i) => {
+    const s = spin(i), tight = r[i] / sw < LIMIT + .015, a = i ? leg(b, r, i - 1).b : [p.x, p.y - s * r[i]], z = b[i + 1] ? leg(b, r, i).a : [p.x, p.y - s * r[i]];
+    return `<g class="${i === drag ? 'is-on' : ''}"><circle cx="${p.x}" cy="${p.y}" r="${r[i]}"/><path d="M${a}L${p.x} ${p.y}L${z}"/><path class="cross" d="M${p.x - c} ${p.y}h${2 * c}M${p.x} ${p.y - c}v${2 * c}"/>${b[i + 1] ? `<path class="dash" d="M${p.x} ${p.y}L${b[i + 1].x} ${b[i + 1].y}"/>` : ''}<text x="${p.x}" y="${r[i] - sw / 2 > 34 * u ? p.y + s * (c + f * .75) + f * .35 : p.y - s * (r[i] + sw / 2 + f) + f * .35}" font-size="${f}" text-anchor="middle">${tight ? 'limit' : (r[i] / sw).toFixed(2)}</text></g>`;
+  }).join('');
 }
 function drawWave() {
-  const d = run(pts);
-  set($('.ln-draw'), { d, 'stroke-width': sw });
+  const r = radii(bends); if (r) R = r;
+  const d = trace(bends, R), g = geometry(bends, R);
+  wv.querySelectorAll('.ribbon').forEach((p) => set(p, { d, 'stroke-width': sw * p.dataset.k }));
   set($('.ln-grab'), { d, 'stroke-width': Math.max(sw, 44 * VW / (wv.clientWidth || VW)) });
-  wv.querySelectorAll('.pt').forEach((c, i) => set(c, { cx: clamp(pts[i][0], 20, VW - 20), cy: pts[i][1], 'aria-valuenow': Math.round(VH - pts[i][1]) }));
-  wear();
-  const c = $('.radius'), note = $('.bend');
-  if (drag === null) { c.style.display = note.style.display = 'none'; return; }
-  /* the circle that fits inside the bend being pulled */
-  const js = [drag - 1, drag + 1].filter((j) => pts[j]), j = js.reduce((a, b) => bend(pts, drag, a) < bend(pts, drag, b) ? a : b), r = bend(pts, drag, j);
-  c.style.display = note.style.display = r < 300 ? '' : 'none';
-  const way = Math.sign(pts[j][1] - pts[drag][1]) || 1, u = VW / (wv.clientWidth || VW);
-  set(c, { cx: pts[drag][0], cy: pts[drag][1] + way * r, r });
-  set(note, { x: pts[drag][0], y: clamp(pts[drag][1] + way * (2 * r + 16 * u) + (way > 0 ? 8 * u : 0), 20 * u, VH - 6 * u), 'font-size': 16 * u });
-  note.textContent = r / sw < .57 ? 'This is the limit' : `Bend ${(r / sw).toFixed(2)} × stroke`;
+  $('#soft-blur').setAttribute('stdDeviation', sw * .13);
+  $('.geo-out').innerHTML = g; $('.geo-in').innerHTML = g;
+  $('.spine').setAttribute('d', d);
+  wv.querySelectorAll('.pt').forEach((c, i) => set(c, { cx: bends[i].x, cy: bends[i].y, r: R[i], 'aria-valuenow': Math.round(R[i] / sw * 100), 'aria-valuetext': `${(R[i] / sw).toFixed(2)} of the stroke` }));
 }
-/* The box beside the canvas wears the line as it is pulled. */
-const wornBox = { w: 200, h: 210, name: 'Cordless Drill' };
-function wear() {
-  pulled = { d: run(pts), w: VW, h: VH, sw };
-  const [f, s] = split(art('DL1', wornBox, 'worn').print), r = worn.parentElement, k = Math.min((r.clientWidth - 72) / 238, (r.clientHeight - 150) / 210, 2);
-  pulled = null; // the bench keeps its own wave
-  worn.style.transform = `translate3d(${px(r.clientWidth / 2)},${px((r.clientHeight - 40) / 2)},0) rotateX(-7deg) rotateY(-24deg)`;
-  paintFaces(worn.querySelector('.front'), worn.querySelector('.side'), wornBox, f, s); placeCube(worn, wornBox, k);
+/* The light sits on the line and follows the bend being pulled. */
+function light(x) {
+  warm = x; $('#heat').setAttribute('gradientTransform', `translate(${x - VW / 2} 0)`);
+  $('#heat-in').setAttribute('gradientTransform', `translate(${x - VW / 2} 0)`);
+  $('.wave').style.setProperty('--x', (x / VW * 100).toFixed(2) + '%');
 }
-function drawIdeas() {
-  $('#ideas').innerHTML = ideas.map((p, i) => `<button type="button" data-n="${i}" aria-label="Wave ${i + 1}" aria-pressed="${i === picked}"><svg viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><path d="${run(relax(copy(p)))}" fill="none" stroke="#F37021" stroke-width="${sw}"/></svg></button>`).join('');
+function follow(x) {
+  cancelAnimationFrame(glow);
+  const step = () => { const d = x - warm; if (calm.matches || Math.abs(d) < 1) return light(x); light(warm + d * .09); glow = requestAnimationFrame(step); };
+  step();
 }
-function glide(to) {
-  cancelAnimationFrame(morph);
-  const from = copy(pts), t0 = performance.now();
-  const step = (now) => {
-    const t = calm.matches ? 1 : clamp((now - t0) / 520, 0, 1), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-    pts = to.map((q, i) => [from[i][0] + (q[0] - from[i][0]) * e, from[i][1] + (q[1] - from[i][1]) * e]);
-    drawWave(); if (t < 1) morph = requestAnimationFrame(step);
-  };
-  step(t0);
-}
-function unpick() { picked = -1; $('#ideas').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false')); }
 function move(i, x, y) {
-  const gap = sw * 1.5;
-  if (i > 0 && i < pts.length - 1) {
-    const was = pts[i][0];
-    pts[i][0] = clamp(x, pts[i - 1][0] + gap, pts[i + 1][0] - gap);
-    const fits = [i - 1, i + 1].every((j) => Math.abs(pts[j][1] - y) <= cap(pts, i, j));
-    if (!fits && Math.abs(settle(pts, i, y) - pts[i][1]) > 60) pts[i][0] = was;
+  const c = bends[i], was = { ...c }, pad = R[i] + sw / 2 + 7;
+  x = clamp(x, 40, VW - 40); y = clamp(y, pad, VH - pad);
+  /* go as far towards the hand as the line allows, then slide along whatever stopped it */
+  for (const [tx, ty] of [[x, y], [x, null], [null, y]]) {
+    const sx = c.x, sy = c.y; let a = 0, b = 1;
+    for (let k = 0; k < 9; k++) {
+      const t = k ? (a + b) / 2 : 1;
+      if (tx !== null) c.x = mix(sx, tx, t); if (ty !== null) c.y = mix(sy, ty, t);
+      if (radii(bends)) { a = t; if (t === 1) break; } else b = t;
+    }
+    if (tx !== null) c.x = mix(sx, tx, a); if (ty !== null) c.y = mix(sy, ty, a);
   }
-  pts[i][1] = settle(pts, i, y);
-  if ([i - 1, i + 1].some((j) => pts[j] && Math.abs(pts[j][1] - pts[i][1]) > cap(pts, i, j) + .5)) relax(pts);
-  if (picked > -1) unpick();
-  drawWave();
+  if (!radii(bends)) Object.assign(c, was);
+  drawWave(); follow(c.x);
 }
-let drag = null, off = [0, 0];
 const at = (e) => { const r = wv.getBoundingClientRect(), k = VW / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
 wv.addEventListener('pointerdown', (e) => {
   if (!e.target.closest('.ln-grab') || e.button) return;
   e.preventDefault(); cancelAnimationFrame(morph);
-  const [x, y] = at(e);
-  drag = pts.reduce((best, p, i) => Math.abs(p[0] - x) < Math.abs(pts[best][0] - x) ? i : best, 0);
-  off = [pts[drag][0] - x, pts[drag][1] - y]; // the line follows the hand without a jump
-  wv.setPointerCapture(e.pointerId); wv.classList.add('is-drag'); drawWave();
+  const [x, y] = at(e), p = { x, y };
+  drag = bends.reduce((best, c, i) => dist(c, p) < dist(bends[best], p) ? i : best, 0);
+  off = [bends[drag].x - x, bends[drag].y - y]; // the line follows the hand without a jump
+  wv.setPointerCapture(e.pointerId); wv.classList.add('is-drag'); drawWave(); follow(bends[drag].x);
 });
 wv.addEventListener('pointermove', (e) => { if (drag === null) return; const [x, y] = at(e); move(drag, x + off[0], y + off[1]); });
 for (const n of ['pointerup', 'pointercancel']) wv.addEventListener(n, () => { if (drag === null) return; drag = null; wv.classList.remove('is-drag'); drawWave(); });
 wv.addEventListener('keydown', (e) => {
   const k = { ArrowUp: [0, -10], ArrowDown: [0, 10], ArrowLeft: [-10, 0], ArrowRight: [10, 0] }[e.key], i = e.target.dataset.i;
-  if (k && i) { e.preventDefault(); cancelAnimationFrame(morph); move(+i, pts[i][0] + k[0], pts[i][1] + k[1]); }
+  if (k && i) { e.preventDefault(); cancelAnimationFrame(morph); move(+i, bends[i].x + k[0], bends[i].y + k[1]); }
 });
-$('#ws').addEventListener('input', (e) => { cancelAnimationFrame(morph); sw = +e.target.value; relax(pts); drawWave(); drawIdeas(); });
-$('#ideas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; picked = +b.dataset.n; glide(relax(copy(ideas[picked]))); $('#ideas').querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', i === picked)); });
-$('#wn').addEventListener('click', () => { ideas = ideas.map(idea); picked = 0; drawIdeas(); glide(relax(copy(ideas[0]))); });
+
+/* the two controls: a range with two handles, and the stroke with one */
+function knobs() {
+  const w = (v, a, b) => (v - a) / (b - a) * 100, A = w(lo, LIMIT, WIDEST), B = w(hi, LIMIT, WIDEST), S = w(sw, +$('#ws').min, +$('#ws').max);
+  $('#soft').style.cssText = `--a:${A}%;--b:${B}%`; $('#thick').style.cssText = `--a:0%;--b:${S}%`;
+  $('#v-lo').textContent = lo.toFixed(2); $('#v-hi').textContent = hi.toFixed(2); $('#v-s').textContent = Math.round(sw);
+  $('#v-lo').style.cssText = `--p:${A}`; $('#v-hi').style.cssText = `--p:${B}`; $('#v-s').style.cssText = `--p:${S}`;
+  $('#s-lo').value = lo * 100; $('#s-hi').value = hi * 100; $('#ws').value = sw;
+}
+function tune(apply) { cancelAnimationFrame(morph); const was = [lo, hi, sw]; apply(); if (!radii(bends)) [lo, hi, sw] = was; knobs(); drawWave(); }
+$('#s-lo').addEventListener('input', (e) => tune(() => { lo = Math.min(e.target.value / 100, hi - .1); }));
+$('#s-hi').addEventListener('input', (e) => tune(() => { hi = Math.max(e.target.value / 100, lo + .1); }));
+$('#ws').addEventListener('input', (e) => tune(() => { sw = +e.target.value; }));
+
+function another() {
+  const n = bends.length, gap = VW / n;
+  for (let k = 0; k < 400; k++) {
+    const b = bends.map((_, i) => ({ x: gap * (i + .5) + (Math.random() - .5) * gap * .7, y: VH * (i % 2 ? .24 + Math.random() * .22 : .54 + Math.random() * .22), q: Math.random() }));
+    if (!clash(b, b.map((c) => sw * (lo + c.q * (hi - lo))))) return b;
+  }
+  return null;
+}
+$('#wn').addEventListener('click', () => {
+  const to = another(); if (!to) return;
+  cancelAnimationFrame(morph);
+  const from = bends.map((c) => ({ ...c })), t0 = performance.now();
+  const step = (now) => {
+    const t = calm.matches ? 1 : clamp((now - t0) / 700, 0, 1), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+    bends = to.map((c, i) => ({ x: mix(from[i].x, c.x, e), y: mix(from[i].y, c.y, e), q: mix(from[i].q, c.q, e) }));
+    drawWave(); if (t < 1) morph = requestAnimationFrame(step);
+  };
+  step(t0); follow(to.reduce((a, c) => c.q > a.q ? c : a).x);
+});
 function layWave() {
-  const w = innerWidth < 700 ? 640 : 1000; if (w === VW) return drawWave();
-  cancelAnimationFrame(morph); VW = w; drag = null; picked = -1;
+  const w = innerWidth < 700 ? 640 : 1440; if (w === VW) return drawWave();
+  cancelAnimationFrame(morph); VW = w; VH = w > 700 ? 540 : 600; drag = null; sw = w > 700 ? 84 : 78; lo = .6; hi = 1.5;
   wv.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
-  pts = relax(w > 900 ? [[0, 230], [190, 330], [390, 110], [600, 330], [800, 130], [1000, 270]] : [[0, 230], [150, 330], [320, 120], [490, 330], [640, 200]]);
-  /* No dots on the curve: the line itself is the handle. The points stay as focus stops for the keyboard. */
-  wv.innerHTML = `<path class="ln-draw" fill="none"/><circle class="radius" fill="none"/><text class="bend" text-anchor="middle"></text><path class="ln-grab" fill="none"/>` + pts.map((_, i) => `<circle class="pt" r="16" data-i="${i}" tabindex="0" role="slider" aria-label="Bend ${i + 1} height" aria-valuemin="0" aria-valuemax="${VH}"/>`).join('');
-  ideas = Array.from({ length: 4 }, idea); drawIdeas(); drawWave();
+  bends = (w > 700 ? [[150, 350, .45], [365, 205, .7], [560, 380, .1], [800, 200, 1], [1010, 372, .3], [1240, 235, .6]] : [[70, 400, .5], [215, 200, .8], [370, 440, .2], [545, 220, .7]]).map(([x, y, q]) => ({ x, y, q }));
+  /* No dots on the curve: the line itself is the handle. The bends stay as focus stops for the keyboard. */
+  const heat = (id, c) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${-VW * .1}" x2="${VW * 1.1}">${c.map(([o, k]) => `<stop offset="${o}" stop-color="${k}"/>`).join('')}</linearGradient>`;
+  wv.innerHTML = `<defs>${heat('heat', [[0, '#1a0407'], [.2, '#4a0f0c'], [.38, '#d8430f'], [.5, '#F37021'], [.62, '#d8430f'], [.8, '#4a0f0c'], [1, '#1a0407']])}${heat('heat-in', [[0, '#2b080a'], [.2, '#7a2210'], [.38, '#F37021'], [.5, '#ffb067'], [.62, '#F37021'], [.8, '#7a2210'], [1, '#2b080a']])}
+    <filter id="soft-f" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur id="soft-blur" stdDeviation="10"/></filter>
+    <mask id="on-line" maskUnits="userSpaceOnUse" x="-80" y="-80" width="${VW + 160}" height="${VH + 160}"><path class="ribbon" data-k="1" fill="none" stroke="#fff"/></mask></defs>
+    <g class="geo geo-out"></g><path class="ribbon" data-k="1" fill="none" stroke="url(#heat)"/><g mask="url(#on-line)"><path class="ribbon" data-k=".56" fill="none" stroke="url(#heat-in)" filter="url(#soft-f)"/><g class="geo geo-in"></g><path class="spine" fill="none"/></g>
+    <path class="ln-grab" fill="none"/>` + bends.map((_, i) => `<circle class="pt" data-i="${i}" tabindex="0" role="slider" aria-label="Bend ${i + 1}" aria-valuemin="55" aria-valuemax="200"/>`).join('');
+  R = bends.map(() => sw * LIMIT); knobs(); drawWave(); light(bends[w > 700 ? 3 : 1].x);
 }
 
 $('#nm').value = st.name;
 new ResizeObserver(place).observe(stage);
-new ResizeObserver(layWave).observe(worn.parentElement);
+new ResizeObserver(layWave).observe(wv.parentElement);
 drawBox(); layWave();
 })();

@@ -45,16 +45,18 @@ export function maksBody({ p, a, b, img, esc, n }) {
   <div><h2 class="h2">Same corner, <em>next box.</em></h2><p>The spec tiles stay bottom left from the blower to the polisher. Stack the boxes and you can still read them.</p></div>
   <figure>${pic('polisher-trolley', 'Eight MAKS polisher boxes on a red trolley', '(max-width: 860px) 100vw, 58vw')}</figure>
 </section>
-<section class="wave" aria-label="Soft wave tool">
-  <div class="canvas">
-    <div class="wave-top"><h2 class="h2">Pull the line. <em>It stays soft.</em></h2><p>The bend radius never drops below 0.55 of the stroke, so a wave stops before it turns sharp.</p></div>
-    <svg id="wv" viewBox="0 0 1000 440" role="group" aria-label="Editable wave"></svg>
-    <div class="wave-ctl">
-      <div class="ideas" role="group" aria-label="Suggested waves"><div id="ideas"></div><button type="button" class="act" id="wn">Four more</button></div>
-      <div class="stroke"><label for="ws">Stroke</label><div class="wedge"><input type="range" id="ws" min="28" max="96" value="64"></div></div>
-    </div>
+<section class="wave" aria-label="Softness tool">
+  <div class="wrap wave-top"><h2 class="h2">The softness <em>limit</em></h2><p>Every bend is part of a circle. Its radius never goes under 0.55 of the stroke, so the line can turn tight and still look soft. Pull it and see where it stops.</p></div>
+  <svg id="wv" viewBox="0 0 1440 540" role="group" aria-label="A line you can pull"></svg>
+  <div class="wrap wave-ctl">
+    <div class="range" role="group" aria-label="Bend radius"><p><b>Bend radius,</b> times the stroke</p>
+      <div class="vals" aria-hidden="true"><span id="v-lo"></span><span id="v-hi"></span></div>
+      <div class="track" id="soft"><input type="range" id="s-lo" min="55" max="200" aria-label="Tightest bend, percent of the stroke"><input type="range" id="s-hi" min="55" max="200" aria-label="Widest bend, percent of the stroke"></div></div>
+    <div class="range"><p><b>Stroke,</b> in pixels</p>
+      <div class="vals" aria-hidden="true"><span id="v-s"></span></div>
+      <div class="track" id="thick"><input type="range" id="ws" min="40" max="110" aria-label="Stroke"></div></div>
+    <button type="button" class="orb" id="wn">New line</button>
   </div>
-  <figure class="wear"><div class="space"><div class="body" id="worn"></div></div><figcaption>Your line, printed on the DL1 box.</figcaption></figure>
 </section>
 <section class="wrap t-obj" aria-label="Concept objects">
   <figure>${pic('phone-stickers', 'MAKS stickers on a phone in a blue work shirt pocket', '(max-width: 560px) 100vw, 50vw')}<figcaption>Concept: stickers on a phone.</figcaption></figure>
