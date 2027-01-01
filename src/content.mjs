@@ -32,6 +32,7 @@ export const intro = ['Brand designer, co-founder of BUUMI Design Space.', 'Star
 export const playIntro = ['Tools, objects and tests.', 'Some came out of client work, some are concepts.'];
 
 // In the order of the "next project" link at the foot of each page.
+// `hidden: true` keeps a project off the whole site: its page, cards, client lists and pictures. Delete the line to show it.
 export const projects = [
   {
     slug: 'letro', name: 'Letro', field: 'Tech', line: 'A letter, folded into a messaging brand',
@@ -199,6 +200,7 @@ export const projects = [
     ],
   },
   {
+    hidden: true,
     slug: 'nic', name: 'NIC', field: 'Finance', line: 'One square, stacked into a national brand',
     hero: p('flags', 'Three NIC banners in blue and white against the sky'),
     credits: [['Client', 'National Informatics Corporation'], ['Market', 'Iran'], ['Work', 'Visual identity']],
@@ -215,6 +217,7 @@ export const projects = [
     ],
   },
   {
+    hidden: true,
     slug: 'vaultec', name: 'Vaultec', field: 'Architecture', line: 'Two corners that frame an architecture practice',
     hero: p('hero', 'Two Vaultec notebooks, magenta and black'),
     credits: [['Client', 'Vaultec Architecture'], ['Work', 'Visual identity']],
@@ -274,6 +277,7 @@ export const board = {
 
 // Home grid: three columns on wide screens. `m` is the card's place in the single column on phones.
 // Shapes: '169', '11', '45', '34', or [w, h] with an optional phone shape in `ms`.
+// `moves: [slug, column]` sends a card to that column while the named project is hidden, so the columns stay even.
 const c = (to, shape, m, pic, extra = {}) => ({ to, shape, m, pic, ...extra });
 export const work = [
   [
@@ -291,7 +295,7 @@ export const work = [
   [
     c('bodayga', '11', 3, p('cards/bodayga', 'Six glowing glass objects')),
     c('rada-coin', '45', 6, p('cards/rada-coin', 'Gold Parsian coin sealed in a black card')),
-    c('maks', '169', 11, p('cards/grid-generator', 'The grid tool with a MAKS box laid out'), { name: 'Grid Generator', tag: 'Close-up', line: 'The tool that lays out every MAKS box' }),
+    c('maks', '169', 11, p('cards/grid-generator', 'The grid tool with a MAKS box laid out'), { name: 'Grid Generator', tag: 'Close-up', line: 'The tool that lays out every MAKS box', moves: ['vaultec', 1] }),
     c('mel-and-moj', '11', 12, p('cards/fox-jewellery', 'Open silver ring with a fox at each end'), { name: 'Fox jewellery', tag: 'Close-up', line: 'The Mel & Moj fox, in silver and gold' }),
   ],
 ];
@@ -329,6 +333,7 @@ export const numbers = {
 export const filters = ['Tech', 'Finance', 'Architecture', 'Travel', 'Fashion', 'Retail'];
 
 // Each tile: picture, place on the 1296×672 desktop mosaic, place on the 350×596 phone mosaic (or null).
+// A fourth entry names the project a picture belongs to and the picture that stands in while it is hidden.
 export const mosaic = [
   [p('about/pin', 'Gold Ramzinex gate pin'), [0, 0, 204, 142], [179, 496, 171, 100]],
   [p('about/patterns', 'Letro security patterns'), [218, 0, 276, 142], null],
@@ -338,7 +343,7 @@ export const mosaic = [
   [p('about/stadium', 'A stadium lit at night'), [508, 0, 422, 221], null],
   [p('about/unmask', 'Kaj Mehr metro poster'), [944, 0, 204, 221], null],
   [p('about/stud', 'Fox ear stud'), [1162, 0, 134, 103], null],
-  [p('about/booklet', 'Blue NIC booklet'), [1162, 117, 134, 104], null],
+  [p('about/booklet', 'Blue NIC booklet'), [1162, 117, 134, 104], null, ['nic', p('play/magnet', 'MAKS fridge magnet')]],
   [p('about/lighters', 'Bodayga lighters: “Please return to sender.”'), [508, 235, 788, 437], [0, 0, 350, 194]],
 ];
 

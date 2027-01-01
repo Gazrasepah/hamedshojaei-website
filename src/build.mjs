@@ -1,12 +1,26 @@
 // Builds the site from src/content.mjs.
 //   node src/build.mjs            fails if a picture or film is missing
 //   node src/build.mjs --draft    builds anyway and lists what is missing
+//   node src/build.mjs --deploy   also deletes the pictures of hidden projects (Vercel runs this on its own copy)
 // Output at the site root: index.html (Work), play.html, about.html, projects/<slug>.html
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { about, board, filters, intro, mosaic, numbers, play, playIntro, projects, site, work } from './content.mjs';
+import * as content from './content.mjs';
+
+const { about, board, intro, numbers, playIntro, site } = content;
+const projects = content.projects.filter((p) => !p.hidden);
+const hidden = new Set(content.projects.filter((p) => p.hidden).map((p) => p.slug));
+const shown = (cols) => {
+  const column = (c, i) => (c.moves && hidden.has(c.moves[0]) ? c.moves[1] : i);
+  const all = cols.flatMap((col, i) => col.filter((c) => !hidden.has(c.to)).map((c) => [column(c, i), c]));
+  return cols.map((_, i) => all.filter(([at]) => at === i).map(([, c]) => c));
+};
+const work = shown(content.work);
+const play = shown(content.play);
+const filters = content.filters.filter((f) => projects.some((p) => p.field === f));
+const mosaic = content.mosaic.map(([pic, d, m, owner]) => [owner && hidden.has(owner[0]) ? owner[1] : pic, d, m]);
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const draft = process.argv.includes('--draft');
@@ -189,6 +203,13 @@ page({
 </div>
 </div></div>`,
 });
+
+const drop = (path) => rmSync(join(ROOT, path), { recursive: true, force: true });
+for (const slug of hidden) drop(`projects/${slug}.html`);
+if (process.argv.includes('--deploy')) {
+  for (const slug of hidden) for (const f of [`img/${slug}`, `img/cards/${slug}.webp`, `img/cards/${slug}-m.webp`, `share/${slug}.jpg`]) drop(`assets/${f}`);
+  for (const [pic, , , owner] of content.mosaic) if (owner && hidden.has(owner[0])) for (const e of ['', '-m']) drop(`assets/img/${pic.name}${e}.webp`);
+}
 
 if (missing.size) {
   const msg = `${missing.size} missing:\n${[...missing].join('\n')}`;
